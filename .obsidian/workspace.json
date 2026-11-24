@@ -1,24 +1,24 @@
 {
   "main": {
-    "id": "f17791889c513950",
+    "id": "1502e8aca626e66c",
     "type": "split",
     "children": [
       {
-        "id": "d3d30d006d4e2adf",
+        "id": "64a968474ed341ed",
         "type": "tabs",
         "children": [
           {
-            "id": "598b46767c3cdf12",
+            "id": "baf925ac6d501e32",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "FRB_Blog/AI協働042_エクスプローラー教を再度信仰しようとしたのに・・・.md",
+                "file": "mymemo.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "AI協働042_エクスプローラー教を再度信仰しようとしたのに・・・"
+              "title": "mymemo"
             }
           }
         ]
@@ -27,15 +27,15 @@
     "direction": "vertical"
   },
   "left": {
-    "id": "29f2b3a1cbd44876",
+    "id": "375d895ac7db14be",
     "type": "split",
     "children": [
       {
-        "id": "7ec50095617cffce",
+        "id": "99500d23f429ef48",
         "type": "tabs",
         "children": [
           {
-            "id": "ae8a233593413032",
+            "id": "52669f7286ebc9e5",
             "type": "leaf",
             "state": {
               "type": "file-explorer",
@@ -50,7 +50,7 @@
             }
           },
           {
-            "id": "5cb6c9209ab92ec9",
+            "id": "33525f94a1ead156",
             "type": "leaf",
             "state": {
               "type": "search",
@@ -67,7 +67,7 @@
             }
           },
           {
-            "id": "16c605cbe87faee9",
+            "id": "c4f1bec64625e5f5",
             "type": "leaf",
             "state": {
               "type": "bookmarks",
@@ -87,19 +87,20 @@
     "collapsed": true
   },
   "right": {
-    "id": "bcda47168513b4d6",
+    "id": "6ce3c2b8d9d3569f",
     "type": "split",
     "children": [
       {
-        "id": "29dabff9ff6463b5",
+        "id": "be0b0bacaaa97390",
         "type": "tabs",
         "children": [
           {
-            "id": "bc91324c499352d8",
+            "id": "9fe0e5661e2a6ada",
             "type": "leaf",
             "state": {
               "type": "backlink",
               "state": {
+                "file": "file:C:/Users/tsub-/Downloads/FRB研究所：FRB Launch －小指くんZeroの逆襲！！謹慎処分回避！！そして検索結果を覗き見するの巻（笑）.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -113,11 +114,12 @@
             }
           },
           {
-            "id": "e3e7288f1ac51282",
+            "id": "23b94f11cbb5ac0b",
             "type": "leaf",
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "file:C:/Users/tsub-/Downloads/FRB研究所：FRB Launch －小指くんZeroの逆襲！！謹慎処分回避！！そして検索結果を覗き見するの巻（笑）.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -126,7 +128,7 @@
             }
           },
           {
-            "id": "65db7e76e164170b",
+            "id": "02c1e2448e7f0b6d",
             "type": "leaf",
             "state": {
               "type": "tag",
@@ -141,7 +143,7 @@
             }
           },
           {
-            "id": "734dcd8aabb04487",
+            "id": "22b30e7712157e9e",
             "type": "leaf",
             "state": {
               "type": "all-properties",
@@ -155,11 +157,12 @@
             }
           },
           {
-            "id": "912ccb811432ed18",
+            "id": "c523fde91a2ab82b",
             "type": "leaf",
             "state": {
               "type": "outline",
               "state": {
+                "file": "file:C:/Users/tsub-/Downloads/FRB研究所：FRB Launch －小指くんZeroの逆襲！！謹慎処分回避！！そして検索結果を覗き見するの巻（笑）.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -186,30 +189,8 @@
       "bases:新規ベースを作成": false
     }
   },
-  "active": "598b46767c3cdf12",
+  "active": "baf925ac6d501e32",
   "lastOpenFiles": [
-    "FRB_Blog/_testマークダウン_001.md",
-    "file:C:/Users/tsub-/Downloads/ai-collaboration42-frb-launch-breadcrumb-faith.md",
-    "FRB_Blog/AI協働042_エクスプローラー教を再度信仰しようとしたのに・・・.md",
-    "無題のファイル.md",
-    "新しいMarkdown文書 (4).md",
-    "新しいMarkdown文書 (2).md",
-    "003.txt",
-    "002 1.txt",
-    "002.txt",
-    "file:C:/Users/tsub-/Downloads/FRB_Launch_Exp_Keyboarder_Ex_Qiita_Preview.md",
-    "FRB_Blog/FRB_Launch_Qiita.md",
-    "FRB_Blog/AI協働041_Launch_ぱんくず唯一神の投稿ネタ.md",
-    "FRB_Blog/AI協働040_Launch_ぱんくず唯一神の投稿ネタ.md",
-    "FRB_Blog/AI協働040_Launch_ぱんくず唯一神の投稿ネタ - コピー.md",
-    "FRB_Blog/_ViewTimeLine.md",
-    "FRB_Blog/AI協働036_Expected_Diff_Method_v0_3.md",
-    "FRB_Blog/ai-approval-driven-development-draft_backup.md",
-    "FRB_Blog/_マークダウンＲＶテストデータ.md",
-    "FRB_Blog/AI協働036_Expected_Diff_Method_v0_4.md",
-    "FRB_Blog/AI協働037_オームの法則.md",
-    "FRB_Blog/AI協働038_FRBランチャー.md",
-    "file:C:/Users/tsub-/Downloads/FRBLaunch_Obsidian_WindowInspector_Handover_20261118.md",
-    "FRB_Blog/Ai_collaboration_All_merged.md"
+    "file:C:/Users/tsub-/Downloads/FRB研究所：FRB Launch －小指くんZeroの逆襲！！謹慎処分回避！！そして検索結果を覗き見するの巻（笑）.md"
   ]
 }
