@@ -1,8 +1,13 @@
 ---
-title: "私が考えるAI協働の中核理論 —— 判断を未来へ渡すループ"
-emoji: "🧭"
-type: "idea"
-topics: ["ai", "aidev", "思考拡張", "json", "humanintheloop"]
+title: 私が考えるAI協働の中核理論 —— 判断を未来へ渡すループ
+emoji: 🧭
+source_type: idea
+topics:
+  - ai
+  - aidev
+  - 思考拡張
+  - json
+  - humanintheloop
 published: true
 ---
 

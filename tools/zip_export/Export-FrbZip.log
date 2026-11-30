@@ -2120,3 +2120,72 @@ D: ???: D:\FRB_backups (?ZIP?SHA256???)
 Windows PowerShell transcript end
 End time: 20261128210602
 **********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261129232614
+Username: TAMASUB_MOUSE\tsub-
+RunAs User: TAMASUB_MOUSE\tsub-
+Configuration Name: 
+Machine: TAMASUB_MOUSE (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File F:\FRB\tools\zip_export\Export-FrbZip.ps1
+Process ID: 14692
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+????????: 4 ?????????????
+  F:\FRB
+  F:\FRB_docsExcel
+  F:\FRB_Apps\FRB_Studio
+  F:\FRB_Apps\FRB_Launch
+?????: D:\FRB_backups (????)
+???????: F:\FRB_backups
+
+??       : F:\FRB
+????? : 589 / ???? 48.6 MB / ??????? 6 ?
+  ??: .git
+  ??: bin
+  ??: tools/FRB_Launch_OLD_DISABLED
+  ??: tools/FRB_Launch_release_test_area_OLD_DISABLED/release
+  ??: tools/FRBStudio_App_OLD_DISABLED
+  ??: tools/FRBStudio_OLD_DISABLED
+F: ???ZIP?? OK: F:\FRB_backups\FRB_backup_20261129_232616_367.zip  (39.5 MB, 19.7 ?)
+
+??       : F:\FRB_docsExcel
+????? : 111 / ???? 125.3 MB / ??????? 0 ?
+F: ???ZIP?? OK: F:\FRB_backups\FRB_docsExcel_backup_20261129_232636_167.zip  (18.6 MB, 9.5 ?)
+
+??       : F:\FRB_Apps\FRB_Studio
+????? : 1,038 / ???? 90.6 MB / ??????? 7 ?
+  ??: .git
+  ??: _archive_APP_Server/Program.cs/bin
+  ??: _archive_APP_Server/Program.cs/obj
+  ??: app_zip
+  ??: NativeShell/bin
+  ??: NativeShell/obj
+  ??: wwwroot/js/lib/mermaid
+F: ???ZIP?? OK: F:\FRB_backups\FRB_Studio_backup_20261129_232646_670.zip  (13.4 MB, 33.4 ?)
+
+??       : F:\FRB_Apps\FRB_Launch
+????? : 31,773 / ???? 2,663.1 MB / ??????? 2 ?
+  ??: .git
+  ??: app_zip
+F: ???ZIP?? OK: F:\FRB_backups\FRB_Launch_backup_20261129_232741_078.zip  (1,019.7 MB, 913.1 ?)
+D: ????SHA256?? OK: D:\FRB_backups\FRB_backup_20261129_232616_367.zip
+D: ????SHA256?? OK: D:\FRB_backups\FRB_docsExcel_backup_20261129_232636_167.zip
+D: ????SHA256?? OK: D:\FRB_backups\FRB_Studio_backup_20261129_232646_670.zip
+D: ????SHA256?? OK: D:\FRB_backups\FRB_Launch_backup_20261129_232741_078.zip
+
+========== ???????? ==========
+F: ZIP???????: 4 / 4 ?
+D: ???: D:\FRB_backups (?ZIP?SHA256???)
+?????
+**********************
+Windows PowerShell transcript end
+End time: 20261129234323
+**********************
