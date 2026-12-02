@@ -1,13 +1,8 @@
 ---
 title: 私が考えるAI協働の中核理論 —— 判断を未来へ渡すループ
 emoji: 🧭
-source_type: idea
-topics:
-  - ai
-  - aidev
-  - 思考拡張
-  - json
-  - humanintheloop
+type: "idea"
+topics: ["ai", "json", "markdown", "git", "development"]
 published: true
 ---
 
