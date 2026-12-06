@@ -1,0 +1,14 @@
+{
+  "properties": [
+    {"service": "qiita", "property_id": "537271042"},
+    {"service": "zenn", "property_id": "537262507"}
+  ],
+  "dimensions": ["hostName", "pagePath", "pageTitle", "country", "region", "city", "sessionSource", "sessionMedium"],
+  "metrics": [
+    {"name": "screenPageViews", "type": "integer"},
+    {"name": "userEngagementDuration", "type": "real"}
+  ],
+  "default_days": 30,
+  "page_size": 10000,
+  "timeout_seconds": 60
+}

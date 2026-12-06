@@ -1,13 +1,35 @@
-# FRB Blogs v0.4 — Zenn公開記事取得
+# FRB Blogs v0.5 — GA探索用データ取得（Phase 1）
 
 Qiita・はてなブログ・note・Zennの公開記事の取得 → SQLite（articles 1テーブル）→ カテゴリー別Markdown全件出力。
 
 ## 初回
 
 1. 初回セットアップZIPを `F:\FRB` に展開します。`F:\FRB\FRB_Blogs` と `F:\FRB\make_FRB_Blogs_zip.bat` ができます。既に運用DBがある場合は初回ZIPの空DBで上書きしないでください。
-2. Python 3.10以上を用意してください。外部パッケージの追加は不要です。
+2. Python 3.10以上を用意してください。記事同期だけなら外部パッケージの追加は不要です。GA同期は別途 google-analytics-data が必要です。
 3. PowerShellを開き、`F:\FRB\FRB_Blogs\sync_full.bat` を実行します。Qiitaアカウントは設定済みの `tamasub`。公開記事のみ対象です。APIキーは不要です。
 4. `database/frb_articles.db` と `export/Unclassified_All.md`、`logs/article_sync.log` を確認してください。
+
+## GA探索用データ取得（v0.5 / Phase 1）
+
+GAアクセスデータは超わがまま集計のための実験材料。既存の記事DBに分析用スナップショットを追加します。記事同期とは独立したバッチで、既存記事・手動分類・メモ・Markdown出力には触れません。
+
+1. 認証済みの同じWindowsユーザーで `python -m pip install google-analytics-data` を実行（導入済みなら不要）。
+2. `F:\FRB\FRB_Blogs\sync_ga.bat` を実行。既定は日本時間の昨日までの30日間。任意期間は `sync_ga.bat --start 2026-11-01 --end 2026-11-30`（両端含む）。開始日・終了日はセットで指定します。
+3. `logs/ga_sync.log` の `COMMITTED` と `database/frb_articles.db` の `ga_access_detail` / `ga_access_snapshot` を確認。
+
+`config/ga_sync.json` は取得定義。Qiita/ZennのプロパティID、8ディメンション、2メトリクス、既定期間、ページサイズ、タイムアウトを指定。取得期間はスナップショット全体のメタ情報。既定ではPVをINTEGER、ENG秒をREALとして保存し、書式変換しません。取得ディメンションはTEXT、論理キーは property_id＋全ディメンション。サービスはプロパティ定義から付加。取得結果のタイトルや `(not set)` 等は加工・除外しません。プロフィール等も取得したまま保存します。日付は既定の取得ディメンションには含めません。項目変更時にはテーブル列も変わります（将来のVIEWや宝箱定義との互換性を要確認）。初期版は単純な英数字・アンダースコアの項目名に限定し、カスタムディメンションのコロン付き名称等は未対応。
+
+全プロパティの全ページをメモリに取得し、列名・row_count・重複・数値型を検証した後、同一トランザクションでGAテーブルを洗い替えします。失敗時は旧スナップショットを保持し終了コード1。正常な0件は正常な空スナップショットとして反映。既存DBがない場合は作成せず停止。既存記事同期と同じOSロックを利用。GA取得中は他の同期バッチを同時実行できません。GAテーブルは当バッチ専用で、独自トリガーや手書き行を置かないこと。GAの集計・しきい値・サンプリングによる制約はメタ情報と警告で確認できます。ページ間に同じ行数のままデータが変動する場合等は完全には検知できません。APIの全返却行取得は生イベントの完全性を保証しません。
+
+認証はGoogle Auth Platformのパーソナルモード＋gcloud ADC。再認証の例（実際のクライアントファイル保存先に合わせる）:
+
+```powershell
+gcloud auth application-default login --client-id-file="C:\Users\tsub-\.config\google-OAuth-cli\client_secret.json" --scopes="https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/analytics.readonly"
+```
+
+認証JSONやADCは共有・Git登録禁止。上記のcloud-platformはgcloud ADCの要求スコープであり、GA操作自体は読み取り専用。既存ADCを置換する場合は他の利用アプリへの影響に注意。実APIでは既に手動の取得実験に成功済みですが、新しいバッチでの実通信・Windows実行は未確認。API仕様: https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/properties/runReport 。
+
+宝箱への登録、記事DBとの結合VIEW、超わがまま集計は後続フェーズ。
 
 ## はてなブログの設定（v0.2）
 
@@ -61,6 +83,7 @@ Markdown記法の本文は原文を `body` と `body_markdown` に保存しま�
 
 | BAT | 動作 |
 |---|---|
+| sync_ga.bat | GA全件取得・GAテーブルのみ洗い替え（既定30日） |
 | sync_full.bat | 全公開記事を取得・DB差分更新・MD出力 |
 | sync_daily.bat | 投稿日順の先頭50件を取得・DB差分更新・MD出力。サービスごとの初回は全件取得 |
 | export_only.bat | 通信せずDBから全件MD出力 |
@@ -84,7 +107,7 @@ DB Browser等の編集画面を閉じ、`reset_hatena.bat` を実行して `RESE
 
 ## チャット貼り付け用ZIP
 
-`F:\FRB\make_FRB_Blogs_zip.bat` を実行すると、同じルートに `FRB_Blogs_YYYYMMDD_HHMMSS_ffffff.zip` を作ります。ソース、設定、SQL、テスト、BAT、READMEのみ。DB実データ、MD出力、ログ、バックアップ、キャッシュは標準で除外。実データの調査が必要な時だけ `make_FRB_Blogs_zip.bat --include-data` を明示的に指定してください（DBには本文・分類・メモが含まれるので共有前に確認）。API認証情報はプロジェクト外のユーザー設定に保存し、共有ZIPには含めません。
+`F:\FRB\make_FRB_Blogs_zip.bat` を実行すると、同じルートに `FRB_Blogs_YYYYMMDD_HHMMSS_ffffff.zip` を作ります。ソース、設定、SQL、テスト、BAT、READMEのみ。DB実データ、MD出力、ログ、バックアップ、キャッシュは標準で除外。実データの調査が必要な時だけ `make_FRB_Blogs_zip.bat --include-data` を明示的に指定してください（DBには本文・分類・メモに加えてGAのアクセス統計が含まれ得るので共有前に確認）。API認証情報はプロジェクト外のユーザー設定に保存し、共有ZIPには含めません。
 
 ## テスト
 

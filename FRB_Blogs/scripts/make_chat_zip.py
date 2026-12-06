@@ -19,7 +19,7 @@ def make_zip(root, include_data=False):
         for p in (root/dirname).rglob('*'):
             if p.is_file() and not p.is_symlink() and p.suffix.lower() in suffixes and '__pycache__' not in p.parts:
                 # Configuration is explicitly public; no credential files.
-                if dirname=='config' and p.name!='article_sync.json': continue
+                if dirname=='config' and p.relative_to(root/'config').as_posix() not in {'article_sync.json', 'ga_sync.json'}: continue
                 files.append(p)
     files.extend(p for p in root.iterdir() if p.is_file() and p.suffix.lower() in {'.bat','.md'})
     root_batch=parent/'make_FRB_Blogs_zip.bat'
