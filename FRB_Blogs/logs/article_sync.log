@@ -1,0 +1,129 @@
+2026-12-06 13:34:44,524 INFO START mode=full
+2026-12-06 13:34:45,915 INFO Qiita FULL: received=141 verified_complete=True {'inserted': 141, 'updated': 0, 'unchanged': 0, 'candidates': 0, 'restored': 0}
+2026-12-06 13:34:45,987 INFO Markdown: files=5 changed=5 output=F:\FRB\FRB_Blogs\export
+2026-12-06 13:34:45,992 INFO END exit=0
+2026-12-06 13:35:12,439 INFO START mode=full
+2026-12-06 13:35:13,671 INFO Qiita FULL: received=141 verified_complete=True {'inserted': 0, 'updated': 0, 'unchanged': 141, 'candidates': 0, 'restored': 0}
+2026-12-06 13:35:13,794 INFO Markdown: files=5 changed=0 output=F:\FRB\FRB_Blogs\export
+2026-12-06 13:35:13,798 INFO END exit=0
+2026-12-06 13:48:19,429 INFO START mode=export
+2026-12-06 13:48:19,496 INFO Markdown: files=5 changed=0 output=F:\FRB\FRB_Blogs\export
+2026-12-06 13:48:19,497 INFO END exit=0
+2026-12-06 14:54:54,741 INFO START mode=daily
+2026-12-06 14:54:55,469 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 50, 'candidates': 0, 'restored': 0}
+2026-12-06 14:54:55,469 INFO hatena: automatic initial FULL
+2026-12-06 14:54:55,470 ERROR hatena collection/update failed; previous data preserved
+Traceback (most recent call last):
+  File "F:\FRB\FRB_Blogs\scripts\article_sync.py", line 59, in run
+    articles, complete = source_collector(source,full=full,limit=config['daily_limit'])
+                         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\FRB\FRB_Blogs\scripts\collector_hatena.py", line 86, in collect
+    raise ValueError('Set environment variable FRB_HATENA_API_KEY (never put the key in JSON)')
+ValueError: Set environment variable FRB_HATENA_API_KEY (never put the key in JSON)
+2026-12-06 14:54:55,558 INFO Markdown: files=5 changed=0 output=F:\FRB\FRB_Blogs\export
+2026-12-06 14:54:55,562 INFO END exit=1
+2026-12-06 14:55:23,777 INFO START mode=daily
+2026-12-06 14:55:24,281 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 50, 'candidates': 0, 'restored': 0}
+2026-12-06 14:55:24,281 INFO hatena: automatic initial FULL
+2026-12-06 14:55:24,412 ERROR hatena collection/update failed; previous data preserved
+Traceback (most recent call last):
+  File "F:\FRB\FRB_Blogs\scripts\article_sync.py", line 59, in run
+    articles, complete = source_collector(source,full=full,limit=config['daily_limit'])
+                         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\FRB\FRB_Blogs\scripts\collector_hatena.py", line 100, in collect
+    payload = fetch(url,username,key,config.get('timeout_seconds',30))
+  File "F:\FRB\FRB_Blogs\scripts\collector_hatena.py", line 25, in fetch_page
+    with build_opener(NoRedirect()).open(request, timeout=timeout) as response:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tsub-\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 495, in open
+    response = meth(req, response)
+  File "C:\Users\tsub-\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "C:\Users\tsub-\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\tsub-\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 466, in _call_chain
+    result = func(*args)
+  File "C:\Users\tsub-\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 401: Unauthorized
+2026-12-06 14:55:24,537 INFO Markdown: files=5 changed=0 output=F:\FRB\FRB_Blogs\export
+2026-12-06 14:55:24,540 INFO END exit=1
+2026-12-06 16:28:56,780 INFO START mode=daily
+2026-12-06 16:28:57,588 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 50, 'candidates': 0, 'restored': 0}
+2026-12-06 16:28:57,589 INFO hatena: automatic initial FULL
+2026-12-06 16:28:57,712 ERROR hatena collection/update failed; previous data preserved
+Traceback (most recent call last):
+  File "F:\FRB\FRB_Blogs\scripts\article_sync.py", line 59, in run
+    articles, complete = source_collector(source,full=full,limit=config['daily_limit'])
+                         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\FRB\FRB_Blogs\scripts\collector_hatena.py", line 100, in collect
+    payload = fetch(url,username,key,config.get('timeout_seconds',30))
+  File "F:\FRB\FRB_Blogs\scripts\collector_hatena.py", line 25, in fetch_page
+    with build_opener(NoRedirect()).open(request, timeout=timeout) as response:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tsub-\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 495, in open
+    response = meth(req, response)
+  File "C:\Users\tsub-\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "C:\Users\tsub-\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\tsub-\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 466, in _call_chain
+    result = func(*args)
+  File "C:\Users\tsub-\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
+2026-12-06 16:28:57,839 INFO Markdown: files=5 changed=0 output=F:\FRB\FRB_Blogs\export
+2026-12-06 16:28:57,843 INFO END exit=1
+2026-12-06 16:31:07,616 INFO START mode=daily
+2026-12-06 16:31:08,430 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 50, 'candidates': 0, 'restored': 0}
+2026-12-06 16:31:08,430 INFO hatena: automatic initial FULL
+2026-12-06 16:31:09,153 INFO hatena FULL: received=33 verified_complete=True {'inserted': 33, 'updated': 0, 'unchanged': 0, 'candidates': 0, 'restored': 0}
+2026-12-06 16:31:09,202 INFO Markdown: files=5 changed=1 output=F:\FRB\FRB_Blogs\export
+2026-12-06 16:31:09,204 INFO END exit=0
+2026-12-06 16:43:50,980 INFO START mode=reset-hatena
+2026-12-06 16:43:51,055 INFO Hatena local reset: deleted=33 backup=F:\FRB\FRB_Blogs\database\backups\before_reset_hatena_7y56lelm.db
+2026-12-06 16:43:51,129 INFO Markdown: files=5 changed=1 output=F:\FRB\FRB_Blogs\export
+2026-12-06 16:43:51,131 INFO END exit=0
+2026-12-06 16:44:32,443 INFO START mode=daily
+2026-12-06 16:44:33,246 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 50, 'candidates': 0, 'restored': 0}
+2026-12-06 16:44:33,246 INFO hatena: automatic initial FULL
+2026-12-06 16:44:34,015 INFO hatena FULL: received=33 verified_complete=True {'inserted': 33, 'updated': 0, 'unchanged': 0, 'candidates': 0, 'restored': 0}
+2026-12-06 16:44:34,085 INFO Markdown: files=5 changed=1 output=F:\FRB\FRB_Blogs\export
+2026-12-06 16:44:34,087 INFO END exit=0
+2026-12-06 16:55:01,305 INFO START mode=daily
+2026-12-06 16:55:02,022 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 50, 'candidates': 0, 'restored': 0}
+2026-12-06 16:55:02,829 INFO hatena DAILY: received=33 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 33, 'candidates': 0, 'restored': 0}
+2026-12-06 16:55:02,829 INFO note: automatic initial FULL
+2026-12-06 16:55:11,054 INFO note FULL: received=6 verified_complete=False {'inserted': 6, 'updated': 0, 'unchanged': 0, 'candidates': 0, 'restored': 0}
+2026-12-06 16:55:11,055 WARNING note: full list completeness not verified; no deletion candidates marked
+2026-12-06 16:55:11,137 INFO Markdown: files=5 changed=1 output=F:\FRB\FRB_Blogs\export
+2026-12-06 16:55:11,139 INFO END exit=0
+2026-12-06 17:48:21,126 INFO START mode=daily
+2026-12-06 17:48:21,736 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 50, 'candidates': 0, 'restored': 0}
+2026-12-06 17:48:22,566 INFO hatena DAILY: received=33 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 33, 'candidates': 0, 'restored': 0}
+2026-12-06 17:48:30,713 INFO note DAILY: received=6 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 6, 'candidates': 0, 'restored': 0}
+2026-12-06 17:48:30,716 INFO zenn: automatic initial FULL
+2026-12-06 17:49:42,465 INFO zenn FULL: received=61 verified_complete=False {'inserted': 61, 'updated': 0, 'unchanged': 0, 'candidates': 0, 'restored': 0}
+2026-12-06 17:49:42,466 WARNING zenn: full list completeness not verified; no deletion candidates marked
+2026-12-06 17:49:42,594 INFO Markdown: files=5 changed=1 output=F:\FRB\FRB_Blogs\export
+2026-12-06 17:49:42,601 INFO END exit=0
+2026-12-06 18:49:54,356 INFO START mode=daily
+2026-12-06 18:49:55,189 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 50, 'candidates': 0, 'restored': 0}
+2026-12-06 18:49:55,996 INFO hatena DAILY: received=33 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 33, 'candidates': 0, 'restored': 0}
+2026-12-06 18:50:04,119 INFO note DAILY: received=6 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 6, 'candidates': 0, 'restored': 0}
+2026-12-06 18:51:03,034 INFO zenn DAILY: received=50 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 50, 'candidates': 0, 'restored': 0}
+2026-12-06 18:51:03,214 INFO Markdown: files=5 changed=0 output=F:\FRB\FRB_Blogs\export
+2026-12-06 18:51:03,220 INFO END exit=0
+2026-12-06 18:51:42,204 INFO START mode=full
+2026-12-06 18:51:43,378 INFO qiita FULL: received=141 verified_complete=True {'inserted': 0, 'updated': 1, 'unchanged': 140, 'candidates': 0, 'restored': 0}
+2026-12-06 18:51:44,039 INFO hatena FULL: received=33 verified_complete=True {'inserted': 0, 'updated': 0, 'unchanged': 33, 'candidates': 0, 'restored': 0}
+2026-12-06 18:51:52,129 INFO note FULL: received=6 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 6, 'candidates': 0, 'restored': 0}
+2026-12-06 18:51:52,130 WARNING note: full list completeness not verified; no deletion candidates marked
+2026-12-06 18:53:02,969 INFO zenn FULL: received=61 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 61, 'candidates': 0, 'restored': 0}
+2026-12-06 18:53:02,970 WARNING zenn: full list completeness not verified; no deletion candidates marked
+2026-12-06 18:53:03,240 INFO Markdown: files=5 changed=1 output=F:\FRB\FRB_Blogs\export
+2026-12-06 18:53:03,301 INFO END exit=0

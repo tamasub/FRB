@@ -1,0 +1,39 @@
+{
+  "daily_limit": 50,
+  "qiita": {
+    "enabled": true,
+    "username": "tamasub",
+    "timeout_seconds": 30
+  },
+  "paths": {
+    "database": "database/frb_articles.db",
+    "export": "export",
+    "logs": "logs"
+  },
+  "default_category": "unclassified",
+  "category_filenames": {
+    "unclassified": "Unclassified_All.md",
+    "frb": "FRB_All.md",
+    "launch": "Launch_All.md",
+    "studio": "Studio_All.md",
+    "ai_collaboration": "AI_Collaboration_All.md"
+  },
+  "hatena": {
+    "enabled": true,
+    "username": "tamasub364",
+    "blog_id": "tamasub364.hatenablog.com",
+    "timeout_seconds": 30
+  },
+  "note": {
+    "enabled": true,
+    "username": "juicy_roses3305",
+    "timeout_seconds": 30,
+    "request_interval_seconds": 1.0
+  },
+  "zenn": {
+    "enabled": true,
+    "username": "frb_tamasub",
+    "timeout_seconds": 30,
+    "request_interval_seconds": 1.0
+  }
+}
