@@ -4,6 +4,8 @@ emoji: "🧩"
 type: "idea"
 topics: ["ai", "ai協働", "設計", "個人開発", "思考拡張"]
 published: true
+image_root: "%images_Root_FRB_Images%"
+image_storage_mode: "hash"
 ---
 
 ## はじめに — AIが誤解したとき、もう一つ質問してみませんか？
@@ -18,6 +20,12 @@ AIが自分の発言を誤解したら、皆さんはどうしますか？
 
 ちなみに、今日やろうとしていたのは、ExcelのSUMIFS関数を自作のソフトウェアに取り込むことでした（笑）。
 
+---
+■ FRB-Launch
+
+![画像](/images/08/90/08903d02787311d98f5ade94a329ae08dad50ba91dbb0439de89618c98267e06.png)
+
+---
 :::message
 **FRB研究所：公開思考実験シリーズ**
 
