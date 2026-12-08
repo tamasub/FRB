@@ -88,7 +88,7 @@ AIを使えば、その作業は早くなるでしょう。
 
 でも……。
 
-**なんかい同じこと考えるねぇーーーーん！！（笑）**
+**なんかい同じこと言わせるねぇーーーーん！！（笑）**
 
 8月に、私はこんな記事を書きました。
 
@@ -253,6 +253,7 @@ AIに今日の仕事を手伝ってもらうだけでなく、次から同じ仕
 
 ■関連記事
 
+- [FRB研究所：公開思考実験 #1｜SUMIFSから始まり、AIの誤解で自分を知った話（笑）](https://zenn.dev/frb_tamasub/articles/frb-public-thought-experiment-01)
 - [AI承認駆動開発 #4｜チェック観点を「型」にする——Validation TypeからApproval Engineeringへ](https://zenn.dev/frb_tamasub/articles/ai-approval-driven-development-04-approval-eng)
 - [承認の蓄積に関する過去記事（Qiita）](https://qiita.com/tamasub/items/e293855800802a411a0e)
 - [FRB研究所 — 「同じ承認を二度させるなぁーーー！！」承認工学、ついに実装戦略へ（笑）～記者会見風～](https://qiita.com/tamasub/items/0778692845336c5b1538)
