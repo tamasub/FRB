@@ -133,3 +133,10 @@ urllib.error.HTTPError: HTTP Error 404: Not Found
 2026-12-06 20:37:04,953 INFO START mode=export
 2026-12-06 20:37:05,048 INFO Markdown: files=5 changed=0 output=F:\FRB\FRB_Blogs\export
 2026-12-06 20:37:05,049 INFO END exit=0
+2026-12-08 20:52:46,362 INFO START mode=daily
+2026-12-08 20:52:47,560 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 50, 'candidates': 0, 'restored': 0}
+2026-12-08 20:52:48,811 INFO hatena DAILY: received=33 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 33, 'candidates': 0, 'restored': 0}
+2026-12-08 20:52:57,346 INFO note DAILY: received=6 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 6, 'candidates': 0, 'restored': 0}
+2026-12-08 20:53:58,781 INFO zenn DAILY: received=50 verified_complete=False {'inserted': 1, 'updated': 0, 'unchanged': 49, 'candidates': 0, 'restored': 0}
+2026-12-08 20:53:59,304 INFO Markdown: files=5 changed=1 output=F:\FRB\FRB_Blogs\export
+2026-12-08 20:53:59,312 INFO END exit=0
