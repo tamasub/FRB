@@ -140,3 +140,17 @@ urllib.error.HTTPError: HTTP Error 404: Not Found
 2026-12-08 20:53:58,781 INFO zenn DAILY: received=50 verified_complete=False {'inserted': 1, 'updated': 0, 'unchanged': 49, 'candidates': 0, 'restored': 0}
 2026-12-08 20:53:59,304 INFO Markdown: files=5 changed=1 output=F:\FRB\FRB_Blogs\export
 2026-12-08 20:53:59,312 INFO END exit=0
+2026-12-09 19:22:28,763 INFO START mode=daily
+2026-12-09 19:22:29,789 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 1, 'updated': 0, 'unchanged': 49, 'candidates': 0, 'restored': 0}
+2026-12-09 19:22:30,940 INFO hatena DAILY: received=33 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 33, 'candidates': 0, 'restored': 0}
+2026-12-09 19:22:39,323 INFO note DAILY: received=6 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 6, 'candidates': 0, 'restored': 0}
+2026-12-09 19:23:40,309 INFO zenn DAILY: received=50 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 50, 'candidates': 0, 'restored': 0}
+2026-12-09 19:23:40,739 INFO Markdown: files=5 changed=1 output=F:\FRB\FRB_Blogs\export
+2026-12-09 19:23:40,748 INFO END exit=0
+2026-12-09 19:27:08,921 INFO START mode=daily
+2026-12-09 19:27:09,561 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 0, 'updated': 1, 'unchanged': 49, 'candidates': 0, 'restored': 0}
+2026-12-09 19:27:10,481 INFO hatena DAILY: received=33 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 33, 'candidates': 0, 'restored': 0}
+2026-12-09 19:27:18,783 INFO note DAILY: received=6 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 6, 'candidates': 0, 'restored': 0}
+2026-12-09 19:28:19,056 INFO zenn DAILY: received=50 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 50, 'candidates': 0, 'restored': 0}
+2026-12-09 19:28:19,391 INFO Markdown: files=5 changed=1 output=F:\FRB\FRB_Blogs\export
+2026-12-09 19:28:19,403 INFO END exit=0
