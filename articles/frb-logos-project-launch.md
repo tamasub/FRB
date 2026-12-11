@@ -2,7 +2,7 @@
 title: "FRB研究所 緊急記者会見！ 267KS発覚、そしてFRB Logos爆誕（笑）"
 emoji: "🎤"
 type: "idea"
-topics: ["ai", "ai駆動開発", "設計", "ソフトウェア開発", "frb"]
+topics: ["ai", "ai駆動開発", "設計", "ソフトウェア開発", "FRB研究所"]
 published: true
 ---
 

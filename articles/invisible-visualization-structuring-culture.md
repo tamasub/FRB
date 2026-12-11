@@ -2,7 +2,7 @@
 title: "『見えないものを可視化し、構造化する文化』という考え方にたどり着いた話"
 emoji: "🔍"
 type: "idea"
-topics: ["ai", "thinking", "markdown", "json", "frb"]
+topics: ["ai", "thinking", "markdown", "json", "FRB研究所"]
 published: true
 ---
 
