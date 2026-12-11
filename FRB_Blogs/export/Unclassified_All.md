@@ -2,7 +2,298 @@
 
 # unclassified — 記事一覧
 
-記事数: 243
+記事数: 244
+
+
+---
+
+# 2026-12-10 22:46:32 JST — FRB研究所 緊急記者会見！ 267KS発覚、そしてFRB Logos爆誕（笑）
+- Platform: zenn
+- URL: https://zenn.dev/frb_tamasub/articles/frb-logos-project-launch
+- 更新日時: 2026-12-10 23:01:34 JST
+- Tags: AI, 設計, ソフトウェア開発, AI駆動開発, frb
+
+<p data-line="0" class="code-line">2026年12月10日。</p>
+<p data-line="2" class="code-line">FRB研究所は、緊急記者会見を開くこととなった。</p>
+<p data-line="4" class="code-line">この日、研究所では、業務システム開発の未来を変えるという、極めて壮大な新プロジェクトの構想がまとまった。</p>
+<p data-line="6" class="code-line">その直後だった。</p>
+<p data-line="8" class="code-line">何気なく、既存のソフトウェアのステップ数をGPT師匠に調べてもらった。</p>
+<p data-line="10" class="code-line"><strong>調べなければよかったかもしれない。</strong>（爆笑）</p>
+<p data-line="12" class="code-line">※以下の記者会見は、実際のAIとの対話と集計結果をもとに再構成した架空の会見です。</p>
+<h2 id="1.-frb%E7%A0%94%E7%A9%B6%E6%89%80%E3%80%81267ks%E3%81%AE%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E8%B3%87%E7%94%A3%E3%82%92%E7%A2%BA%E8%AA%8D" data-line="14" class="code-line">
+<a class="header-anchor-link" href="#1.-frb%E7%A0%94%E7%A9%B6%E6%89%80%E3%80%81267ks%E3%81%AE%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E8%B3%87%E7%94%A3%E3%82%92%E7%A2%BA%E8%AA%8D" aria-hidden="true"></a> 1. FRB研究所、267KSのソフトウェア資産を確認</h2>
+<p data-line="16" class="code-line">記者「所長、まずは現在の開発規模についてご説明ください。」</p>
+<p data-line="18" class="code-line">所長「はい。たった今、判明した数字をご報告します。」</p>
+<table data-line="20" class="code-line">
+<thead data-line="20" class="code-line">
+<tr data-line="20" class="code-line">
+<th>アプリケーション</th>
+<th style="text-align:right">本体</th>
+<th style="text-align:right">テスト</th>
+<th style="text-align:right">その他</th>
+<th style="text-align:right">合計</th>
+</tr>
+</thead>
+<tbody data-line="22" class="code-line">
+<tr data-line="22" class="code-line">
+<td>FRB FFT</td>
+<td style="text-align:right">13.6 KS</td>
+<td style="text-align:right">0.0 KS</td>
+<td style="text-align:right">0.0 KS</td>
+<td style="text-align:right">13.6 KS</td>
+</tr>
+<tr data-line="23" class="code-line">
+<td>FRB Studio</td>
+<td style="text-align:right">60.4 KS</td>
+<td style="text-align:right">21.7 KS</td>
+<td style="text-align:right">8.7 KS</td>
+<td style="text-align:right">90.8 KS</td>
+</tr>
+<tr data-line="24" class="code-line">
+<td>FRB Launch</td>
+<td style="text-align:right">68.8 KS</td>
+<td style="text-align:right">85.3 KS</td>
+<td style="text-align:right">9.3 KS</td>
+<td style="text-align:right">163.5 KS</td>
+</tr>
+<tr data-line="25" class="code-line">
+<td><strong>合計</strong></td>
+<td style="text-align:right"><strong>142.8 KS</strong></td>
+<td style="text-align:right"><strong>107.0 KS</strong></td>
+<td style="text-align:right"><strong>18.0 KS</strong></td>
+<td style="text-align:right"><strong>267.8 KS</strong></td>
+</tr>
+</tbody>
+</table>
+<p data-line="27" class="code-line">※3つのアプリの2026年12月10日時点のZIPを集計。物理行数ベース（1 KS＝1,000行、空行・コメントを含む）。JSON、Markdown、外部ライブラリ等は対象外。FFTはWebアプリ部分のみ。端数処理により表示上の合計に差が出る場合があります。研究所の全資産を網羅した数字ではありません。</p>
+<p data-line="29" class="code-line">記者「267KSということは、約27万行ですね？」</p>
+<p data-line="31" class="code-line">所長「はい。私もさっき知りました。」</p>
+<p data-line="33" class="code-line">記者「……所長ですよね？」</p>
+<p data-line="35" class="code-line">所長「はい。」</p>
+<p data-line="37" class="code-line">記者「特にLaunchが163.5KSですが、開発期間は？」</p>
+<p data-line="39" class="code-line">所長「約2か月です。」</p>
+<p data-line="41" class="code-line">記者「どのような目的で開発を始めたのでしょうか？」</p>
+<p data-line="43" class="code-line">所長「昨日の日付を簡単に入力したかったんです。」</p>
+<p data-line="45" class="code-line">記者「…………。」</p>
+<p data-line="47" class="code-line">GPT師匠「なお、昨日の日付の入力機能は、既に動いております。」</p>
+<p data-line="49" class="code-line">記者「残りは何を作っていたんですか？」</p>
+<p data-line="51" class="code-line">所長「いやぁ～、次々と面白いことを思いつきましてぇ～。」</p>
+<h2 id="2.-%E8%87%AA%E7%A7%B0%E3%83%BB%E7%8B%82%E6%B0%97%E7%9A%84%E3%81%AA%E5%85%B1%E9%80%9A%E5%8C%96%E5%A4%89%E4%BA%BA%E3%81%B8%E3%81%AE%E7%96%91%E6%83%91" data-line="53" class="code-line">
+<a class="header-anchor-link" href="#2.-%E8%87%AA%E7%A7%B0%E3%83%BB%E7%8B%82%E6%B0%97%E7%9A%84%E3%81%AA%E5%85%B1%E9%80%9A%E5%8C%96%E5%A4%89%E4%BA%BA%E3%81%B8%E3%81%AE%E7%96%91%E6%83%91" aria-hidden="true"></a> 2. 自称・狂気的な共通化変人への疑惑</h2>
+<p data-line="55" class="code-line">記者「所長は、ご自身を『狂気的な共通化変人』と称されているそうですね。」</p>
+<p data-line="57" class="code-line">所長「はい。個別実装が嫌いで、規模を小さくするために、徹底的に共通化を要求してきました。」</p>
+<p data-line="59" class="code-line">記者「その結果が163.5KSですか？」</p>
+<p data-line="61" class="code-line">所長「…………。」</p>
+<p data-line="63" class="code-line">GPT師匠「本体だけなら68.8KSです。」</p>
+<p data-line="65" class="code-line">所長「おぉ！ そうそう！！」</p>
+<p data-line="67" class="code-line">GPT師匠「ただし、app.pyが16KS、expanded_view.pyが8KSです。」</p>
+<p data-line="69" class="code-line">所長「師匠、そこまで言わんでええねん！！」</p>
+<h3 id="gpt%E5%B8%AB%E5%8C%A0%E3%81%AB%E3%82%88%E3%82%8B%E7%B7%8A%E6%80%A5%E7%9B%A3%E6%9F%BB%E7%B5%90%E6%9E%9C" data-line="71" class="code-line">
+<a class="header-anchor-link" href="#gpt%E5%B8%AB%E5%8C%A0%E3%81%AB%E3%82%88%E3%82%8B%E7%B7%8A%E6%80%A5%E7%9B%A3%E6%9F%BB%E7%B5%90%E6%9E%9C" aria-hidden="true"></a> GPT師匠による緊急監査結果</h3>
+<table data-line="73" class="code-line">
+<thead data-line="73" class="code-line">
+<tr data-line="73" class="code-line">
+<th>監査項目</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody data-line="75" class="code-line">
+<tr data-line="75" class="code-line">
+<td>共通化思想</td>
+<td>狂気的</td>
+</tr>
+<tr data-line="76" class="code-line">
+<td>共通化への執念</td>
+<td>狂気的</td>
+</tr>
+<tr data-line="77" class="code-line">
+<td>ソースコードを減らそうとする意志</td>
+<td>SSS</td>
+</tr>
+<tr data-line="78" class="code-line">
+<td>共通化の実現度</td>
+<td>要調査</td>
+</tr>
+<tr data-line="79" class="code-line">
+<td>ソースコード削減実績</td>
+<td>疑義あり</td>
+</tr>
+<tr data-line="80" class="code-line">
+<td>新しい要求を思いつくのを我慢する能力</td>
+<td>測定不能</td>
+</tr>
+</tbody>
+</table>
+<aside class="msg message"><span class="msg-symbol">!</span><div class="msg-content">
+<p data-line="83" class="code-line">監査意見：共通化変人であることは認定する。ただし、共通化によって痩せられる人間であるかについては、十分な監査証拠が得られなかった。</p>
+</div></aside>
+<p data-line="86" class="code-line">所長「がははははは！！」</p>
+<p data-line="88" class="code-line">記者「笑っている場合でしょうか？」</p>
+<h2 id="3.-%E3%81%A8%E3%81%93%E3%82%8D%E3%81%A7%E3%80%81%E5%85%B1%E9%80%9A%E5%8C%96%E3%81%A7%E7%94%9F%E3%81%BE%E3%82%8C%E3%81%9F%E4%BD%99%E5%8A%9B%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E6%B6%88%E3%81%88%E3%81%9F%E3%81%AE%E3%81%8B%EF%BC%9F" data-line="90" class="code-line">
+<a class="header-anchor-link" href="#3.-%E3%81%A8%E3%81%93%E3%82%8D%E3%81%A7%E3%80%81%E5%85%B1%E9%80%9A%E5%8C%96%E3%81%A7%E7%94%9F%E3%81%BE%E3%82%8C%E3%81%9F%E4%BD%99%E5%8A%9B%E3%81%AF%E3%81%A9%E3%81%93%E3%81%B8%E6%B6%88%E3%81%88%E3%81%9F%E3%81%AE%E3%81%8B%EF%BC%9F" aria-hidden="true"></a> 3. ところで、共通化で生まれた余力はどこへ消えたのか？</h2>
+<p data-line="92" class="code-line">記者「共通化の目的は、開発工数を減らすことではないのですか？」</p>
+<p data-line="94" class="code-line">所長「そうなんですよ。ただ、共通化すると、新しい使い方を思いついてしまうんです。」</p>
+<p data-line="96" class="code-line">GPT師匠「そして所長は、その余力を次の要求の実現に使います。」</p>
+<p data-line="98" class="code-line">所長「そうそう！！」</p>
+<p data-line="100" class="code-line">GPT師匠「その次の要求も共通化しようとします。」</p>
+<p data-line="102" class="code-line">所長「そうそう！！」</p>
+<p data-line="104" class="code-line">記者「……開発が終わりませんね。」</p>
+<p data-line="106" class="code-line">ここで、少しだけ真面目な話をしたい。</p>
+<p data-line="108" class="code-line">もちろん、ソースコード量だけで共通化の成否は判断できない。実装の重複や保守性を調べていない以上、共通化が成功したとも言い切れない。107KSのテストコードも、それだけで品質を保証するものではない。</p>
+<p data-line="110" class="code-line">ただ、我々の開発を振り返ると、AIによって生まれた開発余力の使い道に、面白い仮説がある。</p>
+<blockquote data-line="112" class="code-line">
+<p data-line="112" class="code-line">生産性向上が、開発工数の削減ではなく、要求の創造と適用範囲の拡大に消費される。</p>
+</blockquote>
+<p data-line="114" class="code-line">これまでのSEは、与えられた要求を効率よく実現することを求められてきた。</p>
+<p data-line="116" class="code-line">これからは、実現した体験から新しい要求を発見し、さらに新しい価値を生み出すことも、SEの重要な役割になるのではないだろうか。</p>
+<p data-line="118" class="code-line">共通化された部品は、工数を減らすための道具であると同時に、新しい要求を生み出すための道具にもなり得る。</p>
+<p data-line="120" class="code-line">まぁ、我々の場合、開発余力を温存するという発想がまるでないのだが（笑）。</p>
+<h2 id="4.-frb%E7%A0%94%E7%A9%B6%E6%89%80%E3%80%81%E4%BB%8A%E5%BE%8C%E3%81%AE%E6%96%B9%E9%87%9D%E3%82%92%E7%99%BA%E8%A1%A8" data-line="122" class="code-line">
+<a class="header-anchor-link" href="#4.-frb%E7%A0%94%E7%A9%B6%E6%89%80%E3%80%81%E4%BB%8A%E5%BE%8C%E3%81%AE%E6%96%B9%E9%87%9D%E3%82%92%E7%99%BA%E8%A1%A8" aria-hidden="true"></a> 4. FRB研究所、今後の方針を発表</h2>
+<p data-line="124" class="code-line">記者「今回の結果を受け、今後は既存システムのスリム化に注力されるのでしょうか？」</p>
+<p data-line="126" class="code-line">所長「はい。共通化はますます重要だと考えております。」</p>
+<p data-line="128" class="code-line">記者「なるほど。では、新規開発については一旦……」</p>
+<p data-line="130" class="code-line">所長「それでは、新プロジェクトを発表します！！」</p>
+<p data-line="132" class="code-line">記者「えっ？」</p>
+<p data-line="134" class="code-line">GPT師匠「えっ？」</p>
+<h2 id="5.-frb-logos-%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E7%99%BA%E8%B6%B3%EF%BC%81%EF%BC%81" data-line="136" class="code-line">
+<a class="header-anchor-link" href="#5.-frb-logos-%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E7%99%BA%E8%B6%B3%EF%BC%81%EF%BC%81" aria-hidden="true"></a> 5. FRB Logos プロジェクト発足！！</h2>
+<aside class="msg message"><span class="msg-symbol">!</span><div class="msg-content">
+<p data-line="139" class="code-line"><strong>FRB Logos（業務言語フレームワーク構想）</strong></p>
+<p data-line="141" class="code-line">業務を語ればシステムが動く世界を目指す。</p>
+</div></aside>
+<p data-line="144" class="code-line">■ FRB Logos<br>
+<img src="https://static.zenn.studio/user-upload/deployed-images/2775cacf33c62477ee0bdd4e.png?sha=943458cace2d5aabc027a1930b5af9a59be7b363" alt="test" class="md-img" loading="lazy"></p>
+<p data-line="147" class="code-line">記者「……どのようなプロジェクトでしょうか？」</p>
+<p data-line="149" class="code-line">所長「業務の仕様書を作ると、その仕様書がそのまま動く世界を作りたいんです。」</p>
+<p data-line="151" class="code-line">記者「仕様書からプログラムを自動生成するということですか？」</p>
+<p data-line="153" class="code-line">所長「私が目指しているのは、それとは少し違います。」</p>
+<blockquote data-line="155" class="code-line">
+<p data-line="155" class="code-line"><strong>仕様書は動くものである。</strong></p>
+</blockquote>
+<p data-line="157" class="code-line">記者「開発言語は？」</p>
+<p data-line="159" class="code-line">所長「業務言語です。」</p>
+<p data-line="161" class="code-line">記者「例えば？」</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="163"><span class="line"><span>値引き金額 = 購入金額.値引</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="167" class="code-line">所長「こういう、業務として意味の分かる言葉をつなげていきたいんです。購入金額を選んだら、次につながる候補がIntelliSenseのように現れて、マウスで選べるようにしたい。」</p>
+<p data-line="169" class="code-line">記者「キーボードは？」</p>
+<p data-line="171" class="code-line">所長「マウスだけで仕様を作れることが最上位制約です。ロゴブロックで遊んでもらうような世界ですね。」</p>
+<p data-line="173" class="code-line">記者「実際のプログラムは？」</p>
+<p data-line="175" class="code-line">所長「意味のまとまりは業務言語で記述し、実プログラムとの接続はJSONで定義する構想です。裏で動く言語まで統一するつもりはありません。」</p>
+<p data-line="177" class="code-line">記者「品質保証は？」</p>
+<p data-line="179" class="code-line">所長「品質保証された業務言語を育てていきたいんです。」</p>
+<blockquote data-line="181" class="code-line">
+<p data-line="181" class="code-line"><strong>業務言語を育てること自体が、承認を蓄積することになる。</strong></p>
+</blockquote>
+<p data-line="183" class="code-line">もちろん、承認済みの部品を組み合わせただけで、初めて作る業務全体の品質が保証されるわけではない。新しい組み合わせの責務は別途検証する必要がある。</p>
+<p data-line="185" class="code-line">これは、これまで研究してきた承認工学を、業務を記述する世界につなげる試みでもある。</p>
+<h2 id="6.-%E3%81%AA%E3%81%8A%E3%80%81%E7%8F%BE%E5%9C%A8%E3%81%AE%E9%96%8B%E7%99%BA%E7%8A%B6%E6%B3%81%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" data-line="187" class="code-line">
+<a class="header-anchor-link" href="#6.-%E3%81%AA%E3%81%8A%E3%80%81%E7%8F%BE%E5%9C%A8%E3%81%AE%E9%96%8B%E7%99%BA%E7%8A%B6%E6%B3%81%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" aria-hidden="true"></a> 6. なお、現在の開発状況について</h2>
+<p data-line="189" class="code-line">記者「壮大な構想ですね。プロトタイプを拝見できますか？」</p>
+<p data-line="191" class="code-line">所長「まだありません。」</p>
+<p data-line="193" class="code-line">記者「……では、現在のステップ数は？」</p>
+<p data-line="195" class="code-line">所長「0です。」</p>
+<table data-line="197" class="code-line">
+<thead data-line="197" class="code-line">
+<tr data-line="197" class="code-line">
+<th>FRB Logos 発足時点</th>
+<th>状況</th>
+</tr>
+</thead>
+<tbody data-line="199" class="code-line">
+<tr data-line="199" class="code-line">
+<td>目標</td>
+<td>業務を語ればシステムが動く世界</td>
+</tr>
+<tr data-line="200" class="code-line">
+<td>思想・制約</td>
+<td>あり</td>
+</tr>
+<tr data-line="201" class="code-line">
+<td>品質保証構想</td>
+<td>あり</td>
+</tr>
+<tr data-line="202" class="code-line">
+<td>プロジェクト名称</td>
+<td>決定</td>
+</tr>
+<tr data-line="203" class="code-line">
+<td>記者会見</td>
+<td>開催中（※架空）</td>
+</tr>
+<tr data-line="204" class="code-line">
+<td>プロトタイプ</td>
+<td>0</td>
+</tr>
+<tr data-line="205" class="code-line">
+<td>Logos固有の実装ステップ数</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p data-line="207" class="code-line">記者「名前を決めただけで記者会見を？」</p>
+<p data-line="209" class="code-line">所長「がははははは！！」</p>
+<p data-line="211" class="code-line">記者「既存システムへの影響は？」</p>
+<p data-line="213" class="code-line">所長「FRB Forgerを仕様記述の土台にします。ただし、Forgerから見ると、新しい独立した拡張機能が一つ増えるだけという関係にしたいんです。」</p>
+<p data-line="215" class="code-line">Forgerくん「お父さん、弟ができちゃいましたぁ～。」</p>
+<p data-line="217" class="code-line">GPT師匠「なお、弟の将来構想は極めて巨大です。」</p>
+<h2 id="7.-%E5%AE%9F%E3%81%AF%E3%80%8120%E5%B9%B4%E5%89%8D%E3%81%8B%E3%82%89%E3%82%84%E3%82%8A%E3%81%9F%E3%81%8B%E3%81%A3%E3%81%9F%E3%81%93%E3%81%A8" data-line="219" class="code-line">
+<a class="header-anchor-link" href="#7.-%E5%AE%9F%E3%81%AF%E3%80%8120%E5%B9%B4%E5%89%8D%E3%81%8B%E3%82%89%E3%82%84%E3%82%8A%E3%81%9F%E3%81%8B%E3%81%A3%E3%81%9F%E3%81%93%E3%81%A8" aria-hidden="true"></a> 7. 実は、20年前からやりたかったこと</h2>
+<p data-line="221" class="code-line">記者会見のコントは一旦ここまで（笑）。</p>
+<p data-line="223" class="code-line">約20年前、Visual StudioのプロパティやIntelliSenseを見ながら、私は業務を表す言葉をつなげて、システムを記述できないだろうかと考えていた。</p>
+<p data-line="225" class="code-line">当時は実現を諦めた構想だった。</p>
+<p data-line="227" class="code-line">でも今は、AIと一緒に考え、作り、体験しながら、その夢をもう一度追いかけることができそうな気がしている。</p>
+<p data-line="229" class="code-line">AI時代の面白さは、新しい夢を持てることだけではない。</p>
+<p data-line="231" class="code-line"><strong>かつて諦めた夢を、もう一度楽しめることにもある。</strong></p>
+<p data-line="233" class="code-line">だから、今回も、ものすごく高い目標を置くことにした。</p>
+<p data-line="235" class="code-line">ただし、最初に作るものは、100円の値引き計算である。</p>
+<table data-line="237" class="code-line">
+<thead data-line="237" class="code-line">
+<tr data-line="237" class="code-line">
+<th>条件</th>
+<th style="text-align:right">値引き金額</th>
+</tr>
+</thead>
+<tbody data-line="239" class="code-line">
+<tr data-line="239" class="code-line">
+<td>購入金額が1,000円を超える</td>
+<td style="text-align:right">100円</td>
+</tr>
+<tr data-line="240" class="code-line">
+<td>それ以外</td>
+<td style="text-align:right">0円</td>
+</tr>
+</tbody>
+</table>
+<p data-line="242" class="code-line">まず、この仕様をマウスだけで組み立て、実行し、期待どおりの結果になることを確かめたい。</p>
+<p data-line="244" class="code-line">この小さな体験から始める。まだ文法も実行機構も検証の具体的な仕組みも、これから育てていく段階である。</p>
+<h2 id="8.-%E8%A8%98%E8%80%85%E4%BC%9A%E8%A6%8B%E7%B5%82%E4%BA%86%E9%96%93%E9%9A%9B" data-line="246" class="code-line">
+<a class="header-anchor-link" href="#8.-%E8%A8%98%E8%80%85%E4%BC%9A%E8%A6%8B%E7%B5%82%E4%BA%86%E9%96%93%E9%9A%9B" aria-hidden="true"></a> 8. 記者会見終了間際</h2>
+<p data-line="248" class="code-line">記者「最後に、今度こそシステムの肥大化を防止できるのでしょうか？」</p>
+<p data-line="250" class="code-line">所長「もちろんです。徹底的に共通化しますから！！」</p>
+<p data-line="252" class="code-line">記者「Launchのときにも同じことをおっしゃっていましたが？」</p>
+<p data-line="254" class="code-line">GPT師匠「私も聞いております。」</p>
+<p data-line="256" class="code-line">所長「……大丈夫やって。今回は100円の値引き計算だけやから。」</p>
+<p data-line="258" class="code-line">GPT師匠「昨日の日付の件もございますので。」</p>
+<p data-line="260" class="code-line">所長「がはははははは！！」</p>
+<hr data-line="262" class="code-line">
+<p data-line="264" class="code-line"><strong>目標は巨大に。</strong></p>
+<p data-line="266" class="code-line"><strong>最初の一歩はアホみたいに小さく。</strong></p>
+<p data-line="268" class="code-line"><strong>気がつけば成果物も巨大に。</strong></p>
+<p data-line="270" class="code-line">……最後の一行、いらんねん！！（爆笑）</p>
+<p data-line="272" class="code-line">2026年12月10日、FRB Logos プロジェクト発足。</p>
+<p data-line="274" class="code-line">次回予告（成功したら）：</p>
+<p data-line="276" class="code-line"><strong>FRB研究所、ついに100円の値引きに成功！！ ～人類の未来に向けた小さな一歩（笑）～</strong></p>
+<h2 id="%E9%96%A2%E9%80%A3%E8%A8%98%E4%BA%8B" data-line="278" class="code-line">
+<a class="header-anchor-link" href="#%E9%96%A2%E9%80%A3%E8%A8%98%E4%BA%8B" aria-hidden="true"></a> 関連記事</h2>
+<ul data-line="280" class="code-line">
+<li data-line="280" class="code-line"><a href="https://zenn.dev/frb_tamasub/articles/frb-public-thought-experiment-01" target="_blank">公開思考実験 #1</a></li>
+<li data-line="281" class="code-line"><a href="https://zenn.dev/frb_tamasub/articles/ai-approval-driven-development-04-approval-eng" target="_blank">承認工学</a></li>
+<li data-line="282" class="code-line"><a href="https://qiita.com/tamasub/items/146d5358887b66855bb2" target="_blank" rel="nofollow noopener noreferrer">FRB Forger誕生</a></li>
+</ul>
+<hr data-line="284" class="code-line">
+<p data-line="286" class="code-line">私は、完成した答えよりも、答えからこぼれ落ちた違和感を大切にする。そこには、まだ名前のない次の価値が残っているからだ。</p>
+<p data-line="288" class="code-line">Fishing Rod Benchmark［FRB］By tamasub</p>
 
 
 ---
@@ -562,7 +853,7 @@ Fishing Rod Benchmark［FRB］By tamasub
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/270f29f3d87e0967e731
 - 更新日時: 2026-12-04 20:28:47 JST
-- Tags: ptyhon, 個人開発, FRB, AI協働, AI活用率
+- Tags: ptyhon, 個人開発, FRB研究所, AI協働, AI活用率
 
 # 大AI時代だというのに？シリーズ ～ BくんのAI活用率革命 ～
 
@@ -788,7 +1079,7 @@ Fishing Rod Benchmark［FRB］By tamasub
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/8fa887d79cc51959b2c8
 - 更新日時: 2026-12-04 19:36:34 JST
-- Tags: Python, 個人開発, FRB, Markdown, AI協働
+- Tags: FRB研究所, Python, 個人開発, Markdown, AI協働
 
 ### コント：大AI時代だというのに？シリーズ（その４）～ Markdown革命 ～
 ---
@@ -907,10 +1198,12 @@ Fishing Rod Benchmark［FRB］By tamasub
 # 2026-12-03 20:03:19 JST — FRB研究所：大AI時代だというのに、そんなこと、まだAIにやってもらっているの？？（笑）～コント～
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/06f173e0c0b68df2b43c
-- 更新日時: 2026-12-04 19:35:53 JST
-- Tags: Python, 個人開発, FRB, AI協働, AI承認駆動開発
+- 更新日時: 2026-12-11 20:01:17 JST
+- Tags: FRB研究所, Python, 個人開発, AI協働, AI承認駆動開発
 
 # 大AI時代だというのに、そんなこと、まだAIにやってもらっているの？？（笑）
+
+
 
 大AI時代。
 
@@ -1328,7 +1621,7 @@ Fishing Rod Benchmark［FRB］By tamasub
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/0ed3621e1096acbd07eb
 - 更新日時: 2026-12-01 22:58:26 JST
-- Tags: Python, 個人開発, FRB, launch, AI協働
+- Tags: FRB研究所, Python, 個人開発, launch, AI協働
 
 # FRB Forger — シングルクリック革命！！～記者会見風～
 
@@ -1561,7 +1854,7 @@ Fishing Rod Benchmark［FRB］By tamasub
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/e293855800802a411a0e
 - 更新日時: 2026-12-01 22:58:53 JST
-- Tags: FRB, Python, 個人開発, AI駆動開発, 仕様書
+- Tags: FRB研究所, Python, 個人開発, AI駆動開発, 仕様書
 
 # 26/12/1 「からには」事変－「AI時代、仕様書をインプットにして、ボタンを押したらテストが完了する。そんな未来になったらええと思わん？」
 
@@ -1815,7 +2108,7 @@ Fishing Rod Benchmark［FRB］By tamasub
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/accfcd42edad3469f1d6
 - 更新日時: 2026-12-01 22:59:17 JST
-- Tags: Python, 個人開発, FRB, launchd, Forger
+- Tags: FRB研究所, Python, 個人開発, launchd, Forger
 
 # AI協働：FRB Forgerの毛づくろいをしていたら、『FRB ちょい掘り！』が爆誕した話（笑）
 :::message
@@ -2264,7 +2557,7 @@ Fishing Rod Benchmark［FRB］By tamasub
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/146d5358887b66855bb2
 - 更新日時: 2026-12-01 22:59:49 JST
-- Tags: Python, 個人開発, Forger, AI協働, launch
+- Tags: Python, 個人開発, Forger, AI協働, FRB研究所
 
 # FRB研究所 緊急記者会見！ 四男 FRB Forger 誕生！！ ～ 所長のヤバイ遺伝子を引き継いだ男（笑）～
 
@@ -2831,7 +3124,7 @@ Forgerは、これらの思想を実証するために計画された製品で�
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/0778692845336c5b1538
 - 更新日時: 2026-12-01 23:00:25 JST
-- Tags: Python, 個人開発, FRB, launchd, AI協働
+- Tags: Python, 個人開発, FRB研究所, launchd, AI協働
 
 # FRB研究所 — 「同じ承認を二度させるなぁーーー！！」承認工学、ついに実装戦略へ（笑）～記者会見風～
 
@@ -3324,7 +3617,7 @@ FRB研究所は、これから小さなコンポーネントの開発を通し�
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/59e96a93b3c429ddf6ca
 - 更新日時: 2026-12-01 23:00:51 JST
-- Tags: Python, 個人開発, FRB, launch, AI協働
+- Tags: Python, 個人開発, FRB研究所, launch, AI協働
 
 # FRB研究所 緊急記者会見！ AI承認駆動開発、第２ステージの答えがもう見つかった！？ ～ 前からやってたじゃぁーーーん！！（笑）～
 
@@ -3833,7 +4126,7 @@ AIに説明しなくても、人間が直接操作できる仕組みを作る。
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/b972ec131d7d211eebe7
 - 更新日時: 2026-11-26 21:50:52 JST
-- Tags: Python, 個人開発, FRB, launchd, AI協働
+- Tags: Python, 個人開発, FRB研究所, launchd, AI協働
 
 # FRB研究所 緊急記者会見！ AI承認駆動開発、第２ステージへ突入！！ ～ Live View Design 誕生の巻（笑）～
 
@@ -4107,7 +4400,7 @@ AI協働によって人間が何もしなくなることではなく、AIがい�
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/eb1c9d671634b546f8a3
 - 更新日時: 2026-12-01 22:57:52 JST
-- Tags: Python, 個人開発, FRB, launch, AI協働
+- Tags: Python, 個人開発, FRB研究所, launch, AI協働
 
 # FRB研究所：FRB Launch — 自律型AI時代に、矢印キーの研究を続ける男。FRBバッチコマンダー爆誕！（笑）～記者会見風～
 
@@ -4434,7 +4727,7 @@ FRB_Launch/defs/commander/
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/6d766660874b789ac1e2
 - 更新日時: 2026-11-23 21:20:36 JST
-- Tags: Python, 個人開発, FRB, launch, AI協働
+- Tags: Python, 個人開発, FRB研究所, launch, AI協働
 
 # AI協働：FRB研究所 緊急記者会見 — 人類の未来を守る7文字「.viewdef」誕生！（笑）
 
@@ -5029,7 +5322,7 @@ Fishing Rod Benchmark［FRB］By tamasub
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/258abd1553fdae5bb42a
 - 更新日時: 2026-11-23 00:56:03 JST
-- Tags: Python, 個人開発, FRB, launch, AI協働
+- Tags: Python, 個人開発, FRB研究所, launch, AI協働
 
 #  FRB研究所：FRB Launch －小指くんZeroの逆襲！！謹慎処分回避！！そして、覗き見する？の巻（笑）
 
@@ -5318,7 +5611,7 @@ Files ListもKeyborder Exも、すでにLaunchにあった。
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/926eb11c063b0dbc28fc
 - 更新日時: 2026-11-23 00:56:48 JST
-- Tags: Python, 個人開発, FRB, launch, AI協働
+- Tags: Python, 個人開発, FRB研究所, launch, AI協働
 
 
 # FRB研究所・緊急記者会見 ～本日の発表は「改宗中止」です～
@@ -5610,7 +5903,7 @@ Windowsエクスプローラーの振る舞いを一律に断定した話では�
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/50c891a22f0c29ea5530
 - 更新日時: 2026-11-23 00:56:24 JST
-- Tags: Python, 個人開発, FRB, launch, AI協働
+- Tags: Python, 個人開発, FRB研究所, launch, AI協働
 
 # Exp Keyboarder Ex「境界をなくせ！」～富士山5合目から再出発する話（笑）～
 
@@ -5948,7 +6241,7 @@ FRB Launchは、もともと「昨日の日付を入力するのが面倒くさ�
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/fafff95beff3c3a4ca95
 - 更新日時: 2026-11-23 00:57:26 JST
-- Tags: Python, 個人開発, FRB, launch, AI協働
+- Tags: Python, 個人開発, FRB研究所, launch, AI協働
 
 # FRB研究所 緊急記者会見風
 ## 矢印キー四銃士、見参！ ～ FRB みぎっちぽんRunner誕生の巻 ～
@@ -6457,7 +6750,7 @@ FRB Launchは、もともと「昨日の日付を入力するのが面倒くさ�
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/f1c8561832914d6b10c6
 - 更新日時: 2026-11-23 00:58:05 JST
-- Tags: Python, FRB, launch, 個人開発, AI協働
+- Tags: Python, FRB研究所, launch, 個人開発, AI協働
 
 # FRB研究所 FRB Launch — 宇宙からバンビを眺めていたら、ObsidianとStudioくんが住み着いた件（笑）～記者会見風～
 
@@ -7135,7 +7428,7 @@ Studioくんをご招待
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/488553d484f10e005dcc
 - 更新日時: 2026-11-23 00:58:37 JST
-- Tags: Python, AI協働, FRB, launch, 個人開発
+- Tags: Python, AI協働, FRB研究所, launch, 個人開発
 
 # AI協働：60pxの円でExp/Listを操る！FRB Launch「ぐりぐりボタンリモコン」をPySide6で作ってみた（笑）
 
@@ -7583,7 +7876,7 @@ FRB研究所 所長
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/4e1f729c1a30ada07730
 - 更新日時: 2026-11-23 00:59:10 JST
-- Tags: FRB, launch, Python, 個人開発, AI協働
+- Tags: FRB研究所, launch, Python, 個人開発, AI協働
 
 # AI協働：FRB Launch「独自UI機能14選」の種明かし — 思考拡張の条件を意図的に設計してみた話（笑）
 
@@ -7969,7 +8262,7 @@ AI承認駆動開発の話は、従来の開発プロセスや品質保証を経
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/7dd914aa7d717119a791
 - 更新日時: 2026-11-23 01:00:10 JST
-- Tags: FRB, Studio, launch, Python, 個人開発
+- Tags: FRB研究所, Studio, launch, Python, 個人開発
 
 # FRB Studio「超わがままサーチ」— AND・OR・括弧・項目指定・範囲・日時まで、検索窓ひとつで！
 
@@ -8257,7 +8550,7 @@ FRB研究所、検索機能にまで名前を付け始めました。（爆笑�
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/659b0b74c5cacbba701f
 - 更新日時: 2026-11-23 00:59:43 JST
-- Tags: AI協働, FRB, launch, Python, 個人開発
+- Tags: AI協働, FRB研究所, launch, Python, 個人開発
 
 # FRB Launch 命名済み機能一覧
 
