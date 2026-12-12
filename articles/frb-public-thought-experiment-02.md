@@ -7,7 +7,7 @@ published: true
 image_root: "%images_Root_FRB_Images%"
 image_storage_mode: "hash"
 ---
-
+　
 ## はじめに — メールの追伸に、こんなことを書いてみた（笑）
 
 2026年12月8日。
