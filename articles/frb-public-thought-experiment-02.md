@@ -3,7 +3,7 @@ title: "FRB研究所：公開思考実験 #2｜AIに作業をさせるのでは�
 emoji: "🧩"
 type: "idea"
 topics: ["ai", "ai協働", "承認工学", "設計", "思考拡張"]
-published: false
+published: true
 image_root: "%images_Root_FRB_Images%"
 image_storage_mode: "hash"
 ---
