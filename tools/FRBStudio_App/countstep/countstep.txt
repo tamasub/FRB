@@ -1,6 +1,0 @@
-count_js_steps run_datetime: 2026/12/10 21:41:02.81
-target_folder: F:\FRB\tools\FRBStudio_App
-exclude_folder: js\lib\mermaid
-script: F:\FRB_Apps\FRB_Studio\count_js_steps.py
-
-対象の .js ファイルがありません。

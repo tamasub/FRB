@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "FRB_Blogs/export/Unclassified_All.md",
+                "file": "tools/FRBLogos_Lab/out/qiita/20261212_093002_206158/preview/trace.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Unclassified_All"
+              "title": "trace"
             }
           }
         ]
@@ -191,6 +191,26 @@
   },
   "active": "66b632a1506527bd",
   "lastOpenFiles": [
+    "tools/FRBLogos_Lab/__pycache__/console_operations.cpython-314.pyc",
+    "tools/FRBLogos_Lab/run_console.py",
+    "tools/FRBLogos_Lab/README_CONSOLE.md",
+    "tools/FRBLogos_Lab/console_operations.py",
+    "tools/FRBLogos_Lab/console_def.json",
+    "tools/FRBLogos_Lab/console_ui/console.css",
+    "tools/FRBLogos_Lab/console_ui/index.html",
+    "tools/FRBLogos_Lab/console_ui/console.js",
+    "tools/FRBLogos_Lab/console_ui",
+    "tools/FRBLogos_Lab/test_console.py",
+    "tools/FRBLogos_Lab/out/qiita/20261212_093146_808923/apply/trace.md",
+    "tools/FRBLogos_Lab/out/qiita/20261212_093146_808923/apply/trace.json",
+    "tools/FRBLogos_Lab/out/qiita/20261212_093146_808923/apply/results.json",
+    "tools/FRBLogos_Lab/out/qiita/20261212_093146_808923/preview/trace.md",
+    "tools/FRBLogos_Lab/README.md",
+    "tools/FRBLogos_Lab/out/qiita/20261212_093002_206158/apply/trace.md",
+    "tools/FRBLogos_Lab/out/qiita/20261212_093002_206158/preview/trace.md",
+    "tools/FRBLogos_Lab/out/qiita/20261212_092931_703853/preview/trace.md",
+    "tools/FRBLogos_Lab/README_QIITA.md",
+    "tools/FRBLogos_Lab/out/trace.md",
     "articles/ai-collaboration04-humanintheloop.md",
     "Qiita_CLI/public/bbbb.md",
     "FRB_Blog/AI協働044_generic_editor_体験の自己組織化.md",

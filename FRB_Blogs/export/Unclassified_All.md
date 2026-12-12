@@ -2,7 +2,328 @@
 
 # unclassified — 記事一覧
 
-記事数: 244
+記事数: 245
+
+
+---
+
+# 2026-12-11 23:05:53 JST — FRB研究所 緊急記者会見！ 半年で267.8KSを130KSへ！！ なお、機能は10倍を想像しております（笑）
+- Platform: zenn
+- URL: https://zenn.dev/frb_tamasub/articles/frb-logos-130ks-challenge
+- 更新日時: 2026-12-11 23:15:28 JST
+- Tags: AI, 個人開発, 設計, ai協働, frb研究所
+
+<p data-line="0" class="code-line">2026年12月11日。</p>
+<p data-line="2" class="code-line">昨日、FRB研究所は、新プロジェクト「FRB Logos」の発足を発表した。</p>
+<p data-line="4" class="code-line">そして、次回予告として、こんなことを書いていた。</p>
+<p data-line="6" class="code-line"><strong>FRB研究所、ついに100円の値引きに成功！！ ～人類の未来に向けた小さな一歩（笑）～</strong></p>
+<p data-line="8" class="code-line"><a href="https://zenn.dev/frb_tamasub/articles/frb-logos-project-launch" target="_blank">前回の記者会見：267KS発覚、そしてFRB Logos爆誕（笑）</a></p>
+<p data-line="10" class="code-line">ところが、翌日の今日、再び緊急記者会見を開くこととなった。</p>
+<p data-line="12" class="code-line">※以下は、実際のAIとの対話をもとに再構成した架空の記者会見です。研究は本気です。記者会見はコントです（笑）。</p>
+<h2 id="1.-%E7%B1%B3%E5%9B%BDfrb%E3%81%AB%E5%AF%BE%E6%8A%97%E3%81%99%E3%82%8B%E3%81%93%E3%81%A8%E3%81%AB%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F" data-line="14" class="code-line">
+<a class="header-anchor-link" href="#1.-%E7%B1%B3%E5%9B%BDfrb%E3%81%AB%E5%AF%BE%E6%8A%97%E3%81%99%E3%82%8B%E3%81%93%E3%81%A8%E3%81%AB%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F" aria-hidden="true"></a> 1. 米国FRBに対抗することにしました</h2>
+<p data-line="16" class="code-line"><strong>記者：</strong> 所長、昨日発表された100円の値引き計算は成功されたのでしょうか？</p>
+<p data-line="18" class="code-line"><strong>所長：</strong> いいえ。本日は米国FRBについてご報告があります。</p>
+<p data-line="20" class="code-line"><strong>記者：</strong> ……はい？</p>
+<p data-line="22" class="code-line">先日、Googleで「FRB研究所」を検索したところ、私の閲覧環境では、我々の記事が米国FRBの経済研究ページより上に表示されていた。</p>
+<p data-line="25" class="code-line"><img src="https://static.zenn.studio/user-upload/deployed-images/2070812f745fd5f49229bf46.png?sha=cf527af4d4aca8060e3202ea13b282d3badba83a" alt="画像" class="md-img" loading="lazy"></p>
+<p data-line="27" class="code-line">GPT師匠は、米国FRBを我々のライバルに認定してしまった（笑）。</p>
+<p data-line="29" class="code-line">そこで、Qiitaの記事に付けていた「FRB」というタグを「FRB研究所」に一括変更しようと思ったのである。</p>
+<p data-line="31" class="code-line"><strong>記者：</strong> なるほど。タグの一括変換ツールを作られたのですね？</p>
+<p data-line="33" class="code-line"><strong>所長：</strong> いいえ。FRB Logosの設計思想を考えていました。</p>
+<p data-line="35" class="code-line"><strong>記者：</strong> ………………。</p>
+<h2 id="2.-frb-logos%E3%81%AE%E6%AD%A3%E4%BD%93%E3%81%8C%E8%A6%8B%E3%81%88%E3%81%A6%E3%81%8D%E3%81%9F" data-line="37" class="code-line">
+<a class="header-anchor-link" href="#2.-frb-logos%E3%81%AE%E6%AD%A3%E4%BD%93%E3%81%8C%E8%A6%8B%E3%81%88%E3%81%A6%E3%81%8D%E3%81%9F" aria-hidden="true"></a> 2. FRB Logosの正体が見えてきた</h2>
+<p data-line="39" class="code-line">例えば、こんな業務記述を想像してみた。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="41"><span class="line"><span>対象記事 = ブログ.Qiita.記事一覧</span></span>
+<span class="line"><span>変更後記事 = 対象記事.タグ変換(FRB → FRB研究所)</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="46" class="code-line">ここで、私がやりたかったのは、プログラムのクラス構造をそのまま業務記述に持ち込むことではない。</p>
+<p data-line="48" class="code-line">例えば、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="50"><span class="line"><span>ブログ.Qiita.検索</span></span>
+<span class="line"><span>ブログ.Zenn.検索</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="55" class="code-line">という能力を定義したとき、「ブログ」という実体プログラムは存在しなくてもいい。</p>
+<p data-line="57" class="code-line">しかし、将来的には、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="59"><span class="line"><span>ブログ.検索</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="63" class="code-line">という、ブログサービスを横断した検索能力を持たせてもいい。</p>
+<p data-line="65" class="code-line">業務上の意味を表す名称が気に入らなくなったら、実態プログラムに影響を与えずに名称を変更したい。</p>
+<p data-line="67" class="code-line">逆に、保証すべき責務を維持できるなら、実態プログラムを別のプログラムに差し替えてもいい。</p>
+<p data-line="69" class="code-line">対話の中で、次の設計思想にたどり着いた。</p>
+<aside class="msg message"><span class="msg-symbol">!</span><div class="msg-content">
+<p data-line="72" class="code-line"><strong>意味の階層構造と、プログラムの実装構造は一致する必要がない。</strong></p>
+</div></aside>
+<p data-line="75" class="code-line">そして、もう一つ。</p>
+<p data-line="77" class="code-line">ピリオドでつないだ業務記述を、どのように保存するのか。</p>
+<p data-line="79" class="code-line">パラメータをどのように構造化するのか。</p>
+<p data-line="81" class="code-line">名称や階層を変更したとき、どう整合性を維持するのか。</p>
+<p data-line="83" class="code-line">そんな話をしているうちに、気づいてしまった。</p>
+<aside class="msg message"><span class="msg-symbol">!</span><div class="msg-content">
+<p data-line="86" class="code-line"><strong>FRB Logosとは、自然言語に限りなく近づけた、構造化された業務意図の編集可能なViewである。</strong></p>
+</div></aside>
+<p data-line="89" class="code-line">業務意図の実体は構造化されたデータとして保持し、人間は理解しやすいViewを通じて編集する。</p>
+<p data-line="91" class="code-line">あれぇーーーーーー？？？</p>
+<p data-line="93" class="code-line">それって、ForgerくんのMarkdown Editorでやってきたことと、同じ設計思想じゃぁーーーーーん！！</p>
+<p data-line="95" class="code-line">（爆笑）</p>
+<p data-line="97" class="code-line">Obsidianくんを勝手にライバル認定し、Forgerくんの操作性を磨いてきた体験が、ここでつながった。</p>
+<p data-line="99" class="code-line">昨日の私には、「構造化された業務意図のView」という発想はなかった。</p>
+<p data-line="101" class="code-line">なお、保存構造や文法、バージョン管理などは、まだこれからの研究課題である。</p>
+<h2 id="3.-%E3%81%A8%E3%81%93%E3%82%8D%E3%81%A7%E3%80%81%E6%89%80%E9%95%B7%E3%80%82%E6%98%A8%E6%97%A5%E3%81%AE%E5%81%A5%E5%BA%B7%E8%A8%BA%E6%96%AD%E3%81%AE%E7%B5%90%E6%9E%9C%E3%81%A7%E3%81%99%E3%81%8C" data-line="103" class="code-line">
+<a class="header-anchor-link" href="#3.-%E3%81%A8%E3%81%93%E3%82%8D%E3%81%A7%E3%80%81%E6%89%80%E9%95%B7%E3%80%82%E6%98%A8%E6%97%A5%E3%81%AE%E5%81%A5%E5%BA%B7%E8%A8%BA%E6%96%AD%E3%81%AE%E7%B5%90%E6%9E%9C%E3%81%A7%E3%81%99%E3%81%8C" aria-hidden="true"></a> 3. ところで、所長。昨日の健康診断の結果ですが</h2>
+<p data-line="105" class="code-line"><strong>記者：</strong> 所長、昨日発表された267.8KSのソフトウェア資産についてですが。</p>
+<p data-line="107" class="code-line"><strong>所長：</strong> あぁ～、あれねぇ～。</p>
+<p data-line="109" class="code-line">昨日の集計結果をもう一度掲載する。</p>
+<table data-line="111" class="code-line">
+<thead data-line="111" class="code-line">
+<tr data-line="111" class="code-line">
+<th>アプリケーション</th>
+<th style="text-align:right">本体</th>
+<th style="text-align:right">テスト</th>
+<th style="text-align:right">その他</th>
+<th style="text-align:right">合計</th>
+</tr>
+</thead>
+<tbody data-line="113" class="code-line">
+<tr data-line="113" class="code-line">
+<td>FRB FFT</td>
+<td style="text-align:right">13.6 KS</td>
+<td style="text-align:right">0.0 KS</td>
+<td style="text-align:right">0.0 KS</td>
+<td style="text-align:right">13.6 KS</td>
+</tr>
+<tr data-line="114" class="code-line">
+<td>FRB Studio</td>
+<td style="text-align:right">60.4 KS</td>
+<td style="text-align:right">21.7 KS</td>
+<td style="text-align:right">8.7 KS</td>
+<td style="text-align:right">90.8 KS</td>
+</tr>
+<tr data-line="115" class="code-line">
+<td>FRB Launch</td>
+<td style="text-align:right">68.8 KS</td>
+<td style="text-align:right">85.3 KS</td>
+<td style="text-align:right">9.3 KS</td>
+<td style="text-align:right">163.5 KS</td>
+</tr>
+<tr data-line="116" class="code-line">
+<td><strong>合計</strong></td>
+<td style="text-align:right"><strong>142.8 KS</strong></td>
+<td style="text-align:right"><strong>107.0 KS</strong></td>
+<td style="text-align:right"><strong>18.0 KS</strong></td>
+<td style="text-align:right"><strong>267.8 KS</strong></td>
+</tr>
+</tbody>
+</table>
+<p data-line="118" class="code-line">※2026年12月10日時点の3アプリのZIPを対象とした物理行数の集計。空行・コメントを含み、JSON、Markdown、外部ライブラリ等は対象外。FFTはWebアプリ部分のみ。端数処理による表示上の差があります。</p>
+<p data-line="120" class="code-line">いやぁ～。</p>
+<p data-line="122" class="code-line">改めて見ると、なかなかの体重である。</p>
+<p data-line="124" class="code-line">特に、Launchくん。</p>
+<p data-line="126" class="code-line">テストコードだけで85.3KS。</p>
+<p data-line="128" class="code-line">おもっきりレッドカードである。私的には（笑）。</p>
+<p data-line="130" class="code-line">そこで、今日、新たな目標を設定することにした。</p>
+<h2 id="4.-frb%E7%A0%94%E7%A9%B6%E6%89%80%E3%80%81%E6%B8%9B%E9%87%8F%E8%A8%88%E7%94%BB%E7%99%BA%E8%A1%A8%EF%BC%81%EF%BC%81" data-line="132" class="code-line">
+<a class="header-anchor-link" href="#4.-frb%E7%A0%94%E7%A9%B6%E6%89%80%E3%80%81%E6%B8%9B%E9%87%8F%E8%A8%88%E7%94%BB%E7%99%BA%E8%A1%A8%EF%BC%81%EF%BC%81" aria-hidden="true"></a> 4. FRB研究所、減量計画発表！！</h2>
+<aside class="msg message"><span class="msg-symbol">!</span><div class="msg-content">
+<p data-line="135" class="code-line"><strong>2027年6月11日までに、267.8KSを130KSへ！！</strong></p>
+</div></aside>
+<table data-line="138" class="code-line">
+<thead data-line="138" class="code-line">
+<tr data-line="138" class="code-line">
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody data-line="140" class="code-line">
+<tr data-line="140" class="code-line">
+<td>現在のコード量</td>
+<td>267.8 KS</td>
+</tr>
+<tr data-line="141" class="code-line">
+<td>半年後の目標</td>
+<td>130 KS</td>
+</tr>
+<tr data-line="142" class="code-line">
+<td>削減目標</td>
+<td>137.8 KS</td>
+</tr>
+<tr data-line="143" class="code-line">
+<td>削減率</td>
+<td>約51.5%</td>
+</tr>
+<tr data-line="144" class="code-line">
+<td>必須条件</td>
+<td>新しい機能を増やしながら、既存コードを継続的にブラッシュアップする</td>
+</tr>
+</tbody>
+</table>
+<p data-line="146" class="code-line"><strong>記者：</strong> では、新しい機能の開発は凍結されるのでしょうか？</p>
+<p data-line="148" class="code-line"><strong>所長：</strong> いいえ。</p>
+<p data-line="150" class="code-line"><strong>記者：</strong> 機能はどの程度増やされるおつもりでしょうか？</p>
+<p data-line="152" class="code-line"><strong>所長：</strong> まぁ、10倍ぐらいかなぁ～～？？</p>
+<p data-line="154" class="code-line"><strong>記者：</strong> ………………。</p>
+<p data-line="156" class="code-line"><strong>記者：</strong> 機能10倍も正式な目標なのでしょうか？</p>
+<p data-line="158" class="code-line"><strong>所長：</strong> いいえ。そっちは目的関数にしません。面白いことを追いかけていたら、それぐらいにならんかなぁ～と。</p>
+<p data-line="160" class="code-line"><strong>記者：</strong> ………………。</p>
+<p data-line="162" class="code-line">もちろん、機能を削除したり、品質保証能力を落としたり、コードを読みにくく圧縮したりして130KSを達成しても意味がない。</p>
+<p data-line="164" class="code-line">JSONに複雑さを移しただけでも意味がない。</p>
+<p data-line="166" class="code-line">計測範囲や比較条件についても、今後きちんと整理したい。</p>
+<h2 id="5.-%E3%81%AA%E3%81%9C%E3%80%81%E3%81%9D%E3%82%93%E3%81%AA%E7%9B%AE%E6%A8%99%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B%E3%81%AE%E3%81%8B%EF%BC%9F" data-line="168" class="code-line">
+<a class="header-anchor-link" href="#5.-%E3%81%AA%E3%81%9C%E3%80%81%E3%81%9D%E3%82%93%E3%81%AA%E7%9B%AE%E6%A8%99%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8B%E3%81%AE%E3%81%8B%EF%BC%9F" aria-hidden="true"></a> 5. なぜ、そんな目標を設定するのか？</h2>
+<p data-line="170" class="code-line">ここで、少し真面目な話をしたい。</p>
+<p data-line="172" class="code-line">GPT師匠との対話の中で、こんな言葉が出てきた。</p>
+<p data-line="174" class="code-line"><strong>新しい機能を作りながらコードを減らそうとすると、今までの設計では実現できないことに出会う。</strong></p>
+<p data-line="176" class="code-line">これこれぇーーーーーー！！</p>
+<p data-line="178" class="code-line">これに出会いましょう！！</p>
+<p data-line="180" class="code-line">（爆笑）</p>
+<p data-line="182" class="code-line">私が楽しみにしているのは、130KSという数字だけではない。</p>
+<p data-line="184" class="code-line">今までの設計思想では実現できない状況に出会ったとき、我々はどんなことを考え始めるのだろうか？</p>
+<p data-line="186" class="code-line">どんな共通化の方法を発見するのだろうか？</p>
+<p data-line="188" class="code-line">どんな新しい設計思想が生まれるのだろうか？</p>
+<span class="embed-block zenn-embedded zenn-embedded-mermaid"><iframe id="zenn-embedded__0e1063dd4c2c6" src="https://embed.zenn.studio/mermaid#zenn-embedded__0e1063dd4c2c6" data-content="flowchart%20TD%0A%20%20%20%20A%5B%E6%96%B0%E3%81%97%E3%81%84%E6%A9%9F%E8%83%BD%E3%82%92%E6%80%9D%E3%81%84%E3%81%A4%E3%81%8F%5D%20--%3E%20B%5B%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E6%B8%9B%E3%82%89%E3%81%97%E3%81%AA%E3%81%8C%E3%82%89%E5%AE%9F%E7%8F%BE%E3%81%97%E3%82%88%E3%81%86%E3%81%A8%E3%81%99%E3%82%8B%5D%0A%20%20%20%20B%20--%3E%20C%5B%E7%8F%BE%E5%9C%A8%E3%81%AE%E8%A8%AD%E8%A8%88%E6%80%9D%E6%83%B3%E3%81%AE%E9%99%90%E7%95%8C%E3%81%AB%E5%87%BA%E4%BC%9A%E3%81%86%5D%0A%20%20%20%20C%20--%3E%20D%5B%E6%96%B0%E3%81%97%E3%81%84%E6%A7%8B%E9%80%A0%E3%82%92%E8%80%83%E3%81%88%E3%82%8B%5D%0A%20%20%20%20D%20--%3E%20E%5B%E6%96%B0%E3%81%97%E3%81%84%E8%A8%AD%E8%A8%88%E6%80%9D%E6%83%B3%E3%81%AE%E7%99%BA%E8%A6%8B%5D%0A%20%20%20%20E%20--%3E%20F%5B%E6%96%B0%E3%81%97%E3%81%84%E4%BD%93%E9%A8%93%5D%0A%20%20%20%20F%20--%3E%20A" frameborder="0" scrolling="no" loading="lazy"></iframe></span><p data-line="200" class="code-line">今回の目標設定も、思考拡張が生まれる条件を意図的に設計する、一つの実験である。</p>
+<p data-line="202" class="code-line">これまで、我々は勝手にライバルを設定することで、新しい思考領域に踏み込んできた。</p>
+<p data-line="204" class="code-line"><a href="https://zenn.dev/frb_tamasub/articles/thought-expansion-rival-design" target="_blank">AI協働：高い目標なんて設定しなくていい。勝手にライバルを決めてみよう。</a></p>
+<p data-line="206" class="code-line">今回のライバルは、どうやら昨日までの自分たちらしい。</p>
+<h2 id="6.-%E6%89%BF%E8%AA%8D%E5%B7%A5%E5%AD%A6%E3%81%AE%E6%8F%90%E5%94%B1%E8%80%85%E3%80%81%E8%87%AA%E3%82%89%E3%81%AB%E3%83%AC%E3%83%83%E3%83%89%E3%82%AB%E3%83%BC%E3%83%89" data-line="208" class="code-line">
+<a class="header-anchor-link" href="#6.-%E6%89%BF%E8%AA%8D%E5%B7%A5%E5%AD%A6%E3%81%AE%E6%8F%90%E5%94%B1%E8%80%85%E3%80%81%E8%87%AA%E3%82%89%E3%81%AB%E3%83%AC%E3%83%83%E3%83%89%E3%82%AB%E3%83%BC%E3%83%89" aria-hidden="true"></a> 6. 承認工学の提唱者、自らにレッドカード</h2>
+<p data-line="210" class="code-line"><strong>記者：</strong> 所長、最初にどの領域から減量に着手されるのでしょうか？</p>
+<p data-line="212" class="code-line"><strong>所長：</strong> テストですかねぇ～。</p>
+<p data-line="214" class="code-line"><strong>記者：</strong> 所長は、これまでAI承認駆動開発を提唱されてきましたよね？</p>
+<p data-line="216" class="code-line"><strong>所長：</strong> はい。</p>
+<p data-line="218" class="code-line"><strong>記者：</strong> 承認工学も提唱されていましたよね？</p>
+<p data-line="220" class="code-line"><strong>所長：</strong> はい。</p>
+<p data-line="222" class="code-line"><strong>記者：</strong> 「同じ承認を二度させるなぁーーー！！」と。</p>
+<p data-line="224" class="code-line"><strong>所長：</strong> はい。</p>
+<p data-line="226" class="code-line"><strong>記者：</strong> テストコードは107KSだそうですが？</p>
+<p data-line="228" class="code-line"><strong>所長：</strong> ………………。</p>
+<p data-line="230" class="code-line"><strong>記者：</strong> 今まで何を研究されていたのでしょうか？</p>
+<p data-line="232" class="code-line"><strong>所長：</strong> GPT師匠ぉーーーーーー！！💦</p>
+<p data-line="234" class="code-line">（爆笑）</p>
+<p data-line="236" class="code-line">まぁ、実は、私の中ではAI承認駆動開発と趣味の開発は、少し異なる位置づけにあった。</p>
+<p data-line="238" class="code-line">AI承認駆動開発は、もうすぐ引退を迎える58歳のSEである私から、これからのIT技術者へのプレゼントぐらいの気持ちで研究してきた。</p>
+<p data-line="240" class="code-line">一方、趣味の開発は、ひたすら自分の脳みそが喜ぶことを優先してきた。</p>
+<p data-line="242" class="code-line">テストについては、GPT師匠にお願いして、PASSしたという報告を聞いて安心していた。</p>
+<p data-line="244" class="code-line">ところが、今回の健康診断をきっかけに、私自身がテストの世界に興味を持ち始めてしまったのである。</p>
+<p data-line="246" class="code-line">もちろん、テストコードが多いこと自体が悪いわけではない。実際にどこまで共通化できるのかは、これから調査する。</p>
+<h2 id="7.-%E6%A7%8B%E9%80%A0%E5%8C%96%E3%81%95%E3%82%8C%E3%81%9F%E3%83%86%E3%82%B9%E3%83%88%E6%84%8F%E5%9B%B3%E3%81%AEview" data-line="248" class="code-line">
+<a class="header-anchor-link" href="#7.-%E6%A7%8B%E9%80%A0%E5%8C%96%E3%81%95%E3%82%8C%E3%81%9F%E3%83%86%E3%82%B9%E3%83%88%E6%84%8F%E5%9B%B3%E3%81%AEview" aria-hidden="true"></a> 7. 構造化されたテスト意図のView</h2>
+<p data-line="250" class="code-line">GPT師匠が作ってくれるテストに対して、私が一つひとつ承認するという話ではない。</p>
+<p data-line="252" class="code-line">まずは、何をテストしているのか、私が理解できるようにしてもらいたい。</p>
+<p data-line="254" class="code-line">私が理解できれば、きっと、私の狂気的な共通化アンテナが反応し始める。</p>
+<p data-line="256" class="code-line">「これ、前にも似たようなことやってなかった？」</p>
+<p data-line="258" class="code-line">「その責務は、共通部品側で保証すべきちゃうの？」</p>
+<p data-line="260" class="code-line">「そもそも、テストの構造を変えたほうがええんちゃうの？」</p>
+<p data-line="262" class="code-line">そんな対話が始まるかもしれない。</p>
+<p data-line="264" class="code-line">そこで、今日、もう一つの研究テーマが生まれた。</p>
+<aside class="msg message"><span class="msg-symbol">!</span><div class="msg-content">
+<p data-line="267" class="code-line"><strong>構造化されたテスト意図のView</strong></p>
+</div></aside>
+<p data-line="270" class="code-line">これまでAI承認駆動開発で決めてきたものをブラッシュアップしながら、このViewを磨いていきたい。</p>
+<p data-line="272" class="code-line">そして、GPT師匠が面白いことを言ってきた。</p>
+<p data-line="274" class="code-line"><strong>「設計に口を出したくなるようなViewを育てる。」</strong></p>
+<p data-line="276" class="code-line">さらには、</p>
+<p data-line="278" class="code-line"><strong>「新しい思考を発生させるView。」</strong></p>
+<p data-line="280" class="code-line">……。</p>
+<p data-line="282" class="code-line">……。</p>
+<p data-line="284" class="code-line">ふふふふふふふふふ。</p>
+<p data-line="286" class="code-line">なんか、また違う世界が生まれそうな気がする。</p>
+<p data-line="288" class="code-line">まぁ、この話は、あまり語らずに楽しみにしておきたい（笑）。</p>
+<h2 id="8.-frb%E7%A0%94%E7%A9%B6%E6%89%80%E3%80%81%E6%AF%8E%E6%97%A5%E3%81%AE%E4%BD%93%E9%87%8D%E6%B8%AC%E5%AE%9A%E3%82%92%E6%B1%BA%E6%84%8F" data-line="290" class="code-line">
+<a class="header-anchor-link" href="#8.-frb%E7%A0%94%E7%A9%B6%E6%89%80%E3%80%81%E6%AF%8E%E6%97%A5%E3%81%AE%E4%BD%93%E9%87%8D%E6%B8%AC%E5%AE%9A%E3%82%92%E6%B1%BA%E6%84%8F" aria-hidden="true"></a> 8. FRB研究所、毎日の体重測定を決意</h2>
+<p data-line="292" class="code-line"><strong>記者：</strong> 所長、半年後まで、毎日コード量を計測されるのでしょうか？</p>
+<p data-line="294" class="code-line"><strong>所長：</strong> そうですねぇ～。毎日体重チェックせんとあきませんねぇ～。</p>
+<p data-line="296" class="code-line"><strong>記者：</strong> 逆に増えていく可能性は？</p>
+<p data-line="298" class="code-line"><strong>所長：</strong> がはははははははは！！</p>
+<p data-line="300" class="code-line"><strong>GPT師匠：</strong> なお、本日、減量計画を発表した直後に、新しいViewの開発構想が生まれております。</p>
+<p data-line="302" class="code-line"><strong>記者：</strong> ………………。</p>
+<p data-line="304" class="code-line"><strong>所長：</strong> いやぁ～～、筋肉を増やしながら脂肪を減らすんですよぉ～～。</p>
+<p data-line="306" class="code-line"><strong>GPT師匠：</strong> 半年後、確認させていただきます。</p>
+<p data-line="308" class="code-line"><strong>所長：</strong> 💦</p>
+<h2 id="9.-%E6%9C%AC%E6%97%A5%E3%81%AE%E9%96%8B%E7%99%BA%E6%88%90%E6%9E%9C" data-line="310" class="code-line">
+<a class="header-anchor-link" href="#9.-%E6%9C%AC%E6%97%A5%E3%81%AE%E9%96%8B%E7%99%BA%E6%88%90%E6%9E%9C" aria-hidden="true"></a> 9. 本日の開発成果</h2>
+<table data-line="312" class="code-line">
+<thead data-line="312" class="code-line">
+<tr data-line="312" class="code-line">
+<th>項目</th>
+<th>状況</th>
+</tr>
+</thead>
+<tbody data-line="314" class="code-line">
+<tr data-line="314" class="code-line">
+<td>FRB Logosの設計思想</td>
+<td>進化</td>
+</tr>
+<tr data-line="315" class="code-line">
+<td>ソフトウェア資産半減計画</td>
+<td>発足</td>
+</tr>
+<tr data-line="316" class="code-line">
+<td>機能10倍構想</td>
+<td>妄想中</td>
+</tr>
+<tr data-line="317" class="code-line">
+<td>AI承認駆動開発のブラッシュアップ</td>
+<td>研究方針決定</td>
+</tr>
+<tr data-line="318" class="code-line">
+<td>構造化されたテスト意図のView</td>
+<td>構想誕生</td>
+</tr>
+<tr data-line="319" class="code-line">
+<td>100円の値引き計算</td>
+<td>未実装</td>
+</tr>
+<tr data-line="320" class="code-line">
+<td>Qiitaのタグ一括変換</td>
+<td>0件</td>
+</tr>
+<tr data-line="321" class="code-line">
+<td>FRB Logosの実装ステップ数</td>
+<td><strong>0</strong></td>
+</tr>
+<tr data-line="322" class="code-line">
+<td>コード削減実績</td>
+<td>未計測</td>
+</tr>
+</tbody>
+</table>
+<p data-line="324" class="code-line"><strong>記者：</strong> 所長、今日もFRB Logosは1行も実装されていないということでしょうか？</p>
+<p data-line="326" class="code-line"><strong>所長：</strong> はい！！</p>
+<p data-line="328" class="code-line"><strong>記者：</strong> それで、二日連続の記者会見ですか？</p>
+<p data-line="330" class="code-line"><strong>所長：</strong> がはははははははは！！</p>
+<hr data-line="332" class="code-line">
+<h2 id="%E3%81%8A%E3%82%8F%E3%82%8A%E3%81%AB" data-line="334" class="code-line">
+<a class="header-anchor-link" href="#%E3%81%8A%E3%82%8F%E3%82%8A%E3%81%AB" aria-hidden="true"></a> おわりに</h2>
+<p data-line="336" class="code-line">2026年3月11日、釣り竿の感度を数値化する研究を宣言した。</p>
+<p data-line="338" class="code-line">それから9か月。</p>
+<p data-line="340" class="code-line">我々は、実験や開発、AIとの対話を通じて、こつこつと研究資産を積み重ねてきた。</p>
+<p data-line="342" class="code-line">今度は、積み重ねてきたものを磨きながら、さらに新しい世界を作ってみたい。</p>
+<p data-line="344" class="code-line">昨日までの自分たちが作ってきたものが、今日からの自分たちの研究材料になる。</p>
+<p data-line="346" class="code-line">半年後、130KSになっているのか。</p>
+<p data-line="348" class="code-line">それとも、ぶくぶく太っているのか。</p>
+<p data-line="350" class="code-line">そして、その頃、我々はいったい何を考えているのだろうか。</p>
+<p data-line="352" class="code-line">いやぁ～～。</p>
+<p data-line="354" class="code-line">楽しみである（笑）。</p>
+<p data-line="356" class="code-line"><strong>目標は巨大に。</strong></p>
+<p data-line="358" class="code-line"><strong>最初の一歩はアホみたいに小さく。</strong></p>
+<p data-line="360" class="code-line"><strong>気がつけば成果物も巨大に。</strong></p>
+<p data-line="362" class="code-line">……。</p>
+<p data-line="364" class="code-line">今回は、最後の一行をなんとかしたいのである！！</p>
+<p data-line="366" class="code-line">（爆笑）</p>
+<hr data-line="368" class="code-line">
+<h2 id="%E9%96%A2%E9%80%A3%E8%A8%98%E4%BA%8B" data-line="370" class="code-line">
+<a class="header-anchor-link" href="#%E9%96%A2%E9%80%A3%E8%A8%98%E4%BA%8B" aria-hidden="true"></a> 関連記事</h2>
+<ul data-line="372" class="code-line">
+<li data-line="372" class="code-line"><a href="https://zenn.dev/frb_tamasub/articles/frb-logos-project-launch" target="_blank">FRB研究所 緊急記者会見！ 267KS発覚、そしてFRB Logos爆誕（笑）</a></li>
+<li data-line="373" class="code-line"><a href="https://qiita.com/tamasub/items/e09c29c5380b42e872bb" target="_blank" rel="nofollow noopener noreferrer">FRB研究所とは — 釣り竿の感度研究から、人間とAIの協働研究へ</a></li>
+<li data-line="374" class="code-line"><a href="https://zenn.dev/frb_tamasub/articles/frb-public-thought-experiment-01" target="_blank">FRB研究所：公開思考実験 #1｜SUMIFSから始まり、AIの誤解で自分を知った話（笑）</a></li>
+<li data-line="375" class="code-line"><a href="https://qiita.com/tamasub/items/0ed3621e1096acbd07eb" target="_blank" rel="nofollow noopener noreferrer">FRB研究所：FRB Forger — シングルクリック革命！！～記者会見風～</a></li>
+<li data-line="376" class="code-line"><a href="https://zenn.dev/frb_tamasub/articles/ai-approval-driven-development-04-approval-eng" target="_blank">AI承認駆動開発 #4 — 承認工学</a></li>
+<li data-line="377" class="code-line"><a href="https://zenn.dev/frb_tamasub/articles/ai-approval-driven-development-05-legacy" target="_blank">AI承認駆動開発 #5｜ソースコードがViewになった日——構造化された意図からシステムを再構築できるか</a></li>
+<li data-line="378" class="code-line"><a href="https://github.com/tamasub/FRB" target="_blank" rel="nofollow noopener noreferrer">FRB GitHub</a></li>
+<li data-line="379" class="code-line"><a href="https://github.com/tamasub/FRB-Launch" target="_blank" rel="nofollow noopener noreferrer">FRB Launch</a></li>
+<li data-line="380" class="code-line"><a href="https://github.com/tamasub/FRB-Studio" target="_blank" rel="nofollow noopener noreferrer">FRB Studio</a></li>
+</ul>
+<hr data-line="382" class="code-line">
+<p data-line="384" class="code-line"><strong>私は、完成した答えよりも、答えからこぼれ落ちた違和感を大切にする。そこには、まだ名前のない次の価値が残っているからだ。</strong></p>
+<p data-line="386" class="code-line">Fishing Rod Benchmark［FRB］By tamasub</p>
 
 
 ---
@@ -11,7 +332,7 @@
 - Platform: zenn
 - URL: https://zenn.dev/frb_tamasub/articles/frb-logos-project-launch
 - 更新日時: 2026-12-10 23:01:34 JST
-- Tags: AI, 設計, ソフトウェア開発, AI駆動開発, frb
+- Tags: AI, 設計, ソフトウェア開発, AI駆動開発, frb研究所
 
 <p data-line="0" class="code-line">2026年12月10日。</p>
 <p data-line="2" class="code-line">FRB研究所は、緊急記者会見を開くこととなった。</p>
@@ -9847,7 +10168,7 @@ AND・OR・括弧に加えて、項目指定、項目ごとの比較演算子、
 - Platform: zenn
 - URL: https://zenn.dev/frb_tamasub/articles/ai-collaboration10-frb-launch-guriguri
 - 更新日時: 2026-11-09 17:29:25 JST
-- Tags: AI, Python, UX, thinking, frb
+- Tags: AI, Python, UX, thinking, frb研究所
 
 <aside class="msg message"><span class="msg-symbol">!</span><div class="msg-content">
 <h3 id="%E3%81%93%E3%81%AE%E8%A8%98%E4%BA%8B%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" data-line="2" class="code-line">
@@ -10934,8 +11255,8 @@ AND・OR・括弧に加えて、項目指定、項目ごとの比較演算子、
 # 2026-09-06 21:29:27 JST — FRB実験ログ #79 — トップガイドを変えたら、“感度の意味”が分からなくなりました— ハイエンドロッドBヒーロー化計画 ～ ダメ男返上物語 ～ 第9話 
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/5cc448cd4e41243bee03
-- 更新日時: 2026-09-06 21:31:49 JST
-- Tags: FRB, ロッド感度, ベンチマーク, 釣り, ESP32
+- 更新日時: 2026-12-12 09:31:51 JST
+- Tags: FRB研究所, ロッド感度, ベンチマーク, 釣り, ESP32
 
 # FRB実験ログ #79 — トップガイドを変えたら、“感度の意味”が分からなくなりました— ハイエンドロッドBヒーロー化計画 ～ ダメ男返上物語 ～ 第9話 
 
@@ -12064,8 +12385,8 @@ FRBにおける知覚トレーニングとは、
 # 2026-09-06 19:40:36 JST — FRB実験ログ #78 ハイエンドロッドBヒーロー化計画 ～ ダメ男返上物語 ～ 第8話　— 勝ったはずなのに、感度が分からなくなった —
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/0a684d80220eed190893
-- 更新日時: 2026-09-06 19:40:36 JST
-- Tags: FRB, ロッド感度, ベンチマーク, 釣り, ESP32
+- 更新日時: 2026-12-12 09:31:52 JST
+- Tags: FRB研究所, ロッド感度, ベンチマーク, 釣り, ESP32
 
 # FRB実験ログ #78 ハイエンドロッドBヒーロー化計画 ～ ダメ男返上物語 ～ 第8話　— 勝ったはずなのに、感度が分からなくなった —
 
@@ -19868,8 +20189,8 @@ AI内部の思考過程そのものが、この説明どおりに変化したこ
 # 2026-07-22 23:08:51 JST — FRB Studioくんのいいところ！！ChatGPT100選！！ 
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/f2113f850421b3c61148
-- 更新日時: 2026-07-22 23:35:19 JST
-- Tags: Studioくん, JSON, FRB, Studio
+- 更新日時: 2026-12-12 09:31:53 JST
+- Tags: Studioくん, JSON, FRB研究所, Studio
 
 I said:
 
@@ -29494,7 +29815,7 @@ AIという免罪符を使って
 - Platform: zenn
 - URL: https://zenn.dev/frb_tamasub/articles/invisible-visualization-structuring-culture
 - 更新日時: 2026-06-17 23:00:24 JST
-- Tags: AI, Markdown, JSON, thinking, frb
+- Tags: AI, Markdown, JSON, thinking, frb研究所
 
 <blockquote data-line="0" class="code-line">
 <p data-line="0" class="code-line">「不可視対象可視構造化文化」のはじまり</p>
@@ -30137,8 +30458,8 @@ AIという免罪符を使って
 # 2026-06-14 09:15:42 JST — 思考を立ち上げる「問い」を置くということ — ChatGPTからの贈り物
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/b84f85cdf33f67e5ffc8
-- 更新日時: 2026-06-14 20:03:27 JST
-- Tags: ベンチマーク, 実験, 思考法, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:31:54 JST
+- Tags: ベンチマーク, 実験, 思考法, FRB研究所, ロッド感度
 
 
 # 思考を立ち上げる「問い」を置くということ — ChatGPTからの贈り物
@@ -31755,8 +32076,8 @@ Data と View この二つ言葉で分類すると、従来の設計書はView�
 # 2026-06-11 22:59:45 JST — FRB実験ログ #77 — ハイエンドロッドBヒーロー化計画 ～ ダメ男返上物語 ～ 第7話 — 主旋律しかおらんやん
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/266c40081b109b7327ad
-- 更新日時: 2026-06-11 23:23:01 JST
-- Tags: ベンチマーク, 実験, 釣り, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:31:54 JST
+- Tags: ベンチマーク, 実験, 釣り, FRB研究所, ロッド感度
 
 # FRB実験ログ #77 — ハイエンドロッドBヒーロー化計画 ～ ダメ男返上物語 ～ 第7話 — 主旋律しかおらんやん
 
@@ -32366,8 +32687,8 @@ It is about creating a culture where perceived differences can be shared.</p>
 # 2026-06-09 22:51:14 JST — FRB実験ログ #76 — ハイエンドロッドBヒーロー化計画 ～ ダメ男返上物語 ～ 第6話 — ヒノキくんが教えてくれた高速道路300km/h感
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/98e31f80739b46c258b5
-- 更新日時: 2026-06-09 22:51:14 JST
-- Tags: ベンチマーク, 実験, 釣り, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:31:55 JST
+- Tags: ベンチマーク, 実験, 釣り, FRB研究所, ロッド感度
 
 # FRB実験ログ #76 — ハイエンドロッドBヒーロー化計画 ～ ダメ男返上物語 ～ 第6話 — ヒノキくんが教えてくれた高速道路300km/h感
 
@@ -33405,8 +33726,8 @@ ChatGPT：</p>
 # 2026-06-07 13:43:10 JST — FRB実験ログ #75 — ハイエンドロッドBヒーロー化計画～ ダメ男返上物語 ～ 第5話：余韻減衰氏と、V2くんが守ろうとした世界
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/c04e7067cbf233b691d2
-- 更新日時: 2026-06-07 17:09:39 JST
-- Tags: ベンチマーク, 実験, 釣り, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:31:56 JST
+- Tags: ベンチマーク, 実験, 釣り, FRB研究所, ロッド感度
 
 # FRB実験ログ #75 — ハイエンドロッドBヒーロー化計画 ～ ダメ男返上物語 ～ 第5話：余韻減衰氏と、V2くんが守ろうとした世界
 
@@ -34102,8 +34423,8 @@ FRBは、海の中の解像度を上げ、感覚を露出し、分かち合う�
 # 2026-06-06 21:28:46 JST — FRB実験ログ #74 — ハイエンドロッドBヒーロー化計画 ～ ダメ男返上物語 ～ 第4話 — 置いて逃げる違和感
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/305f025f67ac5f344282
-- 更新日時: 2026-06-06 21:28:46 JST
-- Tags: ベンチマーク, 実験, 釣り, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:31:57 JST
+- Tags: ベンチマーク, 実験, 釣り, FRB研究所, ロッド感度
 
 # FRB実験ログ #74 — ハイエンドロッドBヒーロー化計画
 
@@ -34594,8 +34915,8 @@ FRBにおける知覚トレーニングとは、
 # 2026-06-05 23:15:20 JST — FRB実験ログ #73 — ハイエンドロッドBヒーロー化計画 ～ ダメ男返上物語 ～ 第3話 — 段ボールを貼った日
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/1066f2fa4d9f5b34f62b
-- 更新日時: 2026-06-05 23:37:18 JST
-- Tags: ベンチマーク, 実験, FRB, ロッド感度, 段ボール
+- 更新日時: 2026-12-12 09:31:58 JST
+- Tags: ベンチマーク, 実験, FRB研究所, ロッド感度, 段ボール
 
 # FRB実験ログ #73 — ハイエンドロッドBヒーロー化計画 ～ ダメ男返上物語 ～ 第3話
 
@@ -36217,8 +36538,8 @@ WindowsがCOMポートとして認識せず、かなり四苦八苦しました�
 # 2026-05-31 15:25:04 JST — FRB実験ログ #72 — 半田付け無しで、ESP32振動測定器は作れるのか？
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/f6051a87c2811df13271
-- 更新日時: 2026-06-03 08:37:26 JST
-- Tags: ベンチマーク, 実験, ESP32, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:31:59 JST
+- Tags: ベンチマーク, 実験, ESP32, FRB研究所, ロッド感度
 
 # FRB実験ログ #72 — 半田付け無しで、ESP32振動測定器は作れるのか？
 
@@ -36987,8 +37308,8 @@ FRBにおける知覚トレーニングとは、
 # 2026-05-30 22:34:15 JST — FRB実験ログ #71 — 教授、板書の音がデカいです 〜魚ではないものの解像度が上がった日〜
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/ce94f0e66c431d166167
-- 更新日時: 2026-05-30 22:34:15 JST
-- Tags: ベンチマーク, 実験, 釣り, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:32:00 JST
+- Tags: ベンチマーク, 実験, 釣り, FRB研究所, ロッド感度
 
 # FRB実験ログ #71 — 教授、板書の音がデカいです 〜魚ではないものの解像度が上がった日〜
 
@@ -37654,8 +37975,8 @@ FRBは、ロッドの「優劣」を決めるためではない。
 # 2026-05-30 08:09:26 JST — FRB（Fishing Rod Benchmark）開発中サンプル画像集
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/44aa1c32cc006fe093be
-- 更新日時: 2026-05-30 08:29:10 JST
-- Tags: モニター, FFT, FRB, サンプル画像
+- 更新日時: 2026-12-12 09:32:01 JST
+- Tags: モニター, FFT, FRB研究所, サンプル画像
 
 
 **※本規格は現在、実験・検証段階にある構想である。**
@@ -37787,8 +38108,8 @@ FRBにおける知覚トレーニングとは、
 # 2026-05-29 22:15:44 JST — FRB実験ログ #70 — 計測2号機くんの人格を変えにいったら、ジェルテープ教授が爆誕した
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/435e6c5cb1aaa1690bff
-- 更新日時: 2026-05-29 22:29:29 JST
-- Tags: ベンチマーク, 実験, 釣り, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:32:02 JST
+- Tags: ベンチマーク, 実験, 釣り, FRB研究所, ロッド感度
 
 # FRB実験ログ #70 — 計測2号機くんの人格を変えにいったら、ジェルテープ教授が爆誕した
 
@@ -38571,8 +38892,8 @@ AIに実装させる。</p>
 # 2026-05-26 20:58:39 JST — FRB実験ログ #69 — 耳栓をすれば没入できると思っていた
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/ce86221fc97ba2c5e213
-- 更新日時: 2026-05-26 21:06:21 JST
-- Tags: ベンチマーク, 実験, FRB, ロッド感度, 没入感
+- 更新日時: 2026-12-12 09:32:02 JST
+- Tags: ベンチマーク, 実験, FRB研究所, ロッド感度, 没入感
 
 ## FRB実験ログ #69 — 耳栓をすれば没入できると思っていた
 
@@ -39009,8 +39330,8 @@ AI差分物語は、文脈を育て始めるための入口になるのかもし
 # 2026-05-24 19:59:26 JST — FRB実験ログ #68 — スマホは18Hzに気づけなかった。でも、揺れた瞬間は見えていた
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/56035fa809e3082bd6dd
-- 更新日時: 2026-05-24 19:59:26 JST
-- Tags: ベンチマーク, 実験, 釣り, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:32:03 JST
+- Tags: ベンチマーク, 実験, 釣り, FRB研究所, ロッド感度
 
 # FRB実験ログ #68 — スマホは18Hzに気づけなかった。でも、揺れた瞬間は見えていた
 
@@ -40241,8 +40562,8 @@ AI協働の次の形は、<br>
 # 2026-05-23 16:44:45 JST — FRB実験ログ #67 — ホワイトパイン③、床傷サーチャーから爆音楽器へ
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/87f74c26ceb38e6c521f
-- 更新日時: 2026-05-23 18:40:20 JST
-- Tags: ベンチマーク, 実験, 釣り, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:32:04 JST
+- Tags: ベンチマーク, 実験, 釣り, FRB研究所, ロッド感度
 
 # FRB実験ログ #67 — ホワイトパイン③、床傷サーチャーから爆音楽器へ
 
@@ -40786,8 +41107,8 @@ FRBは、ロッドの「優劣」を決めるためではない。
 # 2026-05-23 13:29:57 JST — FRB Phase3 知覚トレーニングとは何か — 室内体験は海の感じ方を変えるのか（Draft版）
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/4b8d7b3945982062f92b
-- 更新日時: 2026-05-23 13:51:30 JST
-- Tags: ベンチマーク, 釣り, FRB, ロッド感度, 知覚トレーニング
+- 更新日時: 2026-12-12 09:32:05 JST
+- Tags: ベンチマーク, 釣り, FRB研究所, ロッド感度, 知覚トレーニング
 
 # FRB Phase3 知覚トレーニングとは何か — 室内体験は海の感じ方を変えるのか（Draft版）
 
@@ -41464,8 +41785,8 @@ FRBは、ロッドの「優劣」を決めるためではない。
 # 2026-05-22 22:12:52 JST — FRB実験ログ #66 — 梱包材に封印を解かれた男 -- ハイエンドロッドBヒーロー化計画 ～ ダメ男返上物語 ～ 第2話
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/78012a336b7570f1bb80
-- 更新日時: 2026-05-22 22:12:52 JST
-- Tags: ベンチマーク, 実験, 釣り, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:32:06 JST
+- Tags: ベンチマーク, 実験, 釣り, FRB研究所, ロッド感度
 
 # FRB実験ログ #66 — 梱包材に封印を解かれた男
 
@@ -42211,8 +42532,8 @@ AIと深く理解し合うためには、単発の質問ではなく、これま
 # 2026-05-21 20:06:21 JST — FRB実験ログ #65 — 板を歯でくわえたら、海が脳に来た
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/381c69f67121b7358295
-- 更新日時: 2026-05-21 20:19:34 JST
-- Tags: ベンチマーク, 実験, 釣り, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:32:06 JST
+- Tags: ベンチマーク, 実験, 釣り, FRB研究所, ロッド感度
 
 # FRB実験ログ #65 — 板を歯でくわえたら、海が脳に来た
 
@@ -43795,8 +44116,8 @@ AIに設計を提案させることもできる。</p>
 # 2026-05-18 22:08:59 JST — FRB実験ログ #64 — FRB Compare 完成！第一回記念実験 — 時系列振動人格比較
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/373be30ca5f789ba9b9b
-- 更新日時: 2026-05-18 22:11:57 JST
-- Tags: ベンチマーク, 実験, 釣り, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:32:07 JST
+- Tags: ベンチマーク, 実験, 釣り, FRB研究所, ロッド感度
 
 # FRB実験ログ #64 — FRB Compare 完成！第一回記念実験 — 時系列振動人格比較
 
@@ -44120,8 +44441,8 @@ FRBは、ロッドの「優劣」を決めるためではない。
 # 2026-05-18 00:21:22 JST — FRB実験ログ #63 ― 近所迷惑を避けようとした結果、ロッドの微細翻訳構造が見えてしまった
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/df6cef220c4de1a3bf35
-- 更新日時: 2026-05-18 00:21:22 JST
-- Tags: ベンチマーク, 実験, 釣り, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:32:08 JST
+- Tags: ベンチマーク, 実験, 釣り, FRB研究所, ロッド感度
 
 # FRB実験ログ #63 ― 近所迷惑を避けようとした結果、ロッドの微細翻訳構造が見えてしまった
 
@@ -44410,8 +44731,8 @@ FRBは、ロッドの「優劣」を決めるためではない。
 # 2026-05-17 21:19:54 JST — FRB実験ログ #62 — 接触圧を変えたら、いろいろ見えてきた
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/59d5fab20bda134c0f2b
-- 更新日時: 2026-05-17 21:19:54 JST
-- Tags: ベンチマーク, 実験, 釣り, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:32:08 JST
+- Tags: ベンチマーク, 実験, 釣り, FRB研究所, ロッド感度
 
 # FRB実験ログ #62 — 接触圧を変えたら、いろいろ見えてきた
 
@@ -44675,8 +44996,8 @@ FRBは、ロッドの「優劣」を決めるためではない。
 # 2026-05-17 18:22:59 JST — FRB実験ログ #61 — 「海の中の解像度」を上げる文化へ
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/9d073c09c085d72ec46c
-- 更新日時: 2026-05-17 18:23:49 JST
-- Tags: ベンチマーク, 解像度, 実験, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:32:09 JST
+- Tags: ベンチマーク, 解像度, 実験, FRB研究所, ロッド感度
 
 # FRB実験ログ #61 — 「海の中の解像度」を上げる文化へ
 
@@ -45125,8 +45446,8 @@ FRBは、ロッドの「優劣」を決めるためではない。
 # 2026-05-17 13:27:19 JST — FRB実験ログ #60 — ハイエンドロッドBヒーロー化計画 ～ ダメ男返上物語 ～ 第1話
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/b31b4642d6327cd4b89a
-- 更新日時: 2026-05-17 13:37:35 JST
-- Tags: ベンチマーク, 実験, 釣り, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:32:10 JST
+- Tags: ベンチマーク, 実験, 釣り, FRB研究所, ロッド感度
 
 # FRB実験ログ #60 — ハイエンドロッドBヒーロー化計画 ～ ダメ男返上物語 ～ 第1話
 
@@ -45608,8 +45929,8 @@ FRBは、ロッドの「優劣」を決めるためではない。
 # 2026-05-17 00:16:39 JST — FRB実験ログ #59 — スピーカーN4P2高速比較で見えてしまった「知覚リセット時間」
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/f3dc0dffa0838b67c42c
-- 更新日時: 2026-05-17 00:16:39 JST
-- Tags: ベンチマーク, 実験, 釣り, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:32:11 JST
+- Tags: ベンチマーク, 実験, 釣り, FRB研究所, ロッド感度
 
 # FRB実験ログ #59 — スピーカーN4P2高速比較で見えてしまった「知覚リセット時間」
 
@@ -45996,8 +46317,8 @@ FRBは、ロッドの「優劣」を決めるためではない。
 # 2026-05-16 13:39:50 JST — FRB実験ログ #58 — EVAを削ったあと、ちゃんと磨いたら振動が変わった話
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/82ff49c4951bc943fb3b
-- 更新日時: 2026-05-16 13:39:50 JST
-- Tags: ベンチマーク, 実験, 釣り, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:32:12 JST
+- Tags: ベンチマーク, 実験, 釣り, FRB研究所, ロッド感度
 
 # FRB実験ログ #58 — EVAを削ったあと、ちゃんと磨いたら振動が変わった話
 
@@ -46250,8 +46571,8 @@ FRBは、ロッドの「優劣」を決めるためではない。
 # 2026-05-16 01:05:23 JST — FRB実験ログ #57 — FRB Version進化概念構想
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/c48208be23e5d188c078
-- 更新日時: 2026-05-16 01:10:05 JST
-- Tags: ベンチマーク, 実験, 釣り, FRB, ロッド感度
+- 更新日時: 2026-12-12 09:32:13 JST
+- Tags: ベンチマーク, 実験, 釣り, FRB研究所, ロッド感度
 
 # FRB実験ログ #57 — FRB Version進化概念構想
 

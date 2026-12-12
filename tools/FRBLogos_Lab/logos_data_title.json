@@ -1,0 +1,26 @@
+{
+  "steps": [
+    {
+      "ref": "blog"
+    },
+    {
+      "ref": "qiita"
+    },
+    {
+      "ref": "all_articles"
+    },
+    {
+      "ref": "title"
+    },
+    {
+      "ref": "value_replace",
+      "params": {
+        "from": "FRB",
+        "to": "FRB研究所"
+      }
+    },
+    {
+      "ref": "article_update"
+    }
+  ]
+}

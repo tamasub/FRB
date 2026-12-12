@@ -1,0 +1,150 @@
+[
+  {
+    "step": "ブログ",
+    "kind": "namespace",
+    "label": "ブログ"
+  },
+  {
+    "step": "Qiita",
+    "kind": "namespace",
+    "label": "Qiita"
+  },
+  {
+    "step": "全記事",
+    "kind": "operation",
+    "label": "全記事",
+    "mode": "once",
+    "executor": "get_articles",
+    "result_mode": "source",
+    "calls": [
+      {
+        "action": "source",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "step": "タグ",
+    "kind": "selector",
+    "label": "タグ",
+    "path": "$[*].tags[*].name"
+  },
+  {
+    "step": "値置換",
+    "kind": "operation",
+    "label": "値置換(FRB → FRB研究所)",
+    "mode": "foreach",
+    "executor": "replace_value",
+    "result_mode": "write_back",
+    "calls": [
+      {
+        "path": "$[0].tags[0].name",
+        "action": "write_back",
+        "before": "FRB",
+        "after": "FRB研究所",
+        "changed": true
+      },
+      {
+        "path": "$[0].tags[1].name",
+        "action": "write_back",
+        "before": "ESP32",
+        "after": "ESP32",
+        "changed": false
+      },
+      {
+        "path": "$[1].tags[0].name",
+        "action": "write_back",
+        "before": "Python",
+        "after": "Python",
+        "changed": false
+      },
+      {
+        "path": "$[1].tags[1].name",
+        "action": "write_back",
+        "before": "FRB",
+        "after": "FRB研究所",
+        "changed": true
+      },
+      {
+        "path": "$[1].tags[2].name",
+        "action": "write_back",
+        "before": "FRB実験",
+        "after": "FRB実験",
+        "changed": false
+      },
+      {
+        "path": "$[2].tags[0].name",
+        "action": "write_back",
+        "before": "FRB研究所",
+        "after": "FRB研究所",
+        "changed": false
+      }
+    ],
+    "path": "$[*].tags[*].name",
+    "targets": 6
+  },
+  {
+    "step": "記事更新",
+    "kind": "operation",
+    "label": "記事更新",
+    "mode": "foreach",
+    "executor": "update_article",
+    "result_mode": "collect",
+    "calls": [
+      {
+        "path": "$[0]",
+        "action": "collect",
+        "result": {
+          "id": "001",
+          "status": "SIMULATED",
+          "tags": [
+            {
+              "name": "FRB研究所",
+              "versions": []
+            },
+            {
+              "name": "ESP32",
+              "versions": []
+            }
+          ]
+        }
+      },
+      {
+        "path": "$[1]",
+        "action": "collect",
+        "result": {
+          "id": "002",
+          "status": "SIMULATED",
+          "tags": [
+            {
+              "name": "Python",
+              "versions": [
+                "3.12"
+              ]
+            },
+            {
+              "name": "FRB研究所",
+              "versions": []
+            },
+            {
+              "name": "FRB実験",
+              "versions": []
+            }
+          ]
+        }
+      },
+      {
+        "path": "$[2]",
+        "action": "skip",
+        "id": "003"
+      },
+      {
+        "path": "$[3]",
+        "action": "skip",
+        "id": "004"
+      }
+    ],
+    "path": "$[*]",
+    "targets": 4
+  }
+]

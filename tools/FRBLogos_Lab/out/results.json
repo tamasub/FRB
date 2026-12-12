@@ -1,0 +1,36 @@
+[
+  {
+    "id": "001",
+    "status": "SIMULATED",
+    "tags": [
+      {
+        "name": "FRB研究所",
+        "versions": []
+      },
+      {
+        "name": "ESP32",
+        "versions": []
+      }
+    ]
+  },
+  {
+    "id": "002",
+    "status": "SIMULATED",
+    "tags": [
+      {
+        "name": "Python",
+        "versions": [
+          "3.12"
+        ]
+      },
+      {
+        "name": "FRB研究所",
+        "versions": []
+      },
+      {
+        "name": "FRB実験",
+        "versions": []
+      }
+    ]
+  }
+]

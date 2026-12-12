@@ -17,7 +17,7 @@ if (
 
 # ZIP ‚ÉŠÜ‚ß‚éƒtƒHƒ‹ƒ_
 $targetDirs = @(
-    "data"
+    "data","tools"
 
 )
 
