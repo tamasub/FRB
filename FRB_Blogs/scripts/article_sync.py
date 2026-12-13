@@ -68,7 +68,15 @@ def run_locked(config, root, mode, db, db_path, out_path, collector, hatena_coll
                     for row in db.execute('SELECT raw_data FROM articles WHERE platform=?',(platform,)):
                         if json.loads(row['raw_data']).get('blog_id') != source['blog_id']:
                             raise ValueError('Hatena blog_id differs from existing articles; use the original blog')
-                articles, complete = source_collector(source,full=full,limit=config['daily_limit'])
+                log.info('%s: START %s', platform, 'FULL' if full else 'DAILY')
+                kwargs = dict(full=full, limit=config['daily_limit'])
+                if platform == 'zenn' and not full:
+                    # Existing normalized rows and original edit markers; no schema migration.
+                    kwargs['known_articles'] = {row['article_id']: row for row in db.execute(
+                        "SELECT article_id,title,url,published_at,updated_at,raw_data,is_deleted_candidate,"
+                        "(body_format='html' AND length(trim(body))>0 AND length(trim(body_markdown))>0) AS has_body "
+                        "FROM articles WHERE platform=?", (platform,))}
+                articles, complete = source_collector(source, **kwargs)
                 counts = apply_articles(db,platform,articles,full=full and complete and platform not in ('note', 'zenn'),category=config['default_category'])
                 log.info('%s %s: received=%s verified_complete=%s %s',platform,'FULL' if full else 'DAILY',len(articles),complete,counts)
                 if full and not complete:

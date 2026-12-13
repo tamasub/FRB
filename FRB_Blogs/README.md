@@ -73,6 +73,14 @@ Markdown記法の本文は原文を `body` と `body_markdown` に保存しま�
 
 一覧は `https://zenn.dev/api/articles?username={username}&order=latest&page=1`、詳細は `https://zenn.dev/api/articles/{slug}`。初回と全件モードは `next_page` が null になるまで追跡し、日次は最大50件。noteと共通のHTTP GET・アクセス間隔制御を利用し、直列に1秒以上の間隔を空けます。403・429・リダイレクト等で停止し、途中の取得結果ではZennのDBを更新しません。他サービスの同期と既存DBのMD出力は従来通りです。
 
+### Zennの日次差分取得（2026-12-13）
+
+日次は従来どおり一覧順の対象最大 `daily_limit` 件（既定50件）を確認し、DBの既存記事と一覧の明示的な `body_updated_at`、ID・slug・公開日時・タイトル・URLが一致し、保存済み本文が利用可能な記事は詳細GETを省略します。省略した記事のDB行（`last_fetched_at` を含む）を変更せず、Markdown全件出力では既存本文を使用します。新規・変更・削除候補・更新日時が欠損/不正・その他キャッシュ照合不能な記事は詳細を取得します。FULL/初回は従来どおり全件の詳細を取得します。
+
+一覧で把握できないタグのみの変更や、更新日時に反映されない本文変更、日次対象外の古い記事の更新は検出できない場合があります。必要時は `sync_full.bat` で照合してください。非公式APIのため実環境での更新日時の信頼性は未検証です。noteは一覧の更新契約を確認できていないため従来の詳細取得を維持します。
+
+ログには `zenn: START DAILY`、一覧ページ、詳細取得対象slug、`listing_pages`（一覧GET数）、`detail_requests`（詳細GET数）、`reused`（詳細省略数）、`collected`（詳細から収集した数）を出力します。従来の `received` とDB更新件数は詳細取得分のみを表します。通信間隔・失敗時の保全・削除候補の扱いは変更していません。
+
 一覧の `total_count` が null のため、Zennの削除候補自動判定は常に無効（`verified_complete=False` は正常）。記事IDは数値IDの文字列、取得URLにはslugを使用します。本文 `body_html` は `body` / `body_markdown` に原文のまま保存し、`body_format` は `html`。タグは `topics[].display_name`（欠損時はname）、更新日時は `body_updated_at`（ない場合は公開日時）です。既存DB・スキーマ・分類・メモを変更する移行処理はありません。公開状態や著者、ID、slug、本文などの検証に失敗した場合は更新しません。
 
 宝箱の `FRB全記事データベース（本文付き）` の `action_rules` で `condition: in` の `value` に `zenn` を追加してください（`["hatena", "note", "zenn"]`）。既存の `html.preview` を再利用します。実行コードは変更不要です。HTMLの埋め込み・リンクなどは既存プレビューの安全制約に従います。
