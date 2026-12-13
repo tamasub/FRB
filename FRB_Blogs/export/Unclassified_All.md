@@ -2,7 +2,647 @@
 
 # unclassified — 記事一覧
 
-記事数: 245
+記事数: 248
+
+
+---
+
+# 2026-12-13 06:21:19 JST — FRB研究所 緊急記者会見！ついにRETURNを発明しちゃいましたぁーーーー！！
+- Platform: zenn
+- URL: https://zenn.dev/frb_tamasub/articles/frb-logos-project-conference-return
+- 更新日時: 2026-12-13 06:21:19 JST
+- Tags: AI駆動開発, ai協働, 思考拡張, frb研究所, 公開思考実験
+
+<p data-line="0" class="code-line">2026年12月12日。</p>
+<p data-line="2" class="code-line">FRB研究所は、緊急記者会見を開くこととなった。</p>
+<p data-line="4" class="code-line">※以下の記者会見は、実際のAIとの対話を再構成した架空の会見です。</p>
+<p data-line="6" class="code-line">技術ブログのZennで何をやっているんだ？と思われるかもしれませんが、内容は至って真面目です。</p>
+<hr data-line="9" class="code-line">
+<p data-line="11" class="code-line"><strong>所長：</strong> 本日はお忙しい中、お集まりいただきありがとうございます。</p>
+<p data-line="13" class="code-line">このたび、FRB研究所では、革新的な機能「RETURN」を発明いたしました。</p>
+<p data-line="15" class="code-line">現在、特許出願の準備を進めております。</p>
+<p data-line="17" class="code-line"><strong>記者：</strong> RETURNという機能は、既に多くのプログラミング言語に存在すると思いますが……。今回の発明の新規性はどこにあるのでしょうか？</p>
+<p data-line="19" class="code-line"><strong>所長：</strong> 何もしないところです。</p>
+<p data-line="21" class="code-line"><strong>記者：</strong> ……何もしない？</p>
+<p data-line="23" class="code-line"><strong>所長：</strong> はい。何もしないことを明示的に指定できます。</p>
+<p data-line="25" class="code-line"><strong>記者：</strong> 指定しなければいいのでは？</p>
+<p data-line="27" class="code-line"><strong>所長：</strong> 省略は禁止しております。</p>
+<p data-line="29" class="code-line"><strong>記者：</strong> なぜですか？</p>
+<p data-line="31" class="code-line"><strong>所長：</strong> 憲法ではありませんが、新たな制約を設けました。</p>
+<p data-line="33" class="code-line"><strong>記者：</strong> つまり、省略を禁止した結果、何もしない機能が必要になったということでしょうか？</p>
+<p data-line="35" class="code-line"><strong>所長：</strong> ご理解が早いですね。</p>
+<p data-line="37" class="code-line"><strong>記者：</strong> ………………。</p>
+<hr data-line="39" class="code-line">
+<h3 id="%E7%99%BA%E6%98%8E%E3%81%AB%E8%87%B3%E3%81%A3%E3%81%9F%E7%B5%8C%E7%B7%AF" data-line="41" class="code-line">
+<a class="header-anchor-link" href="#%E7%99%BA%E6%98%8E%E3%81%AB%E8%87%B3%E3%81%A3%E3%81%9F%E7%B5%8C%E7%B7%AF" aria-hidden="true"></a> 発明に至った経緯</h3>
+<p data-line="43" class="code-line"><strong>記者：</strong> そもそも、何を開発されていたのでしょうか？</p>
+<p data-line="45" class="code-line"><strong>所長：</strong> ExcelのXLOOKUP相当の機能です。</p>
+<p data-line="47" class="code-line"><strong>記者：</strong> では、XLOOKUP相当の機能が完成したということでしょうか？</p>
+<p data-line="49" class="code-line"><strong>所長：</strong> いいえ。その過程で、業務意図を汎用的に実行する構造が見えてきました。</p>
+<p data-line="51" class="code-line"><strong>記者：</strong> どういうことでしょうか？</p>
+<p data-line="53" class="code-line"><strong>所長：</strong> まず、Condition-Valueという構造を考えました。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="55"><span class="line"><span>CV(Condition, Value)</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="59" class="code-line">Valueの省略を禁止したことでRETURNが誕生しました。</p>
+<p data-line="61" class="code-line">さらに、RETURNは集合体も返せると考えた瞬間、複数のCVを連鎖させる構造が見えてきました。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="63"><span class="line"><span>Input（明示的な入力定義）</span></span>
+<span class="line"><span>    ↓</span></span>
+<span class="line"><span>CV 001 [ Condition | Value ]</span></span>
+<span class="line"><span>    ↓</span></span>
+<span class="line"><span>CV 002 [ Condition | Value ]</span></span>
+<span class="line"><span>    ↓</span></span>
+<span class="line"><span>CV 003 [ Condition | Value ]</span></span>
+<span class="line"><span>    ↓</span></span>
+<span class="line"><span>Output</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="75" class="code-line"><strong>所長：</strong> さらに、この構造をLogosで表現すると、以下のようになります。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="77"><span class="line"><span>ブログ.Qiita.記事検索(カテゴリ = "FRB").記事検索(タグ = "思考拡張").タイトル.先頭</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="81" class="code-line">JSON、CSV、SQLiteなど、データの格納方式に依存しない実行構造も視野に入っております。</p>
+<p data-line="83" class="code-line"><strong>記者：</strong> XLOOKUPの話はどこにいったのでしょうか？</p>
+<p data-line="85" class="code-line"><strong>所長：</strong> 私もよくわかりません。</p>
+<hr data-line="87" class="code-line">
+<h3 id="%E5%85%B1%E9%80%9A%E5%8C%96%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%96%91%E6%83%91" data-line="89" class="code-line">
+<a class="header-anchor-link" href="#%E5%85%B1%E9%80%9A%E5%8C%96%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%96%91%E6%83%91" aria-hidden="true"></a> 共通化に関する疑惑</h3>
+<p data-line="91" class="code-line"><strong>記者：</strong> 所長は以前から、狂気的な共通化変人を自称されていますね？</p>
+<p data-line="93" class="code-line"><strong>所長：</strong> はい。</p>
+<p data-line="95" class="code-line"><strong>記者：</strong> なぜ、これまで共通化を進めてこなかったのでしょうか？</p>
+<p data-line="97" class="code-line"><strong>所長：</strong> 憲法があったからです。</p>
+<p data-line="99" class="code-line"><strong>記者：</strong> ご自身で制定された憲法ですよね？</p>
+<p data-line="101" class="code-line"><strong>所長：</strong> 当時は師匠に逆らうだけの力を持ち合わせておりませんでした。しぶしぶ承認しました。</p>
+<p data-line="103" class="code-line"><strong>師匠：</strong> …………💦</p>
+<p data-line="105" class="code-line"><strong>記者：</strong> では、今回、憲法を改正されるのでしょうか？</p>
+<p data-line="107" class="code-line"><strong>所長：</strong> いいえ。共通化は利用体験を通じて育てるものです。ようやく、その体験が蓄積されてきたのです。</p>
+<p data-line="109" class="code-line"><strong>記者：</strong> 素晴らしいお話ですね。</p>
+<p data-line="111" class="code-line"><strong>所長：</strong> 数カ月間、我慢しましたからねぇ～～。</p>
+<hr data-line="113" class="code-line">
+<h3 id="%E9%96%8B%E7%99%BA%E7%8A%B6%E6%B3%81%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" data-line="115" class="code-line">
+<a class="header-anchor-link" href="#%E9%96%8B%E7%99%BA%E7%8A%B6%E6%B3%81%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" aria-hidden="true"></a> 開発状況について</h3>
+<p data-line="117" class="code-line"><strong>記者：</strong> 昨日、267.8KSのコードを半年間で130KSまで削減するという目標を発表されましたが、今回の発明によってコード量はどの程度削減されたのでしょうか？</p>
+<p data-line="119" class="code-line"><strong>所長：</strong> 本日の実装コードは0行です。</p>
+<p data-line="121" class="code-line"><strong>記者：</strong> では、RETURNの実装は？</p>
+<p data-line="123" class="code-line"><strong>所長：</strong> これからです。</p>
+<p data-line="125" class="code-line"><strong>記者：</strong> 特許出願の準備は？</p>
+<p data-line="127" class="code-line"><strong>所長：</strong> これからです。</p>
+<p data-line="129" class="code-line"><strong>記者：</strong> なぜ先に記者会見を？</p>
+<p data-line="131" class="code-line"><strong>所長：</strong> 実装してからでは、この興奮をお伝えできない可能性があります。</p>
+<p data-line="133" class="code-line"><strong>記者：</strong> ………………。</p>
+<hr data-line="135" class="code-line">
+<h3 id="%E6%9C%80%E5%BE%8C%E3%81%AB" data-line="137" class="code-line">
+<a class="header-anchor-link" href="#%E6%9C%80%E5%BE%8C%E3%81%AB" aria-hidden="true"></a> 最後に</h3>
+<p data-line="139" class="code-line"><strong>記者：</strong> 念のため確認させてください。FRBとは何の略でしょうか？</p>
+<p data-line="141" class="code-line"><strong>所長：</strong> Fishing Rod Benchmarkです。</p>
+<p data-line="143" class="code-line"><strong>記者：</strong> 釣り竿の感度を数値化する研究ですよね？</p>
+<p data-line="145" class="code-line"><strong>所長：</strong> はい。</p>
+<p data-line="147" class="code-line"><strong>記者：</strong> 現在の釣果は？</p>
+<p data-line="149" class="code-line"><strong>所長：</strong> ボラ一匹です。</p>
+<p data-line="151" class="code-line"><strong>記者：</strong> ………………。</p>
+<hr data-line="153" class="code-line">
+<p data-line="155" class="code-line"><strong>FRB研究所 本日の研究成果（実装前）</strong></p>
+<table data-line="157" class="code-line">
+<thead data-line="157" class="code-line">
+<tr data-line="157" class="code-line">
+<th>項目</th>
+<th>状況</th>
+</tr>
+</thead>
+<tbody data-line="159" class="code-line">
+<tr data-line="159" class="code-line">
+<td>XLOOKUP相当機能</td>
+<td>未実装</td>
+</tr>
+<tr data-line="160" class="code-line">
+<td>RETURN</td>
+<td>発明済み（自称）</td>
+</tr>
+<tr data-line="161" class="code-line">
+<td>CV連鎖構造</td>
+<td>構想誕生</td>
+</tr>
+<tr data-line="162" class="code-line">
+<td>FRB SQL</td>
+<td>構想誕生</td>
+</tr>
+<tr data-line="163" class="code-line">
+<td>特許出願</td>
+<td>準備の構想段階</td>
+</tr>
+<tr data-line="164" class="code-line">
+<td>コード増加量</td>
+<td>0行</td>
+</tr>
+<tr data-line="165" class="code-line">
+<td>憲法</td>
+<td>改正なし</td>
+</tr>
+<tr data-line="166" class="code-line">
+<td>所長の興奮</td>
+<td>測定不能</td>
+</tr>
+<tr data-line="167" class="code-line">
+<td>釣果</td>
+<td>ボラ一匹</td>
+</tr>
+</tbody>
+</table>
+<p data-line="169" class="code-line"><strong>なお、本記者会見は、すべての実装に先立って開催されております。</strong></p>
+<p data-line="171" class="code-line">以上をもちまして、FRB研究所の緊急記者会見を終了いたします。</p>
+<p data-line="173" class="code-line">がははははははははは！！（爆笑）</p>
+<hr data-line="176" class="code-line">
+<p data-line="177" class="code-line">追伸：<br>
+　本記事は、「FRB Logos 」というまだ正体がはっきりしないものを作っている過程で生れた発想を記事にしています。<br>
+公開思考実験として公開していますので、暖かい心で見守って頂けると有難く思います。</p>
+<p data-line="181" class="code-line"><img src="https://static.zenn.studio/user-upload/deployed-images/0fcff9e96ee6adc902625316.png?sha=43b587d94388fc7d20fa3efa7a947b4040bb04dc" alt="画像" class="md-img" loading="lazy"></p>
+<hr data-line="184" class="code-line">
+<p data-line="185" class="code-line">2026年12月12日<br>
+FRB研究所 所長 tamasub</p>
+<h2 id="%E9%96%A2%E9%80%A3%E8%A8%98%E4%BA%8B" data-line="189" class="code-line">
+<a class="header-anchor-link" href="#%E9%96%A2%E9%80%A3%E8%A8%98%E4%BA%8B" aria-hidden="true"></a> 関連記事</h2>
+<ul data-line="191" class="code-line">
+<li data-line="191" class="code-line"><a href="https://zenn.dev/frb_tamasub/articles/frb-public-thought-experiment-01" target="_blank">公開思考実験 #1</a></li>
+<li data-line="192" class="code-line"><a href="https://zenn.dev/frb_tamasub/articles/ai-approval-driven-development-04-approval-eng" target="_blank">承認工学</a></li>
+<li data-line="193" class="code-line"><a href="https://qiita.com/tamasub/items/146d5358887b66855bb2" target="_blank" rel="nofollow noopener noreferrer">FRB Forger誕生</a></li>
+</ul>
+<hr data-line="195" class="code-line">
+<p data-line="197" class="code-line">私は、完成した答えよりも、答えからこぼれ落ちた違和感を大切にする。そこには、まだ名前のない次の価値が残っているからだ。</p>
+<p data-line="199" class="code-line">Fishing Rod Benchmark［FRB］By tamasub</p>
+
+
+---
+
+# 2026-12-12 19:28:54 JST — FRB研究所：公開思考実験 #2｜AIに作業をさせるのではなく、作業がなくなる仕組みを作る
+- Platform: qiita
+- URL: https://qiita.com/tamasub/items/d45f71b8e42f5ec2cc64
+- 更新日時: 2026-12-12 19:28:54 JST
+- Tags: FRB研究所, 公開思考実験, AI協働, 個人開発, Python
+
+## はじめに — メールの追伸に、こんなことを書いてみた（笑）
+
+2026年12月8日。
+
+今年の6月頃、とある優れた方のこんなメッセージをみかけました。
+
+**「作業の進め方を再設計する」**
+
+そろそろ、この言葉をうちのチームの皆さんにも深掘りしてもらいたいなぁと思いました。
+
+そこで今日、メールの追伸に、ChatGPTくん（通称・GPT師匠）との個人研究で生まれた言葉を添えてみました。
+
+**「承認は消費するものではなく、蓄積するものである。」**
+
+そして、最後に一言。
+
+**「皆さんは、蓄積できていますか？」**
+
+……メールの追伸で何を問いかけとんねん（笑）。
+
+せっかくなので、私自身もこの言葉を、師匠と一緒にもう少し深掘りしてみることにしました。
+
+:::message
+**FRB研究所：公開思考実験シリーズ**
+
+本シリーズでは、人間とAIとの対話による思考実験の過程を公開します。
+
+何が生まれたかだけではなく、なぜその言葉が出てきたのか、どんな体験や思考がつながったのか。そして、その中に誰かが真似できる思考の技術はないか。
+
+そんなことを、一緒に楽しんでいただければ幸いです。
+:::
+
+## 1. 作業の進め方を再設計しましたぁーーー！！
+
+仮に、こんなことを言う人がいたとします。
+
+「AIを使って、作業の進め方を再設計しましたぁーーー！！」
+
+私なら、ちょっと聞いてみたくなります。
+
+**「その設計で、人間の判断数はどれだけ減りましたか？」**
+
+さらに、もう一つ。
+
+**「その判断は、何回再利用されましたか？」**
+
+AIに設計書を作ってもらう。AIにテストケースを作ってもらう。今までより早く作業が終わる。
+
+それ自体は素晴らしいことです。
+
+でも、AIが作ったものを人間が毎回確認・承認し、以前と同じ判断を繰り返しているとしたら、作業の進め方そのものは、どこまで変わったのでしょうか。
+
+## 2. そんなこと、毎回考える必要ありますか？（笑）
+
+例えば、数値項目Aには1～100の整数しか入力できないという仕様があったとします。
+
+テスト設計を行うとき、こんなことを考えます。
+
+「えっと、0、1、2、50、99、100、101は必ずテストデータに入れてねっ。」
+
+| テストデータ | 確認したいこと | Expected |
+| --- | --- | --- |
+| 0 | 最小値の一つ下 | 拒否 |
+| 1 | 最小値 | 許容 |
+| 2 | 最小値の一つ上 | 許容 |
+| 50 | 範囲内の代表値 | 許容 |
+| 99 | 最大値の一つ下 | 許容 |
+| 100 | 最大値 | 許容 |
+| 101 | 最大値の一つ上 | 拒否 |
+
+※説明用の範囲チェックの例です。書式不正や未入力など、他の観点はここでは省略しています。
+
+では、別の画面に、10～200の整数を入力する数値項目Bが登場したら？
+
+また同じようにテストデータを考える。期待値を書く。テスト設計をレビューする。
+
+AIを使えば、その作業は早くなるでしょう。
+
+でも……。
+
+**なんかい同じこと言わせるねぇーーーーん！！（笑）**
+
+8月に、私はこんな記事を書きました。
+
+[AI承認駆動開発 #4｜チェック観点を「型」にする——Validation TypeからApproval Engineeringへ](https://zenn.dev/frb_tamasub/articles/ai-approval-driven-development-04-approval-eng)
+
+当時、整数型に対して5種類の基本的な検証パターンを定義し、20項目の画面が50画面あったら、5,000個のチェックになる、という思考実験を行いました。
+
+ここで大切なのは、5,000件のテストをなくすことではありません。
+
+例えば、最小値を一つ下回る値を試すという検証パターンを、一度定義して承認しておく。
+
+最小値が1なら0、10なら9。期待値は拒否。これはプログラムで導出できます。
+
+人間が承認するのは、項目の制約と、再利用可能な検証の型です。
+
+あとは、承認済みの定義からテストデータと期待値を生成し、テストを実行し、結果を比較できる仕組みを作る。
+
+**ボタンを押したら、テストが完了する。**
+
+もちろん、新しい仕様や例外、検証結果の異常には、人間の判断が必要です。でも、既に答えの決まったことを毎回考える作業は、仕組み化できるはずです。
+
+## 3. そもそも、設計という作業は必要ですか？
+
+ちょっと乱暴な問いかもしれません（笑）。
+
+数値項目の範囲チェックという仕組みは、ずっと昔から存在しています。
+
+それなのに、画面を作るたびに入力チェックを設計し、設計書を書き、テストを設計しているとしたら？
+
+それは、新しい設計なのでしょうか。
+
+それとも、既に確立された設計を、今回の画面に適用しているだけなのでしょうか。
+
+社会人一年目の頃、私はこんなことを教わりました。
+
+**「同じコードを二度書くなぁーーーー！！」**
+
+おかげさまで、狂気的な共通化変人が一人出来上がりました（笑）。
+
+そして、AI協働の時代になって、我々はこんな言葉を生み出しました。
+
+**「同じ承認を二度させるなぁーーーー！！」**
+
+[FRB研究所 — 承認工学、ついに実装戦略へ（笑）～記者会見風～](https://qiita.com/tamasub/items/0778692845336c5b1538)
+
+承認工学で考えてきた三大原則です。
+
+| 原則 | 内容 |
+| --- | --- |
+| 第一原則 — 目的 | 人間の承認能力を増やすことではなく、人間の承認が必要な領域を減らし続けること。 |
+| 第二原則 — 資産化 | 承認は消費するものではなく、蓄積するものである。 |
+| 第三原則 — 設計判断 | 同じ承認を二度させるな。 |
+
+設計書が必要であることと、人間がその設計書を毎回作る必要があることは、別の話です。
+
+既に設計・検証された部品を利用し、必要な情報を定義から生成できるなら、同じ設計を繰り返す必要はなくなっていくはずです。
+
+今日、師匠との対話の中で、こんな言葉が生まれました。
+
+:::message
+**AIに作業をさせるのではなく、作業がなくなる仕組みをAIと一緒に作る。**
+:::
+
+おほほほほ。これは刺さるかも。（笑）
+
+## 4. 作業がなくなったら、何をするの？
+
+ここまで、作業を減らす話をしてきました。
+
+でも、私は普段、AIと一緒に何をしているんだろう？ と考えてみました。
+
+私が個人開発で育ててきたものには、例えば、こんな機能があります。
+
+- 一覧
+- 一覧検索
+- エディタ・深堀
+
+そして、それらを構成する小さなコンポーネントたちです。
+
+一覧があれば、何かを並べてみたくなる。
+
+一覧検索があれば、いろいろな条件で探してみたくなる。
+
+エディタ・深堀があれば、一覧の中の一つを選んで、その中の情報をもっと見たり、編集したりしたくなる。
+
+いろいろなデータに対して、それらの機能を組み合わせてみる。
+
+すると、また新しいことをやってみたくなる。
+
+私はそれが楽しくて、毎日のようにAIと個人開発を続けています。
+
+……あれ？？
+
+**これって、子供のブロック遊びと同じやん！！（笑）**
+
+## 5. 子供は、ブロックを組み立てるたびに、ブロックを作らない。
+
+子供の頃、ブロックで遊んだことを思い出してみてください。
+
+車を作る。家を作る。一度壊して、全然違うものを作ってみる。
+
+何を作るか決めずに、手元のブロックを組み合わせて遊ぶこともあります。
+
+そのたびに、ブロックそのものを作り直す必要はありません。
+
+そして、ブロックが増えると、作れるものが増える。
+
+作れるものが増えると、今まで想像しなかったものまで想像するようになる。
+
+共通部品化は、開発工数を削減するため、品質を安定させるためのものだと考えてきました。
+
+でも、もう一つ、目的があってもいいのではないでしょうか。
+
+**新しい発想にたどり着くために、共通部品を作る。**
+
+要求が部品を生み出すだけではなく、部品が新しい要求を生み出す。
+
+そのために、一つ一つの部品の責務を明確にし、検証し、承認し、再利用できる形で蓄積していく。
+
+既に保証された範囲内で安心して部品を利用できるようにし、新しい組み合わせや保証範囲を外れる部分は検証する。
+
+承認を蓄積するという行為は、もしかしたら、安心して遊べるブロックを増やす行為でもあったのかもしれません。
+
+## 6. ちなみに、昨日も新しいブロックが生まれました（笑）
+
+昨日の公開思考実験 #1では、ExcelのSUMIFS関数を自作ソフトウェアに取り込もうとしていたはずが、条件、動作、検索、集計、式、表示形式といった定義を独立させて、組み合わせて利用する構想へと広がりました。
+
+| 新しいブロック | 何を定義するのか |
+| --- | --- |
+| WhereDef | 条件 |
+| ActionDef | 動作 |
+| SearchDef | 検索 |
+| AggregateDef | 集計 |
+| ExpressionDef | 値の導出 |
+| FormatDef | 表示形式 |
+
+これまで育ててきたコンポーネントたちに加え、今度は人間の意思そのものを小さな定義として分け、組み合わせて遊べるようにしたいと考えています。
+
+まだ構想・設計段階のブロックもありますが、これらをどう組み合わせて遊ぼうかと想像するだけで、既に楽しい（笑）。
+
+## おわりに — 皆さんも、ブロックで遊んでみませんか？
+
+AIネイティブな時代に、作業の進め方を再設計する。
+
+AIに今日の作業を手伝ってもらうだけでなく、次から同じ作業をしなくてよい小さな仕組みを、AIと一緒に作ってみる。
+
+一度作ったら、検証して、承認して、大切に蓄積する。
+
+そして、手に入れた小さな部品を、いろいろな形に組み合わせて遊んでみる。
+
+最初は想像していなかった何かが、生まれるかもしれませんよ？
+
+ちなみに、これが昨日、私の思考の中に生まれた新しいおもちゃのブロックです。（爆笑）
+
+![image.png](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/3069714/438063cf-9ef6-4d27-bb78-d901c7af7c04.png)
+
+
+さて、これで何を作って遊ぼうかなぁ……。
+
+**皆さんは、AIと一緒に遊べるブロックを、いくつ手に入れましたか？**
+
+---
+
+■関連記事
+
+- [FRB研究所：公開思考実験 #1｜SUMIFSから始まり、AIの誤解で自分を知った話（笑）](https://zenn.dev/frb_tamasub/articles/frb-public-thought-experiment-01)
+- [AI承認駆動開発 #4｜チェック観点を「型」にする——Validation TypeからApproval Engineeringへ](https://zenn.dev/frb_tamasub/articles/ai-approval-driven-development-04-approval-eng)
+- [承認の蓄積に関する過去記事（Qiita）](https://qiita.com/tamasub/items/e293855800802a411a0e)
+- [FRB研究所 — 「同じ承認を二度させるなぁーーー！！」承認工学、ついに実装戦略へ（笑）～記者会見風～](https://qiita.com/tamasub/items/0778692845336c5b1538)
+- [Zennの記事一覧（FRB研究所：公開思考実験 #1 ほか）](https://zenn.dev/frb_tamasub)
+
+※本記事は個人研究に基づく思考実験であり、所属企業の方針の解説や、業務改善効果の実証ではありません。
+
+---
+
+Fishing Rod Benchmark［FRB］By tamasub
+
+
+---
+
+# 2026-12-12 19:25:48 JST — FRB研究所 緊急記者会見！ついにRETURNを発明しちゃいましたぁーーーー！！
+- Platform: qiita
+- URL: https://qiita.com/tamasub/items/ee82f74aced032f79637
+- 更新日時: 2026-12-12 19:25:48 JST
+- Tags: FRB研究所, 公開思考実験, AI協働, 思考拡張, AI駆動開発
+
+
+---
+2026年12月12日。
+
+FRB研究所は、緊急記者会見を開くこととなった。
+
+※以下の記者会見は、実際のAIとの対話を再構成した架空の会見です。
+
+技術ブログのZennで何をやっているんだ？と思われるかもしれませんが、内容は至って真面目です。
+
+---
+
+**所長：** 本日はお忙しい中、お集まりいただきありがとうございます。
+
+このたび、FRB研究所では、革新的な機能「RETURN」を発明いたしました。
+
+現在、特許出願の準備を進めております。
+
+**記者：** RETURNという機能は、既に多くのプログラミング言語に存在すると思いますが……。今回の発明の新規性はどこにあるのでしょうか？
+
+**所長：** 何もしないところです。
+
+**記者：** ……何もしない？
+
+**所長：** はい。何もしないことを明示的に指定できます。
+
+**記者：** 指定しなければいいのでは？
+
+**所長：** 省略は禁止しております。
+
+**記者：** なぜですか？
+
+**所長：** 憲法ではありませんが、新たな制約を設けました。
+
+**記者：** つまり、省略を禁止した結果、何もしない機能が必要になったということでしょうか？
+
+**所長：** ご理解が早いですね。
+
+**記者：** ………………。
+
+---
+
+### 発明に至った経緯
+
+**記者：** そもそも、何を開発されていたのでしょうか？
+
+**所長：** ExcelのXLOOKUP相当の機能です。
+
+**記者：** では、XLOOKUP相当の機能が完成したということでしょうか？
+
+**所長：** いいえ。その過程で、業務意図を汎用的に実行する構造が見えてきました。
+
+**記者：** どういうことでしょうか？
+
+**所長：** まず、Condition-Valueという構造を考えました。
+
+```text
+CV(Condition, Value)
+```
+
+Valueの省略を禁止したことでRETURNが誕生しました。
+
+さらに、RETURNは集合体も返せると考えた瞬間、複数のCVを連鎖させる構造が見えてきました。
+
+```text
+Input（明示的な入力定義）
+    ↓
+CV 001 [ Condition | Value ]
+    ↓
+CV 002 [ Condition | Value ]
+    ↓
+CV 003 [ Condition | Value ]
+    ↓
+Output
+```
+
+**所長：** さらに、この構造をLogosで表現すると、以下のようになります。
+
+```text
+ブログ.Qiita.記事検索(カテゴリ = "FRB").記事検索(タグ = "思考拡張").タイトル.先頭
+```
+
+JSON、CSV、SQLiteなど、データの格納方式に依存しない実行構造も視野に入っております。
+
+**記者：** XLOOKUPの話はどこにいったのでしょうか？
+
+**所長：** 私もよくわかりません。
+
+---
+
+### 共通化に関する疑惑
+
+**記者：** 所長は以前から、狂気的な共通化変人を自称されていますね？
+
+**所長：** はい。
+
+**記者：** なぜ、これまで共通化を進めてこなかったのでしょうか？
+
+**所長：** 憲法があったからです。
+
+**記者：** ご自身で制定された憲法ですよね？
+
+**所長：** 当時は師匠に逆らうだけの力を持ち合わせておりませんでした。しぶしぶ承認しました。
+
+**師匠：** …………💦
+
+**記者：** では、今回、憲法を改正されるのでしょうか？
+
+**所長：** いいえ。共通化は利用体験を通じて育てるものです。ようやく、その体験が蓄積されてきたのです。
+
+**記者：** 素晴らしいお話ですね。
+
+**所長：** 数カ月間、我慢しましたからねぇ～～。
+
+---
+
+### 開発状況について
+
+**記者：** 昨日、267.8KSのコードを半年間で130KSまで削減するという目標を発表されましたが、今回の発明によってコード量はどの程度削減されたのでしょうか？
+
+**所長：** 本日の実装コードは0行です。
+
+**記者：** では、RETURNの実装は？
+
+**所長：** これからです。
+
+**記者：** 特許出願の準備は？
+
+**所長：** これからです。
+
+**記者：** なぜ先に記者会見を？
+
+**所長：** 実装してからでは、この興奮をお伝えできない可能性があります。
+
+**記者：** ………………。
+
+---
+
+### 最後に
+
+**記者：** 念のため確認させてください。FRBとは何の略でしょうか？
+
+**所長：** Fishing Rod Benchmarkです。
+
+**記者：** 釣り竿の感度を数値化する研究ですよね？
+
+**所長：** はい。
+
+**記者：** 現在の釣果は？
+
+**所長：** ボラ一匹です。
+
+**記者：** ………………。
+
+---
+
+**FRB研究所 本日の研究成果（実装前）**
+
+| 項目 | 状況 |
+|---|---|
+| XLOOKUP相当機能 | 未実装 |
+| RETURN | 発明済み（自称） |
+| CV連鎖構造 | 構想誕生 |
+| FRB SQL | 構想誕生 |
+| 特許出願 | 準備の構想段階 |
+| コード増加量 | 0行 |
+| 憲法 | 改正なし |
+| 所長の興奮 | 測定不能 |
+| 釣果 | ボラ一匹 |
+
+**なお、本記者会見は、すべての実装に先立って開催されております。**
+
+以上をもちまして、FRB研究所の緊急記者会見を終了いたします。
+
+がははははははははは！！（爆笑）
+
+
+---
+追伸：
+　本記事は、「FRB Logos 」というまだ正体がはっきりしないものを作っている過程で生れた発想を記事にしています。
+ 公開思考実験として公開していますので、暖かい心で見守って頂けると有難く思います。
+ 
+![image.png](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/3069714/14b3beb4-3671-4260-80cd-f2b4d23b2094.png)
+
+
+
+---
+2026年12月12日  
+FRB研究所 所長 tamasub
+
+
+## 関連記事
+
+- [公開思考実験 #1](https://zenn.dev/frb_tamasub/articles/frb-public-thought-experiment-01)
+- [承認工学](https://zenn.dev/frb_tamasub/articles/ai-approval-driven-development-04-approval-eng)
+- [FRB Forger誕生](https://qiita.com/tamasub/items/146d5358887b66855bb2)
+
+---
+
+私は、完成した答えよりも、答えからこぼれ落ちた違和感を大切にする。そこには、まだ名前のない次の価値が残っているからだ。
+
+Fishing Rod Benchmark［FRB］By tamasub
+
 
 
 ---

@@ -175,3 +175,10 @@ urllib.error.HTTPError: HTTP Error 404: Not Found
 2026-12-12 14:02:27,592 INFO zenn DAILY: received=50 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 50, 'candidates': 0, 'restored': 0}
 2026-12-12 14:02:28,047 INFO Markdown: files=5 changed=1 output=F:\FRB\FRB_Blogs\export
 2026-12-12 14:02:28,055 INFO END exit=0
+2026-12-13 09:36:26,358 INFO START mode=daily
+2026-12-13 09:36:27,036 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 2, 'updated': 0, 'unchanged': 48, 'candidates': 0, 'restored': 0}
+2026-12-13 09:36:27,952 INFO hatena DAILY: received=33 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 33, 'candidates': 0, 'restored': 0}
+2026-12-13 09:36:36,045 INFO note DAILY: received=6 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 6, 'candidates': 0, 'restored': 0}
+2026-12-13 09:37:35,895 INFO zenn DAILY: received=50 verified_complete=False {'inserted': 1, 'updated': 0, 'unchanged': 49, 'candidates': 0, 'restored': 0}
+2026-12-13 09:37:36,128 INFO Markdown: files=5 changed=1 output=F:\FRB\FRB_Blogs\export
+2026-12-13 09:37:36,133 INFO END exit=0

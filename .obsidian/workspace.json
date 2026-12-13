@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "932cb682356e53f7",
+        "id": "38c8954e2856733d",
         "type": "tabs",
         "children": [
           {
-            "id": "66b632a1506527bd",
+            "id": "2f53818537e5f7b4",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "tools/FRBLogos_Lab/out/qiita/20261212_093002_206158/preview/trace.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "trace"
+              "title": "新規タブ"
             }
           }
         ]
@@ -189,8 +185,10 @@
       "bases:新規ベースを作成": false
     }
   },
-  "active": "66b632a1506527bd",
+  "active": "2f53818537e5f7b4",
   "lastOpenFiles": [
+    "ChatGPT共有用文脈v1.2.md",
+    "tools/FRBLogos_Lab/out/qiita/20261212_093002_206158/preview/trace.md",
     "tools/FRBLogos_Lab/__pycache__/console_operations.cpython-314.pyc",
     "tools/FRBLogos_Lab/run_console.py",
     "tools/FRBLogos_Lab/README_CONSOLE.md",
@@ -203,11 +201,9 @@
     "tools/FRBLogos_Lab/test_console.py",
     "tools/FRBLogos_Lab/out/qiita/20261212_093146_808923/apply/trace.md",
     "tools/FRBLogos_Lab/out/qiita/20261212_093146_808923/apply/trace.json",
-    "tools/FRBLogos_Lab/out/qiita/20261212_093146_808923/apply/results.json",
     "tools/FRBLogos_Lab/out/qiita/20261212_093146_808923/preview/trace.md",
     "tools/FRBLogos_Lab/README.md",
     "tools/FRBLogos_Lab/out/qiita/20261212_093002_206158/apply/trace.md",
-    "tools/FRBLogos_Lab/out/qiita/20261212_093002_206158/preview/trace.md",
     "tools/FRBLogos_Lab/out/qiita/20261212_092931_703853/preview/trace.md",
     "tools/FRBLogos_Lab/README_QIITA.md",
     "tools/FRBLogos_Lab/out/trace.md",
