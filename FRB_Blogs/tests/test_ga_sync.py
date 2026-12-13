@@ -12,7 +12,7 @@ import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 from ga_collector import validate_config, resolve_dates, collect_property
-from ga_sync import run, replace_snapshot, DETAIL, META
+from ga_sync import run, append_snapshot, report_columns, DETAIL, META, LATEST
 from repository import connect, apply_articles
 from collector_qiita import normalize
 from make_chat_zip import make_zip
@@ -60,7 +60,7 @@ class TestGA(unittest.TestCase):
     def sync(self, client=None, config=None):
         return run(config or self.cfg, ARTICLES, self.root, client or Client(self.data), start='2026-11-06', end='2026-12-05')
     def snapshot(self):
-        return self.query(f'SELECT * FROM {DETAIL} ORDER BY property_id,pagePath'), self.query(f'SELECT * FROM {META}')
+        return self.query(f'SELECT * FROM {DETAIL} ORDER BY snapshot_id,property_id,pagePath'), self.query(f'SELECT * FROM {META} ORDER BY id')
     def test_all_properties_pages_and_types(self):
         client = Client(self.data, warning=True)
         self.assertEqual(self.sync(client), 3)
@@ -72,23 +72,83 @@ class TestGA(unittest.TestCase):
         meta = self.query(f'SELECT start_date,end_date,row_count,reports_json FROM {META}')[0]
         self.assertEqual(meta[:3], ('2026-11-06','2026-12-05',3))
         self.assertTrue(json.loads(meta[3])[0]['pages'][0]['data_loss_from_other_row'])
-    def test_replace_not_append_and_empty_valid(self):
-        self.sync(); self.data[self.ids[0]]=[]; self.data[self.ids[1]]=[]
+    def test_append_same_range_and_empty_valid(self):
+        self.sync(); first=self.snapshot()
+        key,_=self.data[self.ids[0]][0]
+        self.data[self.ids[0]][0]=(key,(20,4.5))
+        self.assertEqual(self.sync(),3)
+        self.assertEqual(self.query(f'SELECT id,row_count FROM {META} ORDER BY id'),[(1,3),(2,3)])
+        self.assertEqual(self.query(f'SELECT * FROM {DETAIL} WHERE snapshot_id=1 ORDER BY property_id,pagePath'),first[0])
+        self.assertEqual(self.query(f'SELECT * FROM {META} WHERE id=1'),first[1])
+        self.assertEqual(self.query(f'SELECT sum(screenPageViews) FROM {LATEST}'),[(25,)])
+        self.assertEqual(self.query(f'SELECT count(*) FROM {DETAIL}'),[(6,)])
+        self.data[self.ids[0]]=[]; self.data[self.ids[1]]=[]
         self.assertEqual(self.sync(),0)
-        self.assertEqual(self.query(f'SELECT count(*) FROM {DETAIL}'),[(0,)])
-        self.assertEqual(self.query(f'SELECT row_count FROM {META}'),[(0,)])
+        self.assertEqual(self.query(f'SELECT count(*) FROM {DETAIL}'),[(6,)])
+        self.assertEqual(self.query(f'SELECT id,row_count FROM {META} ORDER BY id'),[(1,3),(2,3),(3,0)])
+        self.assertEqual(self.query(f'SELECT count(*) FROM {LATEST}'),[(0,)])
         self.assertEqual(self.query('SELECT * FROM articles'),self.original)
+
+    def seed_legacy(self, empty=False):
+        cols=report_columns(self.cfg)
+        fields=', '.join(f'"{n}" {t} NOT NULL' for n,t in cols.items())
+        key=', '.join(['property_id', *self.cfg['dimensions']])
+        rows=[] if empty else [('qiita',self.ids[0],*self.data[self.ids[0]][0][0],4,2.5)]
+        meta=(1,'2026-10-01','2026-10-30','2026-10-31T12:00:00+00:00',len(rows),json.dumps(self.cfg), '[{"old":true}]')
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute(f'CREATE TABLE {DETAIL} ({fields}, PRIMARY KEY ({key}))')
+            db.executemany(f'INSERT INTO {DETAIL} VALUES ({",".join("?" for _ in cols)})',rows)
+            db.execute(f'CREATE TABLE {META} (id INTEGER PRIMARY KEY CHECK(id=1), start_date TEXT NOT NULL, end_date TEXT NOT NULL, fetched_at TEXT NOT NULL, row_count INTEGER NOT NULL, definition_json TEXT NOT NULL, reports_json TEXT NOT NULL)')
+            db.execute(f'INSERT INTO {META} VALUES (?,?,?,?,?,?,?)',meta)
+            db.execute(f'CREATE VIEW existing_ga_view AS SELECT service,pagePath FROM {DETAIL}')
+        return rows,meta
+
+    def test_migrate_legacy_preserves_exact_values_and_timestamp(self):
+        rows,meta=self.seed_legacy()
+        self.sync()
+        self.assertEqual(self.query(f'SELECT * FROM {META} WHERE id=1'),[meta])
+        self.assertEqual(self.query(f'SELECT * FROM {DETAIL} WHERE snapshot_id=1'),[(1,meta[3],*r) for r in rows])
+        self.assertEqual(self.query(f'SELECT count(*) FROM {LATEST}'),[(3,)])
+        self.assertEqual(self.query('SELECT count(*) FROM existing_ga_view'),[(4,)])
+        self.assertEqual(self.query('SELECT * FROM articles'),self.original)
+        self.sync()
+        self.assertEqual(self.query(f'SELECT id,row_count FROM {META} ORDER BY id'),[(1,1),(2,3),(3,3)])
+
+    def test_migrate_empty_legacy(self):
+        _,meta=self.seed_legacy(empty=True)
+        self.sync()
+        self.assertEqual(self.query(f'SELECT * FROM {META} WHERE id=1'),[meta])
+        self.assertEqual(self.query(f'SELECT count(*) FROM {DETAIL} WHERE snapshot_id=1'),[(0,)])
+
+    def test_migration_and_append_rollback_together(self):
+        rows,meta=self.seed_legacy()
+        before=self.path.read_bytes()
+        cfg=copy.deepcopy(self.cfg); cfg['metrics'][0]['type']='real'
+        with self.assertRaises(ValueError): self.sync(config=cfg)
+        self.assertEqual(self.path.read_bytes(),before)
+        self.assertEqual(self.query(f'SELECT * FROM {DETAIL}'),rows)
+        self.assertEqual(self.query(f'SELECT * FROM {META}'),[meta])
+
+    def test_legacy_custom_index_is_not_silently_dropped(self):
+        self.seed_legacy()
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute(f'CREATE INDEX custom_ga ON {DETAIL}(service)')
+        before=self.path.read_bytes()
+        with self.assertRaises(ValueError): self.sync()
+        self.assertEqual(self.path.read_bytes(),before)
+
     def test_second_property_failure_preserves_db_bytes(self):
         self.sync(); before=self.path.read_bytes()
         with self.assertRaises(OSError): self.sync(Client(self.data,fail=self.ids[1]))
         self.assertEqual(self.path.read_bytes(),before)
     def test_sql_failure_rolls_back_ddl_rows_meta(self):
         self.sync(); before=self.snapshot()
-        with closing(sqlite3.connect(self.path)) as db:
-            with self.assertRaises(sqlite3.IntegrityError):
-                row=before[0][0]; replace_snapshot(db,self.cfg,'2026-11-01','2026-11-02',[row,row],[])
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute(f"CREATE TRIGGER fail_insert BEFORE INSERT ON {DETAIL} WHEN NEW.pagePath='/b' BEGIN SELECT RAISE(ABORT,'test failure'); END")
+        with self.assertRaises(sqlite3.IntegrityError): self.sync()
         self.assertEqual(self.snapshot(),before)
         self.assertEqual(self.query('SELECT * FROM articles'),self.original)
+
     def test_duplicate_dimensions_and_incomplete_page(self):
         self.sync(); before=self.snapshot()
         self.data[self.ids[0]] *= 2
@@ -111,12 +171,15 @@ class TestGA(unittest.TestCase):
         for bad in (BadCount(data),BadHeader(data)):
             with self.assertRaises(ValueError): self.sync(bad)
             self.assertEqual(self.snapshot(),before)
-    def test_definition_changes_columns(self):
-        self.sync(); cfg=copy.deepcopy(self.cfg); cfg['dimensions']=['country']; cfg['metrics']=[{'name':'screenPageViews','type':'integer'}]
-        client=Client({p:[(('Japan',),(9,))] for p in self.ids})
+    def test_definition_changes_columns_additively(self):
+        self.sync(); before=self.snapshot(); cfg=copy.deepcopy(self.cfg); cfg['dimensions']=['country','deviceCategory']; cfg['metrics']=[{'name':'screenPageViews','type':'integer'}]
+        client=Client({p:[(('Japan','mobile'),(9,))] for p in self.ids})
         self.sync(client,cfg)
-        self.assertEqual([x[1] for x in self.query(f'PRAGMA table_info({DETAIL})')],['service','property_id','country','screenPageViews'])
+        self.assertEqual([x[1] for x in self.query(f'PRAGMA table_info({DETAIL})')],['snapshot_id','fetched_at',*report_columns(self.cfg),'deviceCategory'])
+        self.assertEqual(self.query(f'SELECT * FROM {DETAIL} WHERE snapshot_id=1 ORDER BY property_id,pagePath'),[(*r,None) for r in before[0]])
+        self.assertEqual(self.query(f'SELECT pagePath,deviceCategory,screenPageViews FROM {LATEST}'),[(None,'mobile',9),(None,'mobile',9)])
         self.assertEqual(self.query('SELECT * FROM articles'),self.original)
+
     def test_invalid_definition_and_dates(self):
         cfg=copy.deepcopy(self.cfg); cfg['dimensions'].append('Service')
         with self.assertRaises(ValueError): validate_config(cfg)

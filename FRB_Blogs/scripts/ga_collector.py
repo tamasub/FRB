@@ -16,7 +16,7 @@ def validate_config(config):
         raise ValueError('dimensions: 1..9 required')
     if not isinstance(metrics, list) or not 1 <= len(metrics) <= 10:
         raise ValueError('metrics: 1..10 required')
-    names = ['service', 'property_id'] + dims + [m['name'] for m in metrics]
+    names = ['service', 'property_id', 'snapshot_id', 'fetched_at', 'rowid'] + dims + [m['name'] for m in metrics]
     if any(not isinstance(n, str) or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', n) for n in names):
         raise ValueError('Only simple ASCII field identifiers are supported')
     if len({n.lower() for n in names}) != len(names):

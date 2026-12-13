@@ -1,4 +1,4 @@
-"""GA snapshot replacement in the existing FRB Blogs SQLite database."""
+"""GA snapshot append-only history in the existing FRB Blogs SQLite database."""
 import argparse
 from contextlib import closing
 from datetime import datetime, timezone
@@ -20,25 +20,100 @@ def quote(name):
     return '"' + name.replace('"', '""') + '"'
 
 
-def replace_snapshot(db, config, start, end, rows, reports):
-    """Only two GA-owned tables are writable. DDL and rows commit together."""
-    dims, metrics = config['dimensions'], config['metrics']
-    fields = ['service', 'property_id', *dims, *(m['name'] for m in metrics)]
-    types = ['TEXT'] * (2 + len(dims)) + [m['type'].upper() for m in metrics]
-    columns = ', '.join(f'{quote(n)} {t} NOT NULL' for n, t in zip(fields, types))
-    key = ', '.join(quote(n) for n in ['property_id', *dims])
+LATEST = 'ga_access_latest'
+HISTORY_FIELDS = ['snapshot_id', 'fetched_at']
+
+
+def report_columns(config):
+    return {'service': 'TEXT', 'property_id': 'TEXT',
+            **{name: 'TEXT' for name in config['dimensions']},
+            **{m['name']: m['type'].upper() for m in config['metrics']}}
+
+
+def table_columns(db, table):
+    return {r[1]: r[2].upper() for r in db.execute(f'PRAGMA table_info({quote(table)})')}
+
+
+def create_history(db, columns):
+    db.execute(f'CREATE TABLE {META} (id INTEGER PRIMARY KEY, start_date TEXT NOT NULL, end_date TEXT NOT NULL, fetched_at TEXT NOT NULL, row_count INTEGER NOT NULL, definition_json TEXT NOT NULL, reports_json TEXT NOT NULL)')
+    fields = ', '.join(f'{quote(n)} {t}' for n, t in columns.items())
+    db.execute(f'CREATE TABLE {DETAIL} (snapshot_id INTEGER NOT NULL REFERENCES {META}(id), fetched_at TEXT NOT NULL, {fields})')
+    db.execute(f'CREATE INDEX ga_access_detail_snapshot_idx ON {DETAIL}(snapshot_id)')
+
+
+def ensure_history(db, columns):
+    old = table_columns(db, DETAIL)
+    meta = table_columns(db, META)
+    if bool(old) != bool(meta):
+        raise ValueError('Incomplete GA schema; existing data preserved')
+    if not old:
+        create_history(db, columns)
+    elif 'snapshot_id' not in old:
+        # V1 had one metadata record and a dimension-based primary key.
+        # Preserve its exact values and original metadata in one atomic migration.
+        snapshots = db.execute(f'SELECT * FROM {META}').fetchall()
+        if len(snapshots) != 1 or snapshots[0][0] != 1:
+            raise ValueError('Unrecognized legacy GA metadata; existing data preserved')
+        saved = snapshots[0]
+        expected = report_columns(json.loads(saved[5]))
+        if old != expected or db.execute(f'SELECT COUNT(*) FROM {DETAIL}').fetchone()[0] != saved[4]:
+            raise ValueError('Legacy GA columns/count mismatch; existing data preserved')
+        if db.execute("SELECT 1 FROM sqlite_master WHERE tbl_name IN (?,?) AND type IN ('index','trigger') AND sql IS NOT NULL", (DETAIL,META)).fetchone():
+            raise ValueError('Custom GA index/trigger found; migration stopped to preserve it')
+        for (name,) in db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"):
+            if any(r[2].lower() in (DETAIL,META) for r in db.execute(f'PRAGMA foreign_key_list({quote(name)})')):
+                raise ValueError('Foreign key references legacy GA tables; migration stopped')
+        fields = ','.join(map(quote, old))
+        db.execute(f'CREATE TEMP TABLE ga_legacy_copy AS SELECT {fields} FROM {DETAIL}')
+        db.execute(f'DROP TABLE {DETAIL}')
+        db.execute(f'DROP TABLE {META}')
+        create_history(db, old)
+        db.execute(f'INSERT INTO {META} VALUES (?,?,?,?,?,?,?)', saved)
+        db.execute(f'INSERT INTO {DETAIL} (snapshot_id,fetched_at,{fields}) SELECT ?,?,{fields} FROM temp.ga_legacy_copy', (saved[0],saved[3]))
+        if db.execute(f'SELECT COUNT(*) FROM {DETAIL} WHERE snapshot_id=?', (saved[0],)).fetchone()[0] != saved[4]:
+            raise ValueError('Legacy GA migration count mismatch')
+        db.execute('DROP TABLE temp.ga_legacy_copy')
+    # Schema changes are additive only. Retired fields remain readable in history.
+    current = table_columns(db, DETAIL)
+    by_lower = {n.lower(): (n,t) for n,t in current.items()}
+    for name, kind in columns.items():
+        previous = by_lower.get(name.lower())
+        if previous is None:
+            db.execute(f'ALTER TABLE {DETAIL} ADD COLUMN {quote(name)} {kind}')
+        elif previous != (name,kind):
+            raise ValueError(f'GA field name/type changed: {name}; existing data preserved')
+    db.execute(f'CREATE VIEW IF NOT EXISTS {LATEST} AS SELECT * FROM {DETAIL} WHERE snapshot_id = (SELECT MAX(id) FROM {META})')
+
+
+def append_snapshot(db, config, start, end, rows, reports):
+    """Commit one complete observation, never update/delete prior observations."""
+    validate_config(config)
+    columns = report_columns(config)
+    # Logical key is scoped to this observation, not the entire history.
+    seen = set()
+    key_end = 2 + len(config['dimensions'])
+    for row in rows:
+        if len(row) != len(columns):
+            raise ValueError('GA detail field count mismatch')
+        key = tuple(row[1:key_end])
+        if key in seen:
+            raise ValueError('Duplicate GA dimension tuple within snapshot')
+        seen.add(key)
+    stamp = datetime.now(timezone.utc).isoformat(timespec='microseconds')
     with db:
         db.execute('BEGIN IMMEDIATE')
-        db.execute(f'DROP TABLE IF EXISTS {DETAIL}')
-        db.execute(f'CREATE TABLE {DETAIL} ({columns}, PRIMARY KEY ({key}))')
-        db.executemany(f'INSERT INTO {DETAIL} VALUES ({",".join("?" for _ in fields)})', rows)
-        if db.execute(f'SELECT COUNT(*) FROM {DETAIL}').fetchone()[0] != len(rows):
+        ensure_history(db, columns)
+        cursor = db.execute(f'INSERT INTO {META} (start_date,end_date,fetched_at,row_count,definition_json,reports_json) VALUES (?,?,?,?,?,?)', (
+            start, end, stamp, len(rows), json.dumps(config, ensure_ascii=False),
+            json.dumps(reports, ensure_ascii=False)))
+        snapshot_id = cursor.lastrowid
+        fields = ','.join(map(quote, [*HISTORY_FIELDS, *columns]))
+        placeholders = ','.join('?' for _ in range(len(columns)+2))
+        db.executemany(f'INSERT INTO {DETAIL} ({fields}) VALUES ({placeholders})',
+                       ((snapshot_id, stamp, *row) for row in rows))
+        if db.execute(f'SELECT COUNT(*) FROM {DETAIL} WHERE snapshot_id=?', (snapshot_id,)).fetchone()[0] != len(rows):
             raise ValueError('Stored row count mismatch')
-        db.execute(f'CREATE TABLE IF NOT EXISTS {META} (id INTEGER PRIMARY KEY CHECK(id=1), start_date TEXT NOT NULL, end_date TEXT NOT NULL, fetched_at TEXT NOT NULL, row_count INTEGER NOT NULL, definition_json TEXT NOT NULL, reports_json TEXT NOT NULL)')
-        db.execute(f'DELETE FROM {META}')
-        db.execute(f'INSERT INTO {META} VALUES (1,?,?,?,?,?,?)', (
-            start, end, datetime.now(timezone.utc).isoformat(timespec='seconds'), len(rows),
-            json.dumps(config, ensure_ascii=False), json.dumps(reports, ensure_ascii=False)))
+    return snapshot_id
 
 
 def run(config, article_config, root, client, *, start=None, end=None, log=None):
@@ -59,8 +134,8 @@ def run(config, article_config, root, client, *, start=None, end=None, log=None)
                 if any(p['data_loss_from_other_row'] or p['subject_to_thresholding'] or p['sampling'] for p in report['pages']):
                     log.warning('%s: GA report has aggregation/thresholding/sampling metadata; see %s', prop['service'], META)
             # Do not change SQLite at all until every property and page validates.
-            replace_snapshot(db, config, start, end, rows, reports)
-            log.info('COMMITTED %s..%s rows=%s table=%s', start, end, len(rows), DETAIL)
+            snapshot_id = append_snapshot(db, config, start, end, rows, reports)
+            log.info('COMMITTED snapshot_id=%s %s..%s added_rows=%s table=%s', snapshot_id, start, end, len(rows), DETAIL)
             return len(rows)
 
 
