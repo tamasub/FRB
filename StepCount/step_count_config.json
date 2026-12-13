@@ -1,0 +1,14 @@
+{
+  "database": "step_count.db",
+  "repositories": {
+    "FRB": "F:\\FRB",
+    "FRB_Launch": "F:\\FRB_Apps\\FRB_Launch",
+    "FRB_Studio": "F:\\FRB_Apps\\FRB_Studio"
+  },
+  "extensions": [".py", ".pyw", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".cs", ".html", ".htm", ".css", ".scss", ".ps1", ".psm1", ".bat", ".cmd", ".ahk", ".c", ".cpp", ".h", ".hpp", ".ino", ".java", ".go", ".rs", ".vb", ".xaml", ".sh", ".sql"],
+  "definition_extensions": [".json", ".viewdef"],
+  "exclude_dirs": [".git", ".svn", ".hg", ".obsidian", "node_modules", "__pycache__", ".venv", "venv", ".tox", ".pytest_cache", ".mypy_cache", ".ruff_cache", "bin", "obj", "build", "dist", "out", "vendor", "packages", ".vs", "coverage", "99_test_runtime", "backups", "backup", "app_zip", "migration_logs", "_archive", "docs", "StepCount"],
+  "exclude_globs": ["*.min.js", "*.min.css", "*.bundle.js", "*/wwwroot/js/lib/*", "wwwroot/js/lib/*"],
+  "test_dirs": ["test", "tests", "__tests__"],
+  "cloc_command": ["cloc"]
+}
