@@ -2,7 +2,7 @@
 title: "私が考えるAI駆動開発とは——レビュー差分でAIとの信頼を観測する"
 emoji: "🤖"
 type: "idea"
-topics: ["ai", "development", "testing", "automation", "thought"]
+topics: ["ai", "development", "testing", "FRB研究所", "thought"]
 published: true
 ---
 

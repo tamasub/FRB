@@ -2,7 +2,7 @@
 title: "AI協働：FRB Launch続報 — マウスホイールぐりぐりが魔法になった話（笑）"
 emoji: "🪄"
 type: "idea"
-topics: ["AI", "ChatGPT", "Python", "UX", "個人開発"]
+topics: ["AI", "ChatGPT", "Python", "FRB研究所", "個人開発"]
 published: true
 ---
 

@@ -2,7 +2,7 @@
 title: "私が考えるAI協働とは — 文脈というブラックホールに、判断ログを投げ込むな"
 emoji: "🧭"
 type: "idea"
-topics: ["ai", "copilot", "aidev", "markdown", "mermaid"]
+topics: ["ai", "copilot", "FRB研究所", "markdown", "mermaid"]
 published: true
 ---
 

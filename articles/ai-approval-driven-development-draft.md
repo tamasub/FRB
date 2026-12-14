@@ -2,7 +2,7 @@
 title: "AI承認駆動開発 #0｜詳細設計書って、AI時代に必要？"
 emoji: "🧭"
 type: "idea"
-topics: ["ai", "softwaredesign", "testing", "quality", "json"]
+topics: ["ai", "softwaredesign", "FRB研究所", "quality", "json"]
 published: true
 ---
 

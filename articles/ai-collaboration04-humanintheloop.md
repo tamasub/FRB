@@ -2,7 +2,7 @@
 title: 私が考えるAI協働の中核理論 —— 判断を未来へ渡すループ
 emoji: 🧭
 type: "idea"
-topics: ["ai", "json", "markdown", "git", "development"]
+topics: ["ai", "FRB研究所", "markdown", "git", "development"]
 published: true
 ---
 

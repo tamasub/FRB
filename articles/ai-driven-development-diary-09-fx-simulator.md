@@ -2,7 +2,7 @@
 title: "AI駆動開発研究日誌 #9 — FXシミュレーターの失敗が、楽しすぎる"
 emoji: "🧪"
 type: "idea"
-topics: ["ai", "json", "testing", "fx", "thought"]
+topics: ["ai", "FRB研究所", "testing", "fx", "thought"]
 published: true
 ---
 

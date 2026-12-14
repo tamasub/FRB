@@ -2,7 +2,7 @@
 title: "AI駆動開発研究日誌 #7 — if文で分岐を書くのは初級者らしい"
 emoji: "🍚"
 type: "idea"
-topics: ["ai", "javascript", "strategy", "refactoring", "testing"]
+topics: ["ai", "FRB研究所", "strategy", "refactoring", "testing"]
 published: true
 ---
 

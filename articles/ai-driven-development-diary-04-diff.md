@@ -2,7 +2,7 @@
 title: "AI駆動開発研究日誌 #4 — Studioくん、差分を飲み込む"
 emoji: "🧬"
 type: "idea"
-topics: ["ai", "json", "markdown", "git", "development"]
+topics: ["ai", "FRB研究所", "markdown", "git", "development"]
 published: true
 ---
 

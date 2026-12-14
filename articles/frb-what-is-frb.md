@@ -2,7 +2,7 @@
 title: "FRB: A Shared Language for Rod Sensitivity"
 emoji: "🎣"
 type: "idea"
-topics: ["fishing", "vibration", "research", "ai"]
+topics: ["fishing", "vibration", "FRB研究所", "ai"]
 published: true
 ---
 

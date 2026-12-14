@@ -2,7 +2,7 @@
 title: "AI駆動開発研究日誌 #5 — Studioくん、テスト設計の亡霊を守護霊にする"
 emoji: "🛡️"
 type: "idea"
-topics: ["ai", "testing", "json", "architecture", "development"]
+topics: ["ai", "testing", "FRB研究所", "architecture", "development"]
 published: true
 ---
 

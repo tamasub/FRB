@@ -2,7 +2,7 @@
 title: "AI協働：FRB Launch 第5回 記者会見風 —『ワープ差し棒』誕生！〜ぐりぐりを進化させたら、ぐりぐりしなくなった話〜"
 emoji: "🪄"
 type: "idea"
-topics: ["ai", "ui", "ux", "python", "pyside6"]
+topics: ["ai", "ui", "FRB研究所", "python", "pyside6"]
 published: true
 ---
 

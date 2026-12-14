@@ -2,7 +2,7 @@
 title: "AI駆動開発研究日誌 #8 — オブジェクト指向を『思考』に持ち込んだら、何かが見えた……気がする"
 emoji: "🧩"
 type: "idea"
-topics: ["ai", "javascript", "json", "設計", "個人開発"]
+topics: ["ai", "FRB研究所", "json", "設計", "個人開発"]
 published: true
 ---
 

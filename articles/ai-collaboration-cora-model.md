@@ -2,7 +2,7 @@
 title: "AI協働 判断構造モデル — CORA Model — 足りていなかったのは判断軸・制約！？"
 emoji: "🧭"
 type: "idea"
-topics: ["ai", "promptengineering", "decisionmaking", "aicollaboration", "cora"]
+topics: ["FRB研究所", "promptengineering", "decisionmaking", "aicollaboration", "cora"]
 published: true
 ---
 

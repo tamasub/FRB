@@ -2,7 +2,7 @@
 title: "AI協働：FRB Launch 第6回 記者会見風 — 世界標準規格の野望・第3弾！ぐりぐりは止まらない（笑）"
 emoji: "🥷"
 type: "idea"
-topics: ["ai", "ui", "ux", "python", "pyside6"]
+topics: ["ai", "ui", "FRB研究所", "python", "pyside6"]
 published: true
 ---
 

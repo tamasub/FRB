@@ -2,7 +2,7 @@
 title: "思考拡張レベル6を発見した——相手に答えを渡さない理由"
 emoji: "🧠"
 type: "idea"
-topics: ["ai", "communication", "thinking", "management", "mentalhealth"]
+topics: ["ai", "communication", "thinking", "FRB研究所", "mentalhealth"]
 published: true
 ---
 

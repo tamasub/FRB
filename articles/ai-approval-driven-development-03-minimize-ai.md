@@ -2,7 +2,7 @@
 title: "AI承認駆動開発 #3｜AI生成を減らせ——プログラム生成できない「残差」を育てる"
 emoji: "🧪"
 type: "idea"
-topics: ["ai", "development", "testing", "design", "json"]
+topics: ["ai", "development", "testing", "design", "FRB研究所"]
 published: true
 ---
 

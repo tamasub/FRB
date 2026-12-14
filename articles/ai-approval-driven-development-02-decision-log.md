@@ -2,7 +2,7 @@
 title: "AI承認駆動開発 #2｜判断ログとは何か？——AIが判断した記録ではなく、人間の補正をAIへ返す"
 emoji: "🔁"
 type: "idea"
-topics: ["ai", "development", "design", "documentation", "testing"]
+topics: ["ai", "development", "design", "FRB研究所", "testing"]
 published: true  
 ---
 

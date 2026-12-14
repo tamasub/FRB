@@ -2,7 +2,7 @@
 title: "AI駆動開発研究日誌 #2 — Studioくん、画面定義を飲み込む"
 emoji: "🧬"
 type: "idea"
-topics: ["ai", "json", "nocode", "markdown", "開発"]
+topics: ["ai", "FRB研究所", "nocode", "markdown", "開発"]
 published: true
 ---
 

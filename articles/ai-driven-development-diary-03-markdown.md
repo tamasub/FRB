@@ -2,7 +2,7 @@
 title: "AI駆動開発研究日誌 #3 — Studioくん、Markdownまで飲み込む"
 emoji: "📝"
 type: "idea"
-topics: ["ai", "markdown", "json", "development", "zenn"]
+topics: ["ai", "markdown", "json", "development", "FRB研究所"]
 published: true
 ---
 

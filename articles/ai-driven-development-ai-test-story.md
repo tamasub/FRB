@@ -2,7 +2,7 @@
 title: "私が考えるAI駆動開発とは — AIテスト物語があるなら設計書は必要ですか？"
 emoji: "📖"
 type: "idea"
-topics: ["ai", "development", "testing", "automation", "thought"]
+topics: ["ai", "development", "FRB研究所", "automation", "thought"]
 published: true
 ---
 

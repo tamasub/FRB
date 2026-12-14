@@ -2,7 +2,7 @@
 title: "AI協働 制約・判断軸バトル #1 — 判断軸と制約を変えたら実装が別物になった"
 emoji: "⚖️"
 type: "idea"
-topics: ["ai", "codex", "promptengineering", "softwaredesign", "development"]
+topics: ["FRB研究所", "codex", "promptengineering", "softwaredesign", "development"]
 published: true
 ---
 

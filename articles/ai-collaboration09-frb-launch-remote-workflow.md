@@ -2,7 +2,7 @@
 title: "AI協働：FRB Launch続報 — リモコンから始めると、PC操作が気持ちよくなった話（笑）"
 emoji: "🎛️"
 type: "idea"
-topics: ["ai", "python", "windows", "個人開発", "ux"]
+topics: ["ai", "python", "windows", "個人開発", "FRB研究所"]
 published: true
 ---
 

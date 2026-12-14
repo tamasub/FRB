@@ -2,7 +2,7 @@
 title: "AI駆動開発研究日誌 #1 — Studioくん爆誕物語"
 emoji: "🧪"
 type: "idea"
-topics: ["ai", "json", "markdown", "nocode", "development"]
+topics: ["ai", "FRB研究所", "markdown", "nocode", "development"]
 published: true
 ---
 

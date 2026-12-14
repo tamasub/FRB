@@ -2,7 +2,7 @@
 title: "AI駆動開発研究日誌 #6 — AIに「テスト書いて」と頼んだら、やんわり拒否られた？"
 emoji: "💦"
 type: "idea"
-topics: ["ai", "testing", "json", "development", "architecture"]
+topics: ["ai", "testing", "FRB研究所", "development", "architecture"]
 published: true
 ---
 

@@ -2,7 +2,7 @@
 title: "FRB研究所 緊急記者会見！ 半年で267.8KSを130KSへ！！ なお、機能は10倍を想像しております（笑）"
 emoji: "🤣"
 type: "idea"
-topics: ["ai", "設計", "個人開発", "ai協働", "FRB研究所"]
+topics: ["FRB研究所", "設計", "個人開発", "ai協働", "FRB研究所"]
 published: true
 ---
 

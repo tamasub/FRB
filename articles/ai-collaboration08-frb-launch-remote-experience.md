@@ -2,7 +2,7 @@
 title: "AI協働：FRB Launch続々報 — マウスを動かしたくなくて、リモコンが生まれた話（笑）"
 emoji: "🖱️"
 type: "idea"
-topics: ["ai", "python", "個人開発", "ux", "思考拡張"]
+topics: ["ai", "python", "個人開発", "FRB研究所", "思考拡張"]
 published: true
 ---
 

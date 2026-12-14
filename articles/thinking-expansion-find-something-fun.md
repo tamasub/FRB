@@ -2,7 +2,7 @@
 title: "新しい価値を生み出そうと頑張る前に、AIと面白いことを探してみませんか？——思考拡張の実践論（Draft）"
 emoji: "🔥"
 type: "idea"
-topics: ["ai", "chatgpt", "brainstorming", "innovation", "思考法"]
+topics: ["ai", "chatgpt", "FRB研究所", "innovation", "思考法"]
 published: true
 ---
 

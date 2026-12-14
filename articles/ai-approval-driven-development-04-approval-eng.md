@@ -2,7 +2,7 @@
 title: "AI承認駆動開発 #4｜チェック観点を「型」にする——Validation TypeからApproval Engineeringへ"
 emoji: "🔍"
 type: "idea"
-topics: ["ai","development", "testing", "design", "approval"]
+topics: ["ai","development", "testing", "FRB研究所", "approval"]
 published: true
 ---
 

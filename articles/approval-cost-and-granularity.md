@@ -2,7 +2,7 @@
 title: "私が考えるAI駆動開発とは—— 承認コスト最小化と粒度設計"
 emoji: "🧠"
 type: "idea"
-topics: ["ai", "development", "json", "architecture", "nocode"]
+topics: ["ai", "development", "FRB研究所", "architecture", "nocode"]
 published: true
 ---
 

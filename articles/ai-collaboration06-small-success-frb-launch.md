@@ -2,7 +2,7 @@
 title: "AI協働：昨日の日付を入力したくなくて、ランチャーを作った話 — FRB Launch"
 emoji: "🚀"
 type: "idea"
-topics: ["AI", "個人開発", "Python", "JSON", "ツール"]
+topics: ["AI", "個人開発", "Python", "FRB研究所", "ツール"]
 published: true
 ---
 

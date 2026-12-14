@@ -2,7 +2,7 @@
 title: "CONTEXT DIFF #1 — 同じ画像・同じ質問でも、AIが見る「本質」は変わる？——判断軸と制約を分けるまでの5つの失敗"
 emoji: "🔍"
 type: "idea"
-topics: ["生成AI", "AI協働", "ChatGPT", "Claude", "プロンプト設計"]
+topics: ["FRB研究所", "AI協働", "ChatGPT", "Claude", "プロンプト設計"]
 published: true
 ---
 

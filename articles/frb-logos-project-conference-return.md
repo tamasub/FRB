@@ -2,7 +2,7 @@
 title: "FRB研究所 緊急記者会見！ついにRETURNを発明しちゃいましたぁーーーー！！"
 emoji: "🎤"
 type: "idea"
-topics: ["AI駆動開発","思考拡張","AI協働","FRB研究所","公開思考実験"]
+topics: ["FRB研究所","思考拡張","AI協働","FRB研究所","公開思考実験"]
 published: true
 image_root: "%images_Root_FRB_Images%"
 image_storage_mode: "hash"

@@ -2,7 +2,7 @@
 title: "FRB研究所：公開思考実験 #1｜SUMIFSから始まり、AIの誤解で自分を知った話（笑）"
 emoji: "🧩"
 type: "idea"
-topics: ["ai", "ai協働", "設計", "個人開発", "思考拡張"]
+topics: ["ai", "ai協働", "FRB研究所", "個人開発", "思考拡張"]
 published: true
 image_root: "%images_Root_FRB_Images%"
 image_storage_mode: "hash"

@@ -2,7 +2,7 @@
 title: "AI協働：高い目標なんて設定しなくていい。勝手にライバルを決めてみよう。——思考拡張設計の実践"
 emoji: "🎯"
 type: "idea"
-topics: ["ai", "思考拡張", "AI協働", "目標設定"]
+topics: ["FRB研究所", "思考拡張", "AI協働", "目標設定"]
 published: true
 ---
 

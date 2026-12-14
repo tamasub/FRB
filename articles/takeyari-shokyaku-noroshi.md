@@ -2,7 +2,7 @@
 title: "【竹槍焼却の狼煙】AIに承認を求めるな、仮説を渡せ。コックピットの鍵はここに置いていく。"
 emoji: "🔥"
 type: "idea"
-topics: ["竹槍焼却の狼煙", "ai駆動開発", "metadiff", "思考拡張", "ai差分物語"]
+topics: ["竹槍焼却の狼煙", "ai駆動開発", "FRB研究所", "思考拡張", "ai差分物語"]
 published: true
 ---
 

@@ -2,7 +2,7 @@
 title: "AI承認駆動開発 #5｜ソースコードがViewになった日——構造化された意図からシステムを再構築できるか"
 emoji: "🧩"
 type: "idea"
-topics: ["ai", "development", "testing", "legacy", "approval"]
+topics: ["ai", "development", "FRB研究所", "legacy", "approval"]
 published: true
 ---
 

@@ -2,7 +2,7 @@
 title: "思考をクラス化してしまった話"
 emoji: "🧠"
 type: "idea"
-topics: ["ai", "json", "thought", "nocode", "design"]
+topics: ["ai", "FRB研究所", "thought", "nocode", "design"]
 published: false
 ---
 
