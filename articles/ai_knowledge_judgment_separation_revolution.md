@@ -2,7 +2,7 @@
 title: "まだ知識を教えているのか？──大AI時代の『知識・判断 分離革命』"
 emoji: "🧠"
 type: "idea"
-topics: ["ai", "education", "chatgpt", "thinking", "development"]
+topics: ["ai", "education", "chatgpt", "FRB研究所", "development"]
 published: true
 ---
 

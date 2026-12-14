@@ -2,7 +2,7 @@
 title: "AI承認駆動開発 #1｜Expectedは値ではない——承認のための「基準地形」を持つ"
 emoji: "🗺️"
 type: "idea"
-topics: ["ai", "development", "testing", "json", "thought"]
+topics: ["ai", "development", "testing", "FRB研究所", "thought"]
 published: true
 ---
 
