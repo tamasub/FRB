@@ -1,6 +1,6 @@
-<!-- FRB_Blogs generated; category=cv_logos -->
+<!-- FRB_Blogs generated; category=frb_logos_cv -->
 
-# cv_logos — 記事一覧
+# frb_logos_cv — 記事一覧
 
 記事数: 6
 

@@ -1,6 +1,6 @@
-<!-- FRB_Blogs generated; category=rod_experiments -->
+<!-- FRB_Blogs generated; category=FRB実験ログ -->
 
-# rod_experiments — 記事一覧
+# FRB実験ログ — 記事一覧
 
 記事数: 82
 

@@ -1,6 +1,6 @@
-<!-- FRB_Blogs generated; category=public_thought_experiment -->
+<!-- FRB_Blogs generated; category=公開思考実験 -->
 
-# public_thought_experiment — 記事一覧
+# 公開思考実験 — 記事一覧
 
 記事数: 2
 

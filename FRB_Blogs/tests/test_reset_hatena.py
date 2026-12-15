@@ -42,7 +42,7 @@ class TestReset(unittest.TestCase):
         backups=list((self.path.parent/'backups').glob('*.db')); self.assertEqual(len(backups),1)
         with closing(connect(backups[0])) as db:
             self.assertEqual([tuple(r) for r in db.execute('SELECT * FROM articles ORDER BY id')],self.all)
-        out=self.root/self.cfg['paths']['export']; self.assertNotIn('Platform: hatena',(out/'Unclassified_All.md').read_text()); self.assertNotIn('Platform: hatena',(out/'Launch_All.md').read_text())
+        out=self.root/self.cfg['paths']['export']; self.assertNotIn('Platform: hatena',(out/'Blog_Unclassified_All.md').read_text()); self.assertNotIn('Platform: hatena',(out/'Blog_Launch_All.md').read_text())
         self.assertEqual(self.reset(),0); self.assertEqual(list((self.path.parent/'backups').glob('*.db')),backups)
         calls=[]
         def q(c,*,full,limit): calls.append(('qiita',full)); return [],False

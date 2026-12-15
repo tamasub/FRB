@@ -5169,8 +5169,8 @@ AND・OR・括弧に加えて、項目指定、項目ごとの比較演算子、
 # 2026-11-03 20:37:37 JST — AI協働：FRB Launch 第1回 記者会見風 — 世界標準規格の野望・第2弾 — みんなも、ぐりぐりしてみませんか？（笑）
 - Platform: zenn
 - URL: https://zenn.dev/frb_tamasub/articles/ai-collaboration10-frb-launch-guriguri
-- 更新日時: 2026-11-09 17:29:25 JST
-- Tags: AI, Python, UX, thinking, frb研究所
+- 更新日時: 2026-12-15 10:44:19 JST
+- Tags: AI, Python, thinking, FRB研究所
 
 <aside class="msg message"><span class="msg-symbol">!</span><div class="msg-content">
 <h3 id="%E3%81%93%E3%81%AE%E8%A8%98%E4%BA%8B%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" data-line="2" class="code-line">
@@ -5208,8 +5208,8 @@ AND・OR・括弧に加えて、項目指定、項目ごとの比較演算子、
 <p data-line="55" class="code-line">記者「所長、そんな壮大な研究は、どんな問題意識から始まったのですか？」</p>
 <p data-line="57" class="code-line">所長「昨日の日付です。」</p>
 <p data-line="59" class="code-line">記者「……昨日の日付？」</p>
-<p data-line="61" class="code-line">会社のシステムで、昨日の日付を入力するのが面倒だった。</p>
-<p data-line="63" class="code-line">そこで会社のCopilotくんに、ショートカットキーで呼び出せる小さなテキストランチャーを作ってもらった。</p>
+<p data-line="61" class="code-line">昨日の日付を入力するのが面倒だった。</p>
+<p data-line="63" class="code-line">Copilotくんに、ショートカットキーで呼び出せる小さなテキストランチャーを作ってもらった。</p>
 <p data-line="65" class="code-line">キーを押す。メニューを選ぶ。昨日の日付が入力される。</p>
 <p data-line="67" class="code-line">本来なら、これで研究終了である。</p>
 <p data-line="69" class="code-line">ところが、妙な事件が起きた。</p>
@@ -5769,15 +5769,15 @@ AND・OR・括弧に加えて、項目指定、項目ごとの比較演算子、
 # 2026-10-25 22:44:37 JST — AI協働：FRB Launch続報 — マウスホイールぐりぐりが魔法になった話（笑）
 - Platform: zenn
 - URL: https://zenn.dev/frb_tamasub/articles/ai-collaboration07-frb-launch-wheel-experience
-- 更新日時: 2026-10-25 22:52:09 JST
-- Tags: AI, Python, 個人開発, UX, ChatGPT
+- 更新日時: 2026-12-15 10:44:19 JST
+- Tags: AI, Python, 個人開発, ChatGPT, FRB研究所
 
 <h2 id="%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB%E2%80%94%E2%80%94%E3%83%A9%E3%83%B3%E3%83%81%E3%83%A3%E3%83%BC%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%9F%E3%80%81%E3%81%9D%E3%81%AE%E5%BE%8C%E3%81%AE%E8%A9%B1%EF%BC%88%E7%AC%91%EF%BC%89" data-line="0" class="code-line">
 <a class="header-anchor-link" href="#%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB%E2%80%94%E2%80%94%E3%83%A9%E3%83%B3%E3%83%81%E3%83%A3%E3%83%BC%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%9F%E3%80%81%E3%81%9D%E3%81%AE%E5%BE%8C%E3%81%AE%E8%A9%B1%EF%BC%88%E7%AC%91%EF%BC%89" aria-hidden="true"></a> はじめに——ランチャーを作った、その後の話（笑）</h2>
 <p data-line="2" class="code-line">先日、こんな記事を書いた。</p>
 <p data-line="4" class="code-line"><a href="https://zenn.dev/frb_tamasub/articles/ai-collaboration06-small-success-frb-launch" target="_blank">AI協働：昨日の日付を入力したくなくて、ランチャーを作った話 — FRB Launch</a></p>
 <p data-line="6" class="code-line"><img src="https://res.cloudinary.com/zenn/image/fetch/s--BKpE3iTA--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_1200/image.png?_a=BACMTiAE" alt="alt text" class="md-img" loading="lazy"></p>
-<p data-line="8" class="code-line">会社で「昨日の日付」を入力するのが面倒で、Copilotくんに小さなテキストランチャーを作ってもらった。左右の矢印キーでメニューを操作したら、妙に気持ちよかった。そこから家のChatGPTくんと一緒に、パソコン作業の入り口となる <strong>FRB Launch</strong> を育て始めた——という話だった。</p>
+<p data-line="8" class="code-line">「昨日の日付」を入力するのが面倒で、Copilotくんに小さなテキストランチャーを作ってもらった。左右の矢印キーでメニューを操作したら、妙に気持ちよかった。そこから家のChatGPTくんと一緒に、パソコン作業の入り口となる <strong>FRB Launch</strong> を育て始めた——という話だった。</p>
 <p data-line="10" class="code-line">前の記事の最後に、こんなことを書いた。</p>
 <blockquote data-line="12" class="code-line">
 <p data-line="12" class="code-line">面倒だなぁ、という感覚が改善する場所を教えてくれる。<br>
@@ -5933,7 +5933,7 @@ AND・OR・括弧に加えて、項目指定、項目ごとの比較演算子、
 　使ってもらえるようにしていきたいです！！</p>
 <p data-line="226" class="code-line">追伸２：<br>
 とりあえず、この辺に入れてます。「FRB_Launch」<br style="display:none">
-<span class="embed-block zenn-embedded zenn-embedded-card"><iframe id="zenn-embedded__2121ec70d8f8f" src="https://embed.zenn.studio/card#zenn-embedded__2121ec70d8f8f" data-content="https%3A%2F%2Fgithub.com%2Ftamasub%2FFRB%2Ftree%2Fmain%2Ftools" frameborder="0" scrolling="no" loading="lazy"></iframe></span><a href="https://github.com/tamasub/FRB/tree/main/tools" style="display:none" target="_blank" rel="nofollow noopener noreferrer">https://github.com/tamasub/FRB/tree/main/tools</a></p>
+<span class="embed-block zenn-embedded zenn-embedded-card"><iframe id="zenn-embedded__75606fad21926" src="https://embed.zenn.studio/card#zenn-embedded__75606fad21926" data-content="https%3A%2F%2Fgithub.com%2Ftamasub%2FFRB%2Ftree%2Fmain%2Ftools" frameborder="0" scrolling="no" loading="lazy"></iframe></span><a href="https://github.com/tamasub/FRB/tree/main/tools" style="display:none" target="_blank" rel="nofollow noopener noreferrer">https://github.com/tamasub/FRB/tree/main/tools</a></p>
 <p data-line="230" class="code-line">設定機能を使うには、「FRBStudio_App」（Json Studio）も必要です・・・💦</p>
 <hr data-line="232" class="code-line">
 <h3 id="%E9%96%A2%E9%80%A3%E8%A8%98%E4%BA%8B" data-line="234" class="code-line">
@@ -5944,7 +5944,7 @@ AND・OR・括弧に加えて、項目指定、項目ごとの比較演算子、
 <li data-line="238" class="code-line"><a href="https://zenn.dev/frb_tamasub/articles/e45f0039aaa7b1" target="_blank">思考拡張の5つのレベル——AIと共に、発見し続ける人になるために</a></li>
 </ul>
 <p data-line="240" class="code-line">FRB Launch のソースは、現時点ではこちらのリポジトリに置いています。動作環境のセットアップ手順までは、まだ記事化できていません。<br style="display:none">
-<span class="embed-block zenn-embedded zenn-embedded-card"><iframe id="zenn-embedded__b1b2334301519" src="https://embed.zenn.studio/card#zenn-embedded__b1b2334301519" data-content="https%3A%2F%2Fgithub.com%2Ftamasub%2FFRB%2Ftree%2Fmain%2Ftools" frameborder="0" scrolling="no" loading="lazy"></iframe></span><a href="https://github.com/tamasub/FRB/tree/main/tools" style="display:none" target="_blank" rel="nofollow noopener noreferrer">https://github.com/tamasub/FRB/tree/main/tools</a></p>
+<span class="embed-block zenn-embedded zenn-embedded-card"><iframe id="zenn-embedded__95257b72f086c" src="https://embed.zenn.studio/card#zenn-embedded__95257b72f086c" data-content="https%3A%2F%2Fgithub.com%2Ftamasub%2FFRB%2Ftree%2Fmain%2Ftools" frameborder="0" scrolling="no" loading="lazy"></iframe></span><a href="https://github.com/tamasub/FRB/tree/main/tools" style="display:none" target="_blank" rel="nofollow noopener noreferrer">https://github.com/tamasub/FRB/tree/main/tools</a></p>
 
 
 ---

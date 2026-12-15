@@ -111,8 +111,8 @@ class TestNote(unittest.TestCase):
             def fail(*a,**kw): raise OSError('network failure fixture')
             self.assertEqual(run(cfg,root,'daily',note_collector=fail),1)
             with closing(connect(dbpath)) as db: self.assertEqual([tuple(r) for r in db.execute('SELECT * FROM articles ORDER BY id')],before)
-            self.assertIn('<p>変更</p>',(root/'export'/'Launch_All.md').read_text())
-            self.assertIn('keep',(root/'export'/'Unclassified_All.md').read_text())
+            self.assertIn('<p>変更</p>',(root/'export'/'Blog_Launch_All.md').read_text())
+            self.assertIn('keep',(root/'export'/'Blog_Unclassified_All.md').read_text())
             self.assertEqual(run(cfg,root,'export',note_collector=lambda *a,**kw:self.fail('network')),0)
 
 if __name__=='__main__': unittest.main()

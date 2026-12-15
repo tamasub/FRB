@@ -1,6 +1,6 @@
-<!-- FRB_Blogs generated; category=thought_expansion -->
+<!-- FRB_Blogs generated; category=思考拡張理論 -->
 
-# thought_expansion — 記事一覧
+# 思考拡張理論 — 記事一覧
 
 記事数: 18
 
@@ -192,8 +192,8 @@
 # 2026-10-27 23:17:39 JST — 新しい価値を生み出そうと頑張る前に、AIと面白いことを探してみませんか？——思考拡張の実践論（Draft）
 - Platform: zenn
 - URL: https://zenn.dev/frb_tamasub/articles/thinking-expansion-find-something-fun
-- 更新日時: 2026-10-29 12:18:11 JST
-- Tags: AI, ChatGPT, 思考法, innovation, brainstorming
+- 更新日時: 2026-12-15 10:44:21 JST
+- Tags: AI, ChatGPT, 思考法, innovation, FRB研究所
 
 <aside class="msg message"><span class="msg-symbol">!</span><div class="msg-content">
 <p data-line="1" class="code-line">本記事は、FRB（Fishing Rod Benchmark）とAI協働の実体験から生まれた、私なりの「思考拡張」の実践論（Draft）です。心理学的に検証された普遍的な法則ではなく、現時点の個人研究・経験則としてお読みください。</p>
@@ -344,7 +344,7 @@
 <p data-line="204" class="code-line">「レビューを速くしよう」ではなく、「人間はそもそも何を承認すべきなのか？」と考え始めた。</p>
 <p data-line="206" class="code-line">そこから、定義（Definition）の差分を人間が承認するという考え方へ進んでいった。</p>
 <p data-line="208" class="code-line">これは、目的関数によって問題の見方が変わった一例だと思っている。</p>
-<p data-line="210" class="code-line">会社では、「AIとKPIを共有する」という言い方の方が伝わりやすいかもしれない。ただし目的関数は改善の方向、KPIはその進み具合を測る指標であり、厳密には別物だ。また、AIが指定した目的関数を数学的に最適化している、という意味でもない。</p>
+<p data-line="210" class="code-line">「AIとKPIを共有する」という言い方の方が伝わりやすいかもしれない。ただし目的関数は改善の方向、KPIはその進み具合を測る指標であり、厳密には別物だ。また、AIが指定した目的関数を数学的に最適化している、という意味でもない。</p>
 <p data-line="212" class="code-line"><strong>高い目標は方向を遠くへ伸ばす。制約は探索空間を絞る。目的関数は、何を良い解とみなすかを決める。</strong></p>
 <p data-line="214" class="code-line">この組み合わせによって、ワクワクから始まった探索に、具体的な深さが生まれる。</p>
 <h2 id="7.-%E7%A8%AE%E7%81%AB%E3%82%92%E7%B5%B6%E3%82%84%E3%81%95%E3%81%AA%E3%81%84%E2%80%94%E2%80%94%E3%81%A7%E3%82%82%E3%80%81%E9%AB%98%E6%8F%9A%E6%84%9F%E3%82%92%E7%84%A1%E7%90%86%E3%81%AB%E7%B6%AD%E6%8C%81%E3%81%97%E3%81%AA%E3%81%84" data-line="216" class="code-line">

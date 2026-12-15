@@ -7,7 +7,7 @@ Qiita・はてなブログ・note・Zennの公開記事の取得 → SQLite（ar
 1. 初回セットアップZIPを `F:\FRB` に展開します。`F:\FRB\FRB_Blogs` と `F:\FRB\make_FRB_Blogs_zip.bat` ができます。既に運用DBがある場合は初回ZIPの空DBで上書きしないでください。
 2. Python 3.10以上を用意してください。記事同期だけなら外部パッケージの追加は不要です。GA同期は別途 google-analytics-data が必要です。
 3. PowerShellを開き、`F:\FRB\FRB_Blogs\sync_full.bat` を実行します。Qiitaアカウントは設定済みの `tamasub`。公開記事のみ対象です。APIキーは不要です。
-4. `database/frb_articles.db` と `export/Unclassified_All.md`、`logs/article_sync.log` を確認してください。
+4. `database/frb_articles.db` と `export/Blog_Unclassified_All.md`、`logs/article_sync.log` を確認してください。
 
 ## GA探索用データ取得（v0.6 / 2026-12-13）
 
@@ -119,7 +119,7 @@ DB Browser等の編集画面を閉じ、`reset_hatena.bat` を実行して `RESE
 
 新規記事の `category` は `unclassified`。DB Browser for SQLite等で `articles.category` と `memo` を編集し、保存してください。例えば `frb` / `launch` / `studio` / `ai_collaboration`。自動最新化でこれらの値は変更されません。分類後に `export_only.bat` を実行すると移動先・移動元のMDがともに更新されます。
 
-`config/article_sync.json` の `category_filenames` で出力ファイル名を指定できます。未登録カテゴリーも安全なファイル名（ハッシュ付き）で自動出力します。既定ではカテゴリーを横断媒体でまとめます。`export` は自動生成専用領域です。手書きのファイルを同名で置かないでください。Markdown本文は原文を維持します。HTML・はてな記法の記事は前述のHTML形式を出力します。投稿日（JST）降順、記事ごとに日付・タイトル・URL・更新日時・タグ・区切り線を出力します。全件再生成し、内容が同一なら書き換えません。ファイルごとに一時ファイルから原子的に置き換えます（出力集合全体が一つのトランザクションになるわけではありません）。
+`config/article_sync.json` の `category_filenames` で出力ファイル名を指定できます。未登録カテゴリーは安全な文字に変換した `Blog_カテゴリー名_All.md`（ハッシュなし）で自動出力します。ファイル名が大文字・小文字を無視して重複する場合は出力を中止するため、`category_filenames` で重複しない名前を指定してください。設定による個別ファイル名にも `Blog_` を一度だけ付与します（既に付いている場合は重複させません）。旧ハッシュ付きファイルおよび旧接頭辞なしファイルは、出力管理ファイル `.frb_exports.json` に記録され、生成ヘッダーが一致するものに限り、新ファイル出力後に削除します。管理外のファイルは削除しません。既定ではカテゴリーを横断媒体でまとめます。`export` は自動生成専用領域です。手書きのファイルを同名で置かないでください。Markdown本文は原文を維持します。HTML・はてな記法の記事は前述のHTML形式を出力します。投稿日（JST）降順、記事ごとに日付・タイトル・URL・更新日時・タグ・区切り線を出力します。全件再生成し、内容が同一なら書き換えません。ファイルごとに一時ファイルから原子的に置き換えます（出力集合全体が一つのトランザクションになるわけではありません）。
 
 ## データ保護
 

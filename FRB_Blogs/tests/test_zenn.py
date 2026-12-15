@@ -179,7 +179,7 @@ class TestZenn(unittest.TestCase):
             def fail(c,*,full,limit,known_articles=None): return scan([[item(1),item(2)]],overrides={'article-2':{'body_html':''}})
             self.assertEqual(run(cfg,root,'daily',zenn_collector=fail),1)
             with closing(connect(path)) as db: self.assertEqual([tuple(r) for r in db.execute('SELECT * FROM articles ORDER BY id')],before)
-            self.assertIn('<p>変更</p>',(root/'export'/'Launch_All.md').read_text())
+            self.assertIn('<p>変更</p>',(root/'export'/'Blog_Launch_All.md').read_text())
             self.assertEqual(run(cfg,root,'export',zenn_collector=lambda *a,**kw:self.fail('network')),0)
 
 if __name__=='__main__': unittest.main()

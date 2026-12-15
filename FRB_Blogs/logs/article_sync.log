@@ -218,3 +218,43 @@ urllib.error.HTTPError: HTTP Error 404: Not Found
 2026-12-14 22:49:53,997 INFO zenn DAILY: received=1 verified_complete=False {'inserted': 1, 'updated': 0, 'unchanged': 0, 'candidates': 0, 'restored': 0}
 2026-12-14 22:49:54,263 INFO Markdown: files=19 changed=16 output=F:\FRB\FRB_Blogs\export
 2026-12-14 22:49:54,267 INFO END exit=0
+2026-12-15 23:22:37,006 INFO START mode=daily
+2026-12-15 23:22:37,021 INFO qiita: START DAILY
+2026-12-15 23:22:37,798 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 1, 'updated': 0, 'unchanged': 49, 'candidates': 0, 'restored': 0}
+2026-12-15 23:22:37,821 INFO hatena: START DAILY
+2026-12-15 23:22:38,628 INFO hatena DAILY: received=33 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 33, 'candidates': 0, 'restored': 0}
+2026-12-15 23:22:38,629 INFO note: START DAILY
+2026-12-15 23:22:46,747 INFO note DAILY: received=6 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 6, 'candidates': 0, 'restored': 0}
+2026-12-15 23:22:46,748 INFO zenn: START DAILY
+2026-12-15 23:22:47,058 INFO zenn: listing page=1 entries=48
+2026-12-15 23:22:47,062 INFO zenn: detail 1 slug=ai-collaboration10-frb-launch-guriguri
+2026-12-15 23:22:48,265 INFO zenn: detail 2 slug=thinking-expansion-find-something-fun
+2026-12-15 23:22:49,418 INFO zenn: detail 3 slug=ai-collaboration07-frb-launch-wheel-experience
+2026-12-15 23:22:50,557 INFO zenn: detail 4 slug=ai-collaboration-cora-model
+2026-12-15 23:22:51,725 INFO zenn: detail 5 slug=ai-judgment-battle-01-axis-constraint
+2026-12-15 23:22:54,025 INFO zenn: listing page=2 entries=18
+2026-12-15 23:22:54,027 INFO zenn: listing_pages=2 detail_requests=5 reused=45 collected=5
+2026-12-15 23:22:54,050 INFO zenn DAILY: received=5 verified_complete=False {'inserted': 0, 'updated': 5, 'unchanged': 0, 'candidates': 0, 'restored': 0}
+2026-12-15 23:22:54,618 INFO Markdown: files=27 changed=21 output=F:\FRB\FRB_Blogs\export
+2026-12-15 23:22:54,621 INFO END exit=0
+2026-12-15 23:23:33,946 INFO START mode=export
+2026-12-15 23:23:34,106 INFO Markdown: files=17 changed=17 output=F:\FRB\FRB_Blogs\export
+2026-12-15 23:23:34,107 INFO END exit=0
+2026-12-15 23:28:10,012 INFO START mode=export
+2026-12-15 23:28:10,169 INFO Markdown: files=17 changed=17 output=F:\FRB\FRB_Blogs\export
+2026-12-15 23:28:10,170 INFO END exit=0
+2026-12-15 23:31:56,070 INFO START mode=export
+2026-12-15 23:31:56,240 INFO Markdown: files=17 changed=17 output=F:\FRB\FRB_Blogs\export
+2026-12-15 23:31:56,242 INFO END exit=0
+2026-12-15 23:32:36,063 INFO START mode=export
+2026-12-15 23:32:36,458 INFO Markdown: files=17 changed=24 output=F:\FRB\FRB_Blogs\export
+2026-12-15 23:32:36,460 INFO END exit=0
+2026-12-15 23:32:46,740 INFO START mode=export
+2026-12-15 23:32:46,913 INFO Markdown: files=17 changed=17 output=F:\FRB\FRB_Blogs\export
+2026-12-15 23:32:46,914 INFO END exit=0
+2026-12-15 23:34:30,384 INFO START mode=export
+2026-12-15 23:34:30,557 INFO Markdown: files=17 changed=17 output=F:\FRB\FRB_Blogs\export
+2026-12-15 23:34:30,558 INFO END exit=0
+2026-12-15 23:38:33,466 INFO START mode=export
+2026-12-15 23:38:33,620 INFO Markdown: files=17 changed=17 output=F:\FRB\FRB_Blogs\export
+2026-12-15 23:38:33,622 INFO END exit=0

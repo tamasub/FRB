@@ -123,10 +123,10 @@ class TestHatena(unittest.TestCase):
                 self.assertEqual(tuple(db.execute("SELECT category,memo,body FROM articles WHERE title='はてな記事1'").fetchone()),('launch','人間','変更後の本文'))
                 self.assertEqual(db.execute("SELECT is_deleted_candidate FROM articles WHERE title='はてな記事2'").fetchone()[0],1)
                 self.assertEqual(db.execute("SELECT is_deleted_candidate FROM articles WHERE platform='qiita'").fetchone()[0],0)
-            export=root/cfg['paths']['export']; self.assertIn('変更後の本文',(export/'Launch_All.md').read_text()); self.assertIn('Qiita本文',(export/'Launch_All.md').read_text()); self.assertIn('削除候補',(export/'Unclassified_All.md').read_text())
+            export=root/cfg['paths']['export']; self.assertIn('変更後の本文',(export/'Blog_Launch_All.md').read_text()); self.assertIn('Qiita本文',(export/'Blog_Launch_All.md').read_text()); self.assertIn('削除候補',(export/'Blog_Unclassified_All.md').read_text())
             def fail(*a,**kw): raise OSError('auth failure fixture')
             self.assertEqual(run(cfg,root,'daily',collector=q,hatena_collector=fail),1)
-            self.assertIn('変更後の本文',(export/'Launch_All.md').read_text())
+            self.assertIn('変更後の本文',(export/'Blog_Launch_All.md').read_text())
             self.assertEqual(run(cfg,root,'export',collector=fail,hatena_collector=fail),0)
             cfg['hatena']['blog_id']='other.hatenablog.com'
             self.assertEqual(run(cfg,root,'full',collector=q,hatena_collector=lambda *a,**kw:self.fail('changed blog')),1)

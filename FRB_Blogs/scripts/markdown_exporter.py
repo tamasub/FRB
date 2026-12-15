@@ -21,15 +21,22 @@ def display_date(text):
     d = date_key(text)
     return d.astimezone(JST).strftime('%Y-%m-%d %H:%M:%S JST') if d.year>1 else (text or '不明')
 
-def filename(category, mappings):
-    if category in mappings:
-        name = mappings[category]
-    else:
-        slug = re.sub(r'[^a-zA-Z0-9_\-\u3040-\u30ff\u3400-\u9fff]', '_', category)[:60].strip('_') or 'category'
-        name = f'{slug}_{hashlib.sha256(category.encode()).hexdigest()[:10]}_All.md'
+def category_slug(category):
+    return re.sub(r'[^a-zA-Z0-9_\-\u3040-\u30ff\u3400-\u9fff]', '_', category)[:60].strip('_') or 'category'
+
+def legacy_filename(category):
+    # Migration only: identify files produced by the former automatic naming rule.
+    return f'{category_slug(category)}_{hashlib.sha256(category.encode()).hexdigest()[:10]}_All.md'
+
+def validate_filename(name):
     if not isinstance(name,str) or not re.fullmatch(r'[^<>:"/\\|?*\x00-\x1f]+\.md',name,re.I) or name.startswith('.') or name.rstrip(' .')!=name or name.split('.')[0].upper() in {'CON','PRN','AUX','NUL',*(f'COM{i}' for i in range(1,10)),*(f'LPT{i}' for i in range(1,10))}:
         raise ValueError(f'Unsafe export filename: {name!r}')
     return name
+
+def filename(category, mappings):
+    name = validate_filename(mappings.get(category, f'{category_slug(category)}_All.md'))
+    # Apply once, including explicitly configured category filenames.
+    return 'Blog_' + (name[5:] if name[:5].casefold() == 'blog_' else name)
 
 def atomic_write(path, text):
     data = text.encode('utf-8')
@@ -76,17 +83,31 @@ def export_all(db, folder, mappings):
     targets = {cat: filename(cat,mappings) for cat in sorted(all_categories)}
     if len({n.casefold() for n in targets.values()}) != len(targets):
         raise ValueError('Export filenames collide (case-insensitive)')
-    # If a mapping changes, blank the old owned file rather than leaving stale articles.
+    # Ordinary mapping changes retain the existing empty-file behavior.
+    # Obsolete unprefixed/hash names are removed only when ownership is verified.
     active = {n.casefold() for n in targets.values()}
     plans = []
+    obsolete = []
     for cat,name in targets.items():
         rows = sorted(groups[cat],key=lambda r:(date_key(r['published_at']),r['platform'],r['article_id']),reverse=True)
         plans.append((name,render(cat,rows)))
     for cat,old in previous.items():
         if old != targets.get(cat) and isinstance(old,str) and old.casefold() not in active:
-            if filename(cat,{cat:old})!=old: raise ValueError('Unsafe previous export')
-            plans.append((old,render(cat,[])))
+            validate_filename(old)
+            if not old.startswith('Blog_') or old == 'Blog_' + legacy_filename(cat):
+                path = folder/old
+                marker = render(cat,[]).splitlines()[0].encode('utf-8')
+                if path.is_file() and not path.is_symlink():
+                    with path.open('rb') as existing:
+                        if existing.readline().rstrip(b'\r\n') == marker:
+                            obsolete.append(path)
+            else:
+                plans.append((old,render(cat,[])))
     # Build all content before touching any file. Each file is replaced atomically.
     changed = sum(atomic_write(folder/name,text) for name,text in plans)
+    # Publish replacement files before removing obsolete generated files.
+    for path in obsolete:
+        path.unlink()
+        changed += 1
     atomic_write(manifest_path,json.dumps(targets,ensure_ascii=False,indent=2)+'\n')
     return len(targets),changed
