@@ -6,6 +6,10 @@ topics: ["FRB研究所", "promptengineering", "decisionmaking", "aicollaboration
 published: true
 ---
 
+CORA Model(コーラ・モデル)
+    
+---
+
 前回の記事では、AI協働で何でも「文脈」と呼んでしまうと、判断に必要な情報がぼやけるという話を書いた。
 
 そこで、少なくとも次の情報は分けて扱うことにした。
