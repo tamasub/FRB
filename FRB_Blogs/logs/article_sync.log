@@ -258,3 +258,18 @@ urllib.error.HTTPError: HTTP Error 404: Not Found
 2026-12-15 23:38:33,466 INFO START mode=export
 2026-12-15 23:38:33,620 INFO Markdown: files=17 changed=17 output=F:\FRB\FRB_Blogs\export
 2026-12-15 23:38:33,622 INFO END exit=0
+2026-12-16 23:41:57,888 INFO START mode=daily
+2026-12-16 23:41:57,903 INFO qiita: START DAILY
+2026-12-16 23:41:58,585 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 1, 'updated': 0, 'unchanged': 49, 'candidates': 0, 'restored': 0}
+2026-12-16 23:41:58,606 INFO hatena: START DAILY
+2026-12-16 23:41:59,380 INFO hatena DAILY: received=33 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 33, 'candidates': 0, 'restored': 0}
+2026-12-16 23:41:59,381 INFO note: START DAILY
+2026-12-16 23:42:07,492 INFO note DAILY: received=6 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 6, 'candidates': 0, 'restored': 0}
+2026-12-16 23:42:07,493 INFO zenn: START DAILY
+2026-12-16 23:42:07,807 INFO zenn: listing page=1 entries=48
+2026-12-16 23:42:07,816 INFO zenn: detail 1 slug=ai-collaboration-cora-model
+2026-12-16 23:42:10,185 INFO zenn: listing page=2 entries=18
+2026-12-16 23:42:10,187 INFO zenn: listing_pages=2 detail_requests=1 reused=49 collected=1
+2026-12-16 23:42:10,202 INFO zenn DAILY: received=1 verified_complete=False {'inserted': 0, 'updated': 1, 'unchanged': 0, 'candidates': 0, 'restored': 0}
+2026-12-16 23:42:10,372 INFO Markdown: files=17 changed=2 output=F:\FRB\FRB_Blogs\export
+2026-12-16 23:42:10,376 INFO END exit=0

@@ -1,0 +1,29 @@
+{
+  "view_def": {
+    "editor": "generic_editor",
+    "app": {
+      "name": "FRB Forger",
+      "version": "0.1"
+    },
+    "views": [
+      {
+        "id": "document",
+        "caption": "文書",
+        "sections": [
+          {
+            "type": "form",
+            "dataPath": "$",
+            "fields": [
+              {
+                "field": "body",
+                "caption": "本文",
+                "type": "markdown-editor"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "body": "---\ntitle: \"\"\nimage_storage_mode: \"hash\"\nimage_root: \"%images_Root_FRB_Images%\"\n---\n\nFRB Condition-Value Intermediate Representation\n![画像](%image_root%/e1/b4/e1b492a5f7226e724ad325dbb344f92fe27dfa1de4913efc48da2bdcf96db863.png)\n\n\n\n![画像](%image_root%/e0/eb/e0eb349f69d1a5f359361e17530326b8beb26afcce410567cffefaac605fca13.png)\n\n"
+}
