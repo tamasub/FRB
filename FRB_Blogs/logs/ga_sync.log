@@ -23,3 +23,4 @@
 2026-12-17 18:13:27,047 INFO qiita: rows=256 pages=1
 2026-12-17 18:13:28,498 INFO zenn: rows=115 pages=1
 2026-12-17 18:13:28,514 INFO COMMITTED snapshot_id=7 2026-11-17..2026-12-16 added_rows=371 table=ga_access_detail
+2026-12-18 19:03:59,231 ERROR GA sync failed; no partial snapshot committed: [Errno 13] Permission denied
