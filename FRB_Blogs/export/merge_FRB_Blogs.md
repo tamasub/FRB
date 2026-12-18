@@ -16,67 +16,104 @@
 # 2026-08-28 19:07:24 JST — AI協働 判断構造モデル — CORA Model — 足りていなかったのは判断軸・制約！？
 - Platform: zenn
 - URL: https://zenn.dev/frb_tamasub/articles/ai-collaboration-cora-model
-- 更新日時: 2026-12-15 09:43:49 JST
+- 更新日時: 2026-12-18 20:33:51 JST
 - Tags: promptengineering, decisionmaking, aicollaboration, cora, FRB研究所
 
-<p data-line="0" class="code-line">CORA Model(コーラ・モデル)</p>
-<hr data-line="2" class="code-line">
-<p data-line="4" class="code-line">前回の記事では、AI協働で何でも「文脈」と呼んでしまうと、判断に必要な情報がぼやけるという話を書いた。</p>
-<p data-line="6" class="code-line">そこで、少なくとも次の情報は分けて扱うことにした。</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="8"><span class="line"><span>文脈</span></span>
+<h1 id="cora-model(%E3%82%B3%E3%83%BC%E3%83%A9%E3%83%BB%E3%83%A2%E3%83%87%E3%83%AB)" data-line="0" class="code-line">
+<a class="header-anchor-link" href="#cora-model(%E3%82%B3%E3%83%BC%E3%83%A9%E3%83%BB%E3%83%A2%E3%83%87%E3%83%AB)" aria-hidden="true"></a> CORA Model(コーラ・モデル)</h1>
+<h3 id="%E7%A9%BA%E9%96%93%E8%A8%AD%E8%A8%88%E8%83%BD%E5%8A%9B%E3%82%92%E9%8D%9B%E3%81%88%E3%82%88%E3%81%86%EF%BC%81" data-line="3" class="code-line">
+<a class="header-anchor-link" href="#%E7%A9%BA%E9%96%93%E8%A8%AD%E8%A8%88%E8%83%BD%E5%8A%9B%E3%82%92%E9%8D%9B%E3%81%88%E3%82%88%E3%81%86%EF%BC%81" aria-hidden="true"></a> 空間設計能力を鍛えよう！</h3>
+<p data-line="5" class="code-line">AIに何を指示するかではなく、<br>
+<strong>AIが適切に判断できる空間をどう設計するか。</strong></p>
+<p data-line="8" class="code-line">そのための設計要素が、<strong>CORA Model</strong>。</p>
+<p data-line="10" class="code-line">その空間の広さが、AIの裁量範囲。</p>
+<p data-line="12" class="code-line">そして、その空間の設計品質が、AI協働の品質を左右する。</p>
+<blockquote data-line="15" class="code-line">
+<p data-line="15" class="code-line">AIに適切な指示を出す能力から、<br>
+AIが適切に判断できる空間を設計する能力へシフトしよう！！</p>
+</blockquote>
+<hr data-line="18" class="code-line">
+<blockquote data-line="21" class="code-line">
+<p data-line="21" class="code-line">文脈で行動に意味を与え、<br>
+制約で絶対に越えてはいけない壁をつくり、<br>
+判断軸で進む方向を決め、<br>
+責務で果たすべきことを定め、<br>
+目的関数でより良い経路を選ぶ。</p>
+<p data-line="27" class="code-line">これが、AIが適切に判断できる空間の設計である。</p>
+</blockquote>
+<p data-line="29" class="code-line"><img src="https://static.zenn.studio/user-upload/deployed-images/da12c26bf3ed678e6c2e0023.png?sha=9e205cab8ea4360dc692f230423166729da5c829" alt="画像" class="md-img" loading="lazy"></p>
+<p data-line="32" class="code-line">必要な制約を設けながら、AIの裁量範囲を最大化する。<br>
+人間が細かく指示する能力から、AIが適切に<strong>判断できる空間を設計する能力</strong>へ。</p>
+<hr data-line="35" class="code-line">
+<p data-line="37" class="code-line">前回の記事では、AI協働で何でも「文脈」と呼んでしまうと、判断に必要な情報がぼやけるという話を書いた。</p>
+<p data-line="39" class="code-line">そこで、少なくとも次の情報は分けて扱うことにした。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="41"><span class="line"><span>文脈</span></span>
 <span class="line"><span>判断軸</span></span>
 <span class="line"><span>制約</span></span>
 <span class="line"><span>責務</span></span>
 <span class="line"><span>判断ログ</span></span>
 <span class="line"><span>思考ログ</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="17" class="code-line">特に重要だったのは、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="19"><span class="line"><span>判断軸 = 壁の内側で、どれを優先するか</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="50" class="code-line">特に重要だったのは、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="52"><span class="line"><span>判断軸 = 壁の内側で、どれを優先するか</span></span>
 <span class="line"><span>制約   = 越えてはいけない壁</span></span>
 <span class="line"><span>責務   = その壁と期待を、誰が保証するか</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="25" class="code-line">という分離だった。</p>
-<p data-line="27" class="code-line">判断軸と制約を分けることで、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="29"><span class="line"><span>1. 制約違反の候補を落とす</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="58" class="code-line">という分離だった。</p>
+<hr data-line="60" class="code-line">
+<p data-line="62" class="code-line">判断軸と制約を分けることで、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="64"><span class="line"><span>1. 制約違反の候補を落とす</span></span>
 <span class="line"><span>2. 残った候補を判断軸で比較する</span></span>
 <span class="line"><span>3. 採用した結果を、責務として誰が保証するかを決める</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="35" class="code-line">という判断の流れが見え始めた。</p>
-<p data-line="37" class="code-line">さらに、個別の判断は判断ログへ残し、そこから再利用できる判断軸・制約・責務を蒸留していく。</p>
-<p data-line="39" class="code-line">前回の記事の最後では、この考え方を備忘録として、ひとまず <strong>「AI協働 思考フレームワーク」</strong> と置いた。</p>
-<p data-line="41" class="code-line">しかし、書きながら一つ思った。</p>
-<blockquote data-line="43" class="code-line">
-<p data-line="43" class="code-line">これ、もう備忘録ではなく、AI協働における「判断構造」として独立させてもいいのではないか。</p>
+<span class="line"><span></span></span></code></pre></div><p data-line="70" class="code-line">という判断の流れが見え始めた。</p>
+<p data-line="72" class="code-line">さらに、個別の判断は判断ログへ残し、そこから再利用できる判断軸・制約・責務を蒸留していく。</p>
+<p data-line="74" class="code-line">前回の記事の最後では、この考え方を備忘録として、ひとまず <strong>「AI協働 思考フレームワーク」</strong> と置いた。</p>
+<p data-line="76" class="code-line">しかし、書きながら一つ思った。</p>
+<blockquote data-line="78" class="code-line">
+<p data-line="78" class="code-line">これ、もう備忘録ではなく、AI協働における「判断構造」として独立させてもいいのではないか。</p>
 </blockquote>
-<p data-line="45" class="code-line">そこで今回、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="47"><span class="line"><span>文脈</span></span>
+<p data-line="80" class="code-line">そこで今回、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="82"><span class="line"><span>文脈</span></span>
 <span class="line"><span>判断軸</span></span>
 <span class="line"><span>制約</span></span>
 <span class="line"><span>責務</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="54" class="code-line">の4つを、AI協働における判断構造として整理し直す。</p>
-<p data-line="56" class="code-line">そして、この判断構造モデルに名前を付けた。</p>
-<blockquote data-line="58" class="code-line">
-<p data-line="58" class="code-line"><strong>CORA Model</strong></p>
+<span class="line"><span></span></span></code></pre></div><p data-line="89" class="code-line">の4つを、AI協働における判断構造として整理し直す。</p>
+<p data-line="91" class="code-line">そして、この判断構造モデルに名前を付けた。</p>
+<blockquote data-line="93" class="code-line">
+<p data-line="93" class="code-line"><strong>CORA Model</strong></p>
 </blockquote>
-<p data-line="60" class="code-line">である。</p>
-<hr data-line="62" class="code-line">
-<h1 id="ai%E5%8D%94%E5%83%8D-%E6%80%9D%E8%80%83%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E3%83%AF%E3%83%BC%E3%82%AF" data-line="64" class="code-line">
+<p data-line="95" class="code-line">である。</p>
+<p data-line="97" class="code-line">そして、2026年12月。実践を重ねる中で、もう一つ、CORAの上に明示しておきたいものが出てきた。</p>
+<blockquote data-line="99" class="code-line">
+<p data-line="99" class="code-line"><strong>目的関数（Objective Function）</strong></p>
+</blockquote>
+<p data-line="101" class="code-line">そもそも、我々は何を最大化したいのか。何を最小化したいのか。</p>
+<p data-line="103" class="code-line">判断軸や制約を育てること自体が目的ではない。何のためにその判断構造を育てているのかを、AIと共有したい。</p>
+<p data-line="105" class="code-line">本来、一番大切だと思っているのは、この目的関数である。</p>
+<p data-line="107" class="code-line">ただし、CORAという名前は変えたくない（笑）。</p>
+<p data-line="109" class="code-line">そこで、CORAの4要素は維持したまま、目的関数を<strong>最上位のオプション</strong>として追加することにした。</p>
+<hr data-line="111" class="code-line">
+<h1 id="ai%E5%8D%94%E5%83%8D-%E6%80%9D%E8%80%83%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E3%83%AF%E3%83%BC%E3%82%AF" data-line="113" class="code-line">
 <a class="header-anchor-link" href="#ai%E5%8D%94%E5%83%8D-%E6%80%9D%E8%80%83%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E3%83%AF%E3%83%BC%E3%82%AF" aria-hidden="true"></a> AI協働 思考フレームワーク</h1>
-<p data-line="66" class="code-line">前記事で備忘録的に置いていた構造を、ここで正式に整理する。</p>
-<p data-line="68" class="code-line">AI協働では、すべてを一つの巨大な「プロンプト」や「文脈」に押し込むのではなく、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="70"><span class="line"><span>判断構造</span></span>
+<p data-line="115" class="code-line">前記事で備忘録的に置いていた構造を、ここで正式に整理する。</p>
+<p data-line="117" class="code-line">AI協働では、すべてを一つの巨大な「プロンプト」や「文脈」に押し込むのではなく、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="119"><span class="line"><span>判断構造</span></span>
 <span class="line"><span>判断ログ</span></span>
 <span class="line"><span>思考ログ</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="76" class="code-line">を分けて扱う。</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="78"><span class="line"><span>AI協働 思考フレームワーク</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="125" class="code-line">を分けて扱う。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="127"><span class="line"><span>AI協働 思考フレームワーク</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>1. 判断構造</span></span>
-<span class="line"><span>   └─ CORA Model</span></span>
-<span class="line"><span>      ├─ Context        文脈</span></span>
-<span class="line"><span>      ├─ Orientation    判断軸</span></span>
-<span class="line"><span>      ├─ Restrictions   制約</span></span>
-<span class="line"><span>      └─ Accountability 責務</span></span>
+<span class="line"><span>   └─ CORA Model（拡張構造）</span></span>
+<span class="line"><span>      ├─ Objective Function  目的関数（最上位・Optional）</span></span>
+<span class="line"><span>      ├─ Context             文脈</span></span>
+<span class="line"><span>      ├─ Orientation         判断軸</span></span>
+<span class="line"><span>      ├─ Restrictions        制約</span></span>
+<span class="line"><span>      ├─ Accountability      責務</span></span>
+<span class="line"><span>      └─ Optional            その他の判断支援情報</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>2. 判断ログ</span></span>
 <span class="line"><span>   ├─ 判断内容</span></span>
 <span class="line"><span>   ├─ 判断理由</span></span>
+<span class="line"><span>   ├─ 参照した目的関数（定義されている場合）</span></span>
 <span class="line"><span>   ├─ 適用した判断軸・制約</span></span>
 <span class="line"><span>   └─ CORAへ昇格させる候補</span></span>
 <span class="line"><span></span></span>
@@ -85,41 +122,41 @@
 <span class="line"><span>   ├─ 仮説</span></span>
 <span class="line"><span>   ├─ 迷い</span></span>
 <span class="line"><span>   └─ 試行錯誤</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="101" class="code-line">役割はそれぞれ異なる。</p>
-<table data-line="103" class="code-line">
-<thead data-line="103" class="code-line">
-<tr data-line="103" class="code-line">
+<span class="line"><span></span></span></code></pre></div><p data-line="153" class="code-line">役割はそれぞれ異なる。</p>
+<table data-line="155" class="code-line">
+<thead data-line="155" class="code-line">
+<tr data-line="155" class="code-line">
 <th>領域</th>
 <th>役割</th>
 <th>一言でいうと</th>
 </tr>
 </thead>
-<tbody data-line="105" class="code-line">
-<tr data-line="105" class="code-line">
+<tbody data-line="157" class="code-line">
+<tr data-line="157" class="code-line">
 <td><strong>CORA Model</strong></td>
 <td>再利用する判断情報</td>
 <td>判断の型</td>
 </tr>
-<tr data-line="106" class="code-line">
+<tr data-line="158" class="code-line">
 <td><strong>判断ログ</strong></td>
 <td>個別の決定と理由を残す</td>
 <td>判例</td>
 </tr>
-<tr data-line="107" class="code-line">
+<tr data-line="159" class="code-line">
 <td><strong>思考ログ</strong></td>
 <td>まだ収束していない違和感や仮説を残す</td>
 <td>鉱脈</td>
 </tr>
 </tbody>
 </table>
-<p data-line="109" class="code-line">この3つは独立しているが、循環する。</p>
-<span class="embed-block zenn-embedded zenn-embedded-mermaid"><iframe id="zenn-embedded__02a69b9cc5342" src="https://embed.zenn.studio/mermaid#zenn-embedded__02a69b9cc5342" data-content="flowchart%20TB%0A%0A%20%20%20%20T%5B%E6%80%9D%E8%80%83%E3%83%AD%E3%82%B0%3Cbr%2F%3E%E9%81%95%E5%92%8C%E6%84%9F%E3%83%BB%E4%BB%AE%E8%AA%AC%E3%83%BB%E8%A9%A6%E8%A1%8C%E9%8C%AF%E8%AA%A4%5D%0A%20%20%20%20D%5B%E5%88%A4%E6%96%AD%E3%83%AD%E3%82%B0%3Cbr%2F%3E%E5%88%A4%E6%96%AD%E3%83%BB%E5%88%A4%E6%96%AD%E7%90%86%E7%94%B1%5D%0A%20%20%20%20C%5B%22CORA%20Model%3Cbr%2F%3E%E6%96%87%E8%84%88%20%2F%20%E5%88%A4%E6%96%AD%E8%BB%B8%20%2F%20%E5%88%B6%E7%B4%84%20%2F%20%E8%B2%AC%E5%8B%99%22%5D%0A%20%20%20%20E%5B%E5%AE%9F%E8%A1%8C%E3%83%BB%E6%AF%94%E8%BC%83%E3%83%BB%E5%B7%AE%E5%88%86%5D%0A%20%20%20%20A%7B%E4%BA%BA%E9%96%93%E6%89%BF%E8%AA%8D%7D%0A%0A%20%20%20%20T%20--%3E%7C%E6%84%8F%E6%80%9D%E6%B1%BA%E5%AE%9A%E3%81%8C%E5%BF%85%E8%A6%81%E3%81%AB%E3%81%AA%E3%82%8B%7C%20D%0A%20%20%20%20C%20--%3E%7C%E5%88%A4%E6%96%AD%E6%9D%90%E6%96%99%E3%81%A8%E3%81%97%E3%81%A6%E9%81%A9%E7%94%A8%7C%20D%0A%20%20%20%20D%20--%3E%20E%0A%20%20%20%20E%20--%3E%20A%0A%0A%20%20%20%20A%20--%3E%7C%E6%89%BF%E8%AA%8D%E3%83%BB%E9%81%95%E5%92%8C%E6%84%9F%E3%83%BB%E4%BF%9D%E7%95%99%7C%20D%0A%20%20%20%20D%20--%3E%7C%E5%86%8D%E5%88%A9%E7%94%A8%E5%8F%AF%E8%83%BD%E3%81%AA%E6%83%85%E5%A0%B1%E3%82%92%E8%92%B8%E7%95%99%7C%20C%0A%20%20%20%20A%20--%3E%7C%E6%96%B0%E3%81%97%E3%81%84%E9%81%95%E5%92%8C%E6%84%9F%7C%20T" frameborder="0" scrolling="no" loading="lazy"></iframe></span><p data-line="130" class="code-line">ここで重要なのは、</p>
-<blockquote data-line="132" class="code-line">
-<p data-line="132" class="code-line"><strong>判断ログを保存すること自体が目的ではない</strong></p>
+<p data-line="161" class="code-line">この3つは独立しているが、循環する。</p>
+<span class="embed-block zenn-embedded zenn-embedded-mermaid"><iframe id="zenn-embedded__40d98e692224e" src="https://embed.zenn.studio/mermaid#zenn-embedded__40d98e692224e" data-content="flowchart%20TB%0A%0A%20%20%20%20F%5B%22Objective%20Function%3Cbr%2F%3E%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%EF%BC%88%E6%9C%80%E4%B8%8A%E4%BD%8D%E3%83%BBOptional%EF%BC%89%22%5D%0A%20%20%20%20T%5B%E6%80%9D%E8%80%83%E3%83%AD%E3%82%B0%3Cbr%2F%3E%E9%81%95%E5%92%8C%E6%84%9F%E3%83%BB%E4%BB%AE%E8%AA%AC%E3%83%BB%E8%A9%A6%E8%A1%8C%E9%8C%AF%E8%AA%A4%5D%0A%20%20%20%20D%5B%E5%88%A4%E6%96%AD%E3%83%AD%E3%82%B0%3Cbr%2F%3E%E5%88%A4%E6%96%AD%E3%83%BB%E5%88%A4%E6%96%AD%E7%90%86%E7%94%B1%5D%0A%20%20%20%20C%5B%22CORA%20Model%3Cbr%2F%3E%E6%96%87%E8%84%88%20%2F%20%E5%88%A4%E6%96%AD%E8%BB%B8%20%2F%20%E5%88%B6%E7%B4%84%20%2F%20%E8%B2%AC%E5%8B%99%22%5D%0A%20%20%20%20E%5B%E5%AE%9F%E8%A1%8C%E3%83%BB%E6%AF%94%E8%BC%83%E3%83%BB%E5%B7%AE%E5%88%86%5D%0A%20%20%20%20A%7B%E4%BA%BA%E9%96%93%E6%89%BF%E8%AA%8D%7D%0A%0A%20%20%20%20F%20-.-%3E%7C%E5%AE%9A%E7%BE%A9%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B%E5%A0%B4%E5%90%88%E3%80%81%E5%85%A8%E4%BD%93%E3%82%92%E6%96%B9%E5%90%91%E3%81%A5%E3%81%91%E3%82%8B%7C%20C%0A%20%20%20%20T%20--%3E%7C%E6%84%8F%E6%80%9D%E6%B1%BA%E5%AE%9A%E3%81%8C%E5%BF%85%E8%A6%81%E3%81%AB%E3%81%AA%E3%82%8B%7C%20D%0A%20%20%20%20C%20--%3E%7C%E5%88%A4%E6%96%AD%E6%9D%90%E6%96%99%E3%81%A8%E3%81%97%E3%81%A6%E9%81%A9%E7%94%A8%7C%20D%0A%20%20%20%20D%20--%3E%20E%0A%20%20%20%20E%20--%3E%20A%0A%0A%20%20%20%20A%20--%3E%7C%E6%89%BF%E8%AA%8D%E3%83%BB%E9%81%95%E5%92%8C%E6%84%9F%E3%83%BB%E4%BF%9D%E7%95%99%7C%20D%0A%20%20%20%20D%20--%3E%7C%E5%86%8D%E5%88%A9%E7%94%A8%E5%8F%AF%E8%83%BD%E3%81%AA%E6%83%85%E5%A0%B1%E3%82%92%E8%92%B8%E7%95%99%7C%20C%0A%20%20%20%20A%20--%3E%7C%E6%96%B0%E3%81%97%E3%81%84%E9%81%95%E5%92%8C%E6%84%9F%7C%20T" frameborder="0" scrolling="no" loading="lazy"></iframe></span><p data-line="184" class="code-line">ここで重要なのは、</p>
+<blockquote data-line="186" class="code-line">
+<p data-line="186" class="code-line"><strong>判断ログを保存すること自体が目的ではない</strong></p>
 </blockquote>
-<p data-line="134" class="code-line">という点である。</p>
-<p data-line="136" class="code-line">判断ログに残った判断理由から、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="138"><span class="line"><span>これは今後も使える判断基準ではないか</span></span>
+<p data-line="188" class="code-line">という点である。</p>
+<p data-line="190" class="code-line">判断ログに残った判断理由から、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="192"><span class="line"><span>これは今後も使える判断基準ではないか</span></span>
 <span class="line"><span>→ Orientation</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>これは今後も越えてはいけない境界ではないか</span></span>
@@ -130,31 +167,32 @@
 <span class="line"><span></span></span>
 <span class="line"><span>これは次回以降も必要な前提ではないか</span></span>
 <span class="line"><span>→ Context</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="152" class="code-line">と蒸留し、CORA Modelへ戻す。</p>
-<p data-line="154" class="code-line">つまり、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="156"><span class="line"><span>思考ログ</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="206" class="code-line">と蒸留し、CORA Modelへ戻す。</p>
+<p data-line="208" class="code-line">目的関数そのものについても、実践から新しい気づきが生まれることがある。ただし、個別の判断に合わせて目的関数をAIが勝手に書き換えるのではなく、人間とAIがその意味を改めて共有し、人間の判断によって更新する。</p>
+<p data-line="210" class="code-line">つまり、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="212"><span class="line"><span>思考ログ</span></span>
 <span class="line"><span>↓</span></span>
 <span class="line"><span>判断ログ</span></span>
 <span class="line"><span>↓</span></span>
 <span class="line"><span>CORAへ蒸留</span></span>
 <span class="line"><span>↓</span></span>
 <span class="line"><span>次の判断へ再利用</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="166" class="code-line">という循環を作る。</p>
-<p data-line="168" class="code-line">このフレームワークの中で、**CORA Modelは「判断に使う再利用可能な構造」**を担当する。</p>
-<p data-line="170" class="code-line">ここから、そのCORA Model自体を整理する。</p>
-<hr data-line="172" class="code-line">
-<h2 id="cora-model%E3%81%A8%E3%81%AF-%EF%BD%9E%E5%88%A4%E6%96%AD%E8%BB%B8%E3%81%A8%E5%88%B6%E7%B4%84%E3%81%AF%E4%BD%95%E3%81%8C%E9%81%95%E3%81%86%E3%81%AE%E3%81%8B%EF%BD%9E" data-line="174" class="code-line">
+<span class="line"><span></span></span></code></pre></div><p data-line="222" class="code-line">という循環を作る。</p>
+<p data-line="224" class="code-line">このフレームワークの中で、**CORA Modelは「判断に使う再利用可能な構造」**を担当する。</p>
+<p data-line="226" class="code-line">ここから、そのCORA Model自体を整理する。</p>
+<hr data-line="228" class="code-line">
+<h2 id="cora-model%E3%81%A8%E3%81%AF-%EF%BD%9E%E5%88%A4%E6%96%AD%E8%BB%B8%E3%81%A8%E5%88%B6%E7%B4%84%E3%81%AF%E4%BD%95%E3%81%8C%E9%81%95%E3%81%86%E3%81%AE%E3%81%8B%EF%BD%9E" data-line="230" class="code-line">
 <a class="header-anchor-link" href="#cora-model%E3%81%A8%E3%81%AF-%EF%BD%9E%E5%88%A4%E6%96%AD%E8%BB%B8%E3%81%A8%E5%88%B6%E7%B4%84%E3%81%AF%E4%BD%95%E3%81%8C%E9%81%95%E3%81%86%E3%81%AE%E3%81%8B%EF%BD%9E" aria-hidden="true"></a> CORA Modelとは　～判断軸と制約は何が違うのか～</h2>
-<p data-line="176" class="code-line"><strong>CORA Model</strong> は、人間とAIが判断を共有するために必要な情報を整理するためのモデルである。</p>
-<p data-line="179" class="code-line">CORAは、次の4つの要素から構成される。</p>
-<ul data-line="181" class="code-line">
-<li data-line="181" class="code-line"><strong>C = Context</strong></li>
-<li data-line="182" class="code-line"><strong>O = Orientation</strong></li>
-<li data-line="183" class="code-line"><strong>R = Restrictions</strong></li>
-<li data-line="184" class="code-line"><strong>A = Accountability</strong></li>
+<p data-line="232" class="code-line"><strong>CORA Model</strong> は、人間とAIが判断を共有するために必要な情報を整理するためのモデルである。</p>
+<p data-line="235" class="code-line">CORAは、次の4つの要素から構成される。</p>
+<ul data-line="237" class="code-line">
+<li data-line="237" class="code-line"><strong>C = Context</strong></li>
+<li data-line="238" class="code-line"><strong>O = Orientation</strong></li>
+<li data-line="239" class="code-line"><strong>R = Restrictions</strong></li>
+<li data-line="240" class="code-line"><strong>A = Accountability</strong></li>
 </ul>
-<p data-line="186" class="code-line">日本語では、次のように対応する。</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="189"><span class="line"><span></span></span>
+<p data-line="242" class="code-line">日本語では、次のように対応する。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="245"><span class="line"><span></span></span>
 <span class="line"><span>C : Context</span></span>
 <span class="line"><span>    文脈</span></span>
 <span class="line"><span></span></span>
@@ -167,26 +205,97 @@
 <span class="line"><span>A : Accountability</span></span>
 <span class="line"><span>    責務</span></span>
 <span class="line"><span></span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="205" class="code-line">さらに、CORAそのものには分類しにくい補助情報を扱うために、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="207"><span class="line"><span>Optional</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="211" class="code-line">を設ける。</p>
-<p data-line="213" class="code-line">CORA Modelを短く表すと、次のようになる。</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="215"><span class="line"><span>C — 何をやる？　何故やる？</span></span>
-<span class="line"><span>O — 何を優先する？　何を基準に選択する？</span></span>
-<span class="line"><span>R — 何をやらない？　何を越えてはいけない？</span></span>
-<span class="line"><span>A — 何を保証する？</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="261" class="code-line">さらに、2026年12月の改定では、4要素の全体を方向づける <strong>Objective Function（目的関数）</strong> を最上位のオプションとして独立させる。</p>
+<p data-line="263" class="code-line">従来の、その他の判断支援情報を扱う <strong>Optional</strong> も引き続き設ける。</p>
+<p data-line="265" class="code-line">CORA Modelの拡張構造を短く表すと、次のようになる。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="267"><span class="line"><span>Objective Function（最上位・Optional）</span></span>
+<span class="line"><span>  — 何を最大化・最小化したい？</span></span>
+<span class="line"><span>                ↓</span></span>
+<span class="line"><span>CORA Model</span></span>
+<span class="line"><span>  C — 何をやる？　何故やる？</span></span>
+<span class="line"><span>  O — 何を優先する？　何を基準に選択する？</span></span>
+<span class="line"><span>  R — 何をやらない？　何を越えてはいけない？</span></span>
+<span class="line"><span>  A — 何を保証する？</span></span>
+<span class="line"><span></span></span>
 <span class="line"><span>+ Optional — その他の判断材料</span></span>
-<span class="line"><span></span></span></code></pre></div><hr data-line="223" class="code-line">
-<h1 id="c-%E2%80%94-context-%EF%BD%9E%E6%96%87%E8%84%88%EF%BD%9E" data-line="225" class="code-line">
+<span class="line"><span></span></span></code></pre></div><hr data-line="280" class="code-line">
+<h1 id="objective-function-%E2%80%94-%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%EF%BC%88%E6%9C%80%E4%B8%8A%E4%BD%8D%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%EF%BC%89" data-line="282" class="code-line">
+<a class="header-anchor-link" href="#objective-function-%E2%80%94-%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%EF%BC%88%E6%9C%80%E4%B8%8A%E4%BD%8D%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%EF%BC%89" aria-hidden="true"></a> Objective Function — 目的関数（最上位オプション）</h1>
+<p data-line="284" class="code-line"><strong>「我々は、何を最大化し、何を最小化したいのか」</strong></p>
+<p data-line="286" class="code-line">目的関数は、個々の判断を越えて、CORA全体がどの方向へ進むべきかを示す。</p>
+<p data-line="288" class="code-line">ここでいう目的関数は、数学的な最適化における目的関数の考え方を、AI協働に持ち込んだものである。必ずしも数式や単一の数値で定義する必要はない。定量化できる場合は評価指標や数式として定義してもよいが、現時点では自然言語による方向性の共有も許容する。</p>
+<h2 id="%E7%9B%AE%E7%9A%84%E3%83%BB%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%E3%83%BB%E5%88%A4%E6%96%AD%E8%BB%B8%E3%81%AF%E4%BD%95%E3%81%8C%E9%81%95%E3%81%86%E3%81%AE%E3%81%8B" data-line="290" class="code-line">
+<a class="header-anchor-link" href="#%E7%9B%AE%E7%9A%84%E3%83%BB%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%E3%83%BB%E5%88%A4%E6%96%AD%E8%BB%B8%E3%81%AF%E4%BD%95%E3%81%8C%E9%81%95%E3%81%86%E3%81%AE%E3%81%8B" aria-hidden="true"></a> 目的・目的関数・判断軸は何が違うのか</h2>
+<p data-line="292" class="code-line">例えば、システム開発において、次の三つは似ているようで役割が違う。</p>
+<table data-line="294" class="code-line">
+<thead data-line="294" class="code-line">
+<tr data-line="294" class="code-line">
+<th>要素</th>
+<th>問い</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody data-line="296" class="code-line">
+<tr data-line="296" class="code-line">
+<td>Purpose（目的）</td>
+<td>何を実現するために取り組むのか</td>
+<td>AIの生成物を人間が責任を持って承認できる開発を実現する</td>
+</tr>
+<tr data-line="297" class="code-line">
+<td>Objective Function（目的関数）</td>
+<td>何を増やし、何を減らし続けたいのか</td>
+<td>人間判断数の最小化</td>
+</tr>
+<tr data-line="298" class="code-line">
+<td>Orientation（判断軸）</td>
+<td>個別の選択で何を優先するのか</td>
+<td>機械的に保証できる設計を優先する</td>
+</tr>
+</tbody>
+</table>
+<p data-line="300" class="code-line">目的はContextに置く。個々の選択に適用する判断基準はOrientationに置く。</p>
+<p data-line="302" class="code-line">一方、複数の判断軸や設計判断を育てる理由となる最上位の最適化方向は、目的関数として独立させる。</p>
+<h2 id="ai%E6%89%BF%E8%AA%8D%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E4%BA%8C%E3%81%A4%E3%81%AE%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0" data-line="304" class="code-line">
+<a class="header-anchor-link" href="#ai%E6%89%BF%E8%AA%8D%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E4%BA%8C%E3%81%A4%E3%81%AE%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0" aria-hidden="true"></a> AI承認駆動開発における二つの目的関数</h2>
+<p data-line="306" class="code-line">私が実践しているAI承認駆動開発では、現在、次の二つの目的関数を置いている。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="308"><span class="line"><span>第1目的関数：人間判断数の最小化</span></span>
+<span class="line"><span>第2目的関数：協働における言語化コストの最小化</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="313" class="code-line">一つ目は、人間の承認能力を増やすことではなく、人間の承認が必要な領域を減らし続けるという方向につながる。</p>
+<p data-line="315" class="code-line">二つ目は、人間とAIが同じ意味を何度も説明しなくてよい仕組みを育てるという方向につながる。</p>
+<p data-line="317" class="code-line">例えば、人間が画面を見ながら直接微調整し、その結果を共有可能な定義として保存できるなら、AIに微調整の指示を何度も言語化する必要はない。後述するLive View Designは、その実践例である。</p>
+<p data-line="319" class="code-line">この二つの目的関数は、どちらか一方を選ぶというものではない。ただし、現時点で両者を一つの数式に統合したり、厳密な重みを定めたりしているわけではない。</p>
+<h2 id="%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%E3%81%A8cora%E3%82%92%E6%8E%A5%E7%B6%9A%E3%81%99%E3%82%8B" data-line="321" class="code-line">
+<a class="header-anchor-link" href="#%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%E3%81%A8cora%E3%82%92%E6%8E%A5%E7%B6%9A%E3%81%99%E3%82%8B" aria-hidden="true"></a> 目的関数とCORAを接続する</h2>
+<p data-line="323" class="code-line">「人間判断数の最小化」を例にすると、次のような判断構造を考えることができる。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="325"><span class="line"><span>Objective Function：人間判断数の最小化</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>C：AIの生成物を人間が責任を持って承認できるようにする</span></span>
+<span class="line"><span>O：承認済みの定義の再利用と、機械的に保証できる設計を優先する</span></span>
+<span class="line"><span>R：必要な安全確認・品質保証・人間承認を省略しない</span></span>
+<span class="line"><span>A：承認対象となる差分を提示し、変更内容を確認できる状態を保証する</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="334" class="code-line">この構造では、単に人間の承認をなくせばよいという話にはならない。</p>
+<p data-line="336" class="code-line">制約を満たさない候補は、目的関数にとって有利に見えても採用しない。目的関数は最上位の方向性を示すが、制約を無効化するものではない。</p>
+<p data-line="338" class="code-line">そして、責務とExpectedを結び付けることで、実際に保証すべき結果を観測・検証できるようにする。個々の責務が成立したことと、長期的に目的関数が改善したことは区別して考える必要がある。</p>
+<h2 id="%E3%81%AA%E3%81%9C%E4%B8%80%E7%95%AA%E5%A4%A7%E5%88%87%E3%81%AA%E3%82%82%E3%81%AE%E3%82%92optional%E3%81%AB%E3%81%99%E3%82%8B%E3%81%AE%E3%81%8B" data-line="340" class="code-line">
+<a class="header-anchor-link" href="#%E3%81%AA%E3%81%9C%E4%B8%80%E7%95%AA%E5%A4%A7%E5%88%87%E3%81%AA%E3%82%82%E3%81%AE%E3%82%92optional%E3%81%AB%E3%81%99%E3%82%8B%E3%81%AE%E3%81%8B" aria-hidden="true"></a> なぜ一番大切なものをOptionalにするのか</h2>
+<p data-line="342" class="code-line">Optionalという言葉は、重要度の低さを意味していない。</p>
+<p data-line="344" class="code-line">すべての協働で、明示的な目的関数まで定義する必要があるとは限らない。CORAの4要素だけでも判断を共有できる場面はある。一方、継続的に設計や判断を積み重ねる協働では、目的関数を明示する価値が大きくなる。</p>
+<p data-line="346" class="code-line">定義されている場合には、CORA全体を方向づける最上位情報として扱う。定義されていない場合には、AIが勝手に最適化方向を作るのではなく、与えられた文脈・判断軸・制約・責務に基づいて判断する。</p>
+<blockquote data-line="348" class="code-line">
+<p data-line="348" class="code-line"><strong>構造としてはOptional。思想としては最上位。</strong></p>
+</blockquote>
+<p data-line="350" class="code-line">この位置づけであれば、CORAという名前を変えずに、目的関数の重要性を明示できる。</p>
+<hr data-line="352" class="code-line">
+<h1 id="c-%E2%80%94-context-%EF%BD%9E%E6%96%87%E8%84%88%EF%BD%9E" data-line="354" class="code-line">
 <a class="header-anchor-link" href="#c-%E2%80%94-context-%EF%BD%9E%E6%96%87%E8%84%88%EF%BD%9E" aria-hidden="true"></a> C — Context　～文脈～</h1>
-<p data-line="227" class="code-line"><strong>「なぜ・何のために・どんな状況でやるのか」</strong></p>
-<p data-line="229" class="code-line">Contextは、判断の前提となる世界を表す。</p>
-<p data-line="231" class="code-line">現在のCORA Modelでは、特に次の3つを中心要素として扱う。</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="233"><span class="line"><span>目的</span></span>
+<p data-line="356" class="code-line"><strong>「なぜ・何のために・どんな状況でやるのか」</strong></p>
+<p data-line="358" class="code-line">Contextは、判断の前提となる世界を表す。</p>
+<p data-line="360" class="code-line">現在のCORA Modelでは、特に次の3つを中心要素として扱う。なお、目的関数は最上位オプションとして独立させるが、取り組み自体の目的・背景・方針は引き続きContextに置く。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="362"><span class="line"><span>目的</span></span>
 <span class="line"><span>背景</span></span>
 <span class="line"><span>方針</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="239" class="code-line">一般的なフレームワークや設計で使われる言葉を含めると、例えば次のようなものがContextに入る。</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="242"><span class="line"><span></span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="368" class="code-line">一般的なフレームワークや設計で使われる言葉を含めると、例えば次のようなものがContextに入る。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="371"><span class="line"><span></span></span>
 <span class="line"><span>凡例) ※：よく使う項目</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Context　～文脈～</span></span>
@@ -203,7 +312,6 @@
 <span class="line"><span>├─ Vision                将来像 ※</span></span>
 <span class="line"><span>├─ Mission               ミッション</span></span>
 <span class="line"><span>├─ Intent                意図</span></span>
-<span class="line"><span>├─ Objective Function    目的関数 ※</span></span>
 <span class="line"><span>├─ Scope                 対象範囲 ※</span></span>
 <span class="line"><span>├─ In Scope              対象 ※</span></span>
 <span class="line"><span>├─ Out of Scope          対象外 ※</span></span>
@@ -219,23 +327,23 @@
 <span class="line"><span></span></span>
 <span class="line"><span></span></span>
 <span class="line"><span></span></span>
-<span class="line"><span></span></span></code></pre></div><hr data-line="278" class="code-line">
-<h1 id="o-%E2%80%94-orientation-%EF%BD%9E%E5%88%A4%E6%96%AD%E8%BB%B8%EF%BD%9E" data-line="280" class="code-line">
+<span class="line"><span></span></span></code></pre></div><hr data-line="406" class="code-line">
+<h1 id="o-%E2%80%94-orientation-%EF%BD%9E%E5%88%A4%E6%96%AD%E8%BB%B8%EF%BD%9E" data-line="408" class="code-line">
 <a class="header-anchor-link" href="#o-%E2%80%94-orientation-%EF%BD%9E%E5%88%A4%E6%96%AD%E8%BB%B8%EF%BD%9E" aria-hidden="true"></a> O — Orientation　～判断軸～</h1>
-<p data-line="282" class="code-line"><strong>「何を重視して、どう判断するのか」</strong></p>
-<p data-line="284" class="code-line">Orientation（<strong>判断軸</strong>）は、CORA Modelの中でも特に<strong>重要な要素</strong>である。</p>
-<p data-line="286" class="code-line">多くのプロンプトフレームワークでは、</p>
-<ul data-line="288" class="code-line">
-<li data-line="288" class="code-line">Context</li>
-<li data-line="289" class="code-line">Objective</li>
-<li data-line="290" class="code-line">Constraints</li>
-<li data-line="291" class="code-line">Role</li>
+<p data-line="410" class="code-line"><strong>「何を重視して、どう判断するのか」</strong></p>
+<p data-line="412" class="code-line">Orientation（<strong>判断軸</strong>）は、CORA Modelの中でも特に<strong>重要な要素</strong>である。</p>
+<p data-line="414" class="code-line">多くのプロンプトフレームワークでは、</p>
+<ul data-line="416" class="code-line">
+<li data-line="416" class="code-line">Context</li>
+<li data-line="417" class="code-line">Objective</li>
+<li data-line="418" class="code-line">Constraints</li>
+<li data-line="419" class="code-line">Role</li>
 </ul>
-<p data-line="293" class="code-line">などは明示されるが、</p>
-<p data-line="295" class="code-line"><strong>「何を基準に判断するのか」</strong></p>
-<p data-line="297" class="code-line">が独立した情報として扱われないことがある。</p>
-<p data-line="299" class="code-line">CORAでは、この部分を <strong>Orientation（判断軸）</strong> として明示する。</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="301"><span class="line"><span></span></span>
+<p data-line="421" class="code-line">などは明示されるが、</p>
+<p data-line="423" class="code-line"><strong>「何を基準に判断するのか」</strong></p>
+<p data-line="425" class="code-line">が独立した情報として扱われないことがある。</p>
+<p data-line="427" class="code-line">CORAでは、この部分を <strong>Orientation（判断軸）</strong> として明示する。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="429"><span class="line"><span></span></span>
 <span class="line"><span>凡例) ※：よく使う項目</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Orientation　～判断軸～</span></span>
@@ -260,24 +368,24 @@
 <span class="line"><span>├─ Definition of Good    良さの定義</span></span>
 <span class="line"><span>└─ Decision Policy       判断方針</span></span>
 <span class="line"><span></span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="329" class="code-line">判断軸と制約は似ているが、役割は異なる。</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="331"><span class="line"><span>何を優先する？</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="457" class="code-line">判断軸と制約は似ているが、役割は異なる。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="459"><span class="line"><span>何を優先する？</span></span>
 <span class="line"><span>    → Orientation</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>何を守らなければならない？</span></span>
 <span class="line"><span>    → Restrictions</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="339" class="code-line">例えば、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="341"><span class="line"><span>機械的に保証できる設計を最優先する</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="345" class="code-line">はOrientationである。</p>
-<p data-line="347" class="code-line">一方、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="349"><span class="line"><span>既存データ構造を壊してはならない</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="353" class="code-line">はRestrictionsである。</p>
-<hr data-line="355" class="code-line">
-<h1 id="r-%E2%80%94-restrictions-%EF%BD%9E%E5%88%B6%E7%B4%84%EF%BD%9E" data-line="357" class="code-line">
+<span class="line"><span></span></span></code></pre></div><p data-line="467" class="code-line">例えば、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="469"><span class="line"><span>機械的に保証できる設計を最優先する</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="473" class="code-line">はOrientationである。</p>
+<p data-line="475" class="code-line">一方、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="477"><span class="line"><span>既存データ構造を壊してはならない</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="481" class="code-line">はRestrictionsである。</p>
+<hr data-line="483" class="code-line">
+<h1 id="r-%E2%80%94-restrictions-%EF%BD%9E%E5%88%B6%E7%B4%84%EF%BD%9E" data-line="485" class="code-line">
 <a class="header-anchor-link" href="#r-%E2%80%94-restrictions-%EF%BD%9E%E5%88%B6%E7%B4%84%EF%BD%9E" aria-hidden="true"></a> R — Restrictions　～制約～</h1>
-<p data-line="359" class="code-line"><strong>「何を守る必要があるのか／何をしてはいけないのか」</strong></p>
-<p data-line="361" class="code-line">Restrictionsは、判断や実行に対する境界を表す。</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="363"><span class="line"><span></span></span>
+<p data-line="487" class="code-line"><strong>「何を守る必要があるのか／何をしてはいけないのか」</strong></p>
+<p data-line="489" class="code-line">Restrictionsは、判断や実行に対する境界を表す。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="491"><span class="line"><span></span></span>
 <span class="line"><span>凡例) ※：よく使う項目</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Restrictions　～制約～</span></span>
@@ -307,30 +415,30 @@
 <span class="line"><span>├─ Acceptance Rule       受入条件</span></span>
 <span class="line"><span>└─ Invariant             不変条件</span></span>
 <span class="line"><span></span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="396" class="code-line">ソフトウェア設計でよく使われる、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="398"><span class="line"><span>Validation</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="524" class="code-line">ソフトウェア設計でよく使われる、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="526"><span class="line"><span>Validation</span></span>
 <span class="line"><span>Guard</span></span>
 <span class="line"><span>Invariant</span></span>
 <span class="line"><span>Boundary</span></span>
 <span class="line"><span>Contract</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="406" class="code-line">なども、Restrictionsと強く関係する。</p>
-<p data-line="408" class="code-line">ただし、例えばContractのように、</p>
-<ul data-line="410" class="code-line">
-<li data-line="410" class="code-line">責務</li>
-<li data-line="411" class="code-line">制約</li>
+<span class="line"><span></span></span></code></pre></div><p data-line="534" class="code-line">なども、Restrictionsと強く関係する。</p>
+<p data-line="536" class="code-line">ただし、例えばContractのように、</p>
+<ul data-line="538" class="code-line">
+<li data-line="538" class="code-line">責務</li>
+<li data-line="539" class="code-line">制約</li>
 </ul>
-<p data-line="413" class="code-line">の両方を含む概念も存在する。</p>
-<p data-line="415" class="code-line">CORAでは、無理に一つのカテゴリへ押し込まず、複数要素との関係を許容する。</p>
-<hr data-line="417" class="code-line">
-<h1 id="a-%E2%80%94-accountability-%EF%BD%9E%E8%B2%AC%E5%8B%99%EF%BD%9E" data-line="419" class="code-line">
+<p data-line="541" class="code-line">の両方を含む概念も存在する。</p>
+<p data-line="543" class="code-line">CORAでは、無理に一つのカテゴリへ押し込まず、複数要素との関係を許容する。</p>
+<hr data-line="545" class="code-line">
+<h1 id="a-%E2%80%94-accountability-%EF%BD%9E%E8%B2%AC%E5%8B%99%EF%BD%9E" data-line="547" class="code-line">
 <a class="header-anchor-link" href="#a-%E2%80%94-accountability-%EF%BD%9E%E8%B2%AC%E5%8B%99%EF%BD%9E" aria-hidden="true"></a> A — Accountability　～責務～</h1>
-<p data-line="421" class="code-line"><strong>「誰・何が、何を担い、何を保証するのか」</strong></p>
-<p data-line="423" class="code-line">Accountabilityは、単なるRoleより広い。</p>
-<p data-line="425" class="code-line">「あなたはシステム設計者です」というだけならRoleだが、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="427"><span class="line"><span>既存動作を維持しながら責務境界を整理し、</span></span>
+<p data-line="549" class="code-line"><strong>「誰・何が、何を担い、何を保証するのか」</strong></p>
+<p data-line="551" class="code-line">Accountabilityは、単なるRoleより広い。</p>
+<p data-line="553" class="code-line">「あなたはシステム設計者です」というだけならRoleだが、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="555"><span class="line"><span>既存動作を維持しながら責務境界を整理し、</span></span>
 <span class="line"><span>変更理由を説明する</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="432" class="code-line">まで含めると、より明確なAccountabilityになる。</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="434"><span class="line"><span></span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="560" class="code-line">まで含めると、より明確なAccountabilityになる。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="562"><span class="line"><span></span></span>
 <span class="line"><span>凡例) ※：よく使う項目</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Accountability　～責務～</span></span>
@@ -358,21 +466,21 @@
 <span class="line"><span>├─ Approver              承認責務</span></span>
 <span class="line"><span>└─ Executor              実行責務</span></span>
 <span class="line"><span></span></span>
-<span class="line"><span></span></span></code></pre></div><h2 id="cora%E3%81%AE%E7%89%B9%E5%BE%B4-%E2%80%94-%E8%B2%AC%E5%8B%99%E3%81%A8expected%E3%82%92%E5%88%87%E3%82%8A%E9%9B%A2%E3%81%95%E3%81%AA%E3%81%84" data-line="465" class="code-line">
+<span class="line"><span></span></span></code></pre></div><h2 id="cora%E3%81%AE%E7%89%B9%E5%BE%B4-%E2%80%94-%E8%B2%AC%E5%8B%99%E3%81%A8expected%E3%82%92%E5%88%87%E3%82%8A%E9%9B%A2%E3%81%95%E3%81%AA%E3%81%84" data-line="593" class="code-line">
 <a class="header-anchor-link" href="#cora%E3%81%AE%E7%89%B9%E5%BE%B4-%E2%80%94-%E8%B2%AC%E5%8B%99%E3%81%A8expected%E3%82%92%E5%88%87%E3%82%8A%E9%9B%A2%E3%81%95%E3%81%AA%E3%81%84" aria-hidden="true"></a> CORAの特徴 — 責務とExpectedを切り離さない</h2>
-<p data-line="467" class="code-line">CORA Modelでは、<strong>Accountability（責務）とExpected（期待される結果）を強く結び付ける。</strong></p>
-<p data-line="469" class="code-line">これは、CORAの中でも特に重要な考え方である。</p>
-<p data-line="471" class="code-line">責務を、</p>
-<blockquote data-line="473" class="code-line">
-<p data-line="473" class="code-line"><strong>誰が、何を保証するのか</strong></p>
+<p data-line="595" class="code-line">CORA Modelでは、<strong>Accountability（責務）とExpected（期待される結果）を強く結び付ける。</strong></p>
+<p data-line="597" class="code-line">これは、CORAの中でも特に重要な考え方である。</p>
+<p data-line="599" class="code-line">責務を、</p>
+<blockquote data-line="601" class="code-line">
+<p data-line="601" class="code-line"><strong>誰が、何を保証するのか</strong></p>
 </blockquote>
-<p data-line="475" class="code-line">だけで終わらせない。</p>
-<p data-line="477" class="code-line">その責務が本当に果たされたのなら、</p>
-<blockquote data-line="479" class="code-line">
-<p data-line="479" class="code-line"><strong>どのような世界になっているべきなのか</strong></p>
+<p data-line="603" class="code-line">だけで終わらせない。</p>
+<p data-line="605" class="code-line">その責務が本当に果たされたのなら、</p>
+<blockquote data-line="607" class="code-line">
+<p data-line="607" class="code-line"><strong>どのような世界になっているべきなのか</strong></p>
 </blockquote>
-<p data-line="481" class="code-line">までを、Expectedとして責務の配下に持たせる。</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="483"><span class="line"><span>Accountability</span></span>
+<p data-line="609" class="code-line">までを、Expectedとして責務の配下に持たせる。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="611"><span class="line"><span>Accountability</span></span>
 <span class="line"><span>      ↓</span></span>
 <span class="line"><span>Responsibility</span></span>
 <span class="line"><span>      ↓</span></span>
@@ -385,73 +493,74 @@
 <span class="line"><span>Diff</span></span>
 <span class="line"><span>      ↓</span></span>
 <span class="line"><span>Human Approval</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="499" class="code-line">ここでいうExpectedは、単なるテスト用の期待値ではない。</p>
-<blockquote data-line="501" class="code-line">
-<p data-line="501" class="code-line"><strong>Expected = 責務が成立した世界の記述</strong></p>
+<span class="line"><span></span></span></code></pre></div><p data-line="627" class="code-line">ここでいうExpectedは、単なるテスト用の期待値ではない。</p>
+<blockquote data-line="629" class="code-line">
+<p data-line="629" class="code-line"><strong>Expected = 責務が成立した世界の記述</strong></p>
 </blockquote>
-<p data-line="503" class="code-line">である。</p>
-<p data-line="505" class="code-line">例えば、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="507"><span class="line"><span>責務:</span></span>
+<p data-line="631" class="code-line">である。</p>
+<p data-line="633" class="code-line">例えば、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="635"><span class="line"><span>責務:</span></span>
 <span class="line"><span>検索Runtimeは、検索条件に一致する行だけを返すことを保証する。</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Expected:</span></span>
 <span class="line"><span>結果には検索条件に一致する行だけが存在し、</span></span>
 <span class="line"><span>不一致の行は存在しない。</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="516" class="code-line">という関係になる。</p>
-<p data-line="518" class="code-line">責務だけでは、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="520"><span class="line"><span>何をもって「保証できた」と判断するのか</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="524" class="code-line">が曖昧になる。</p>
-<p data-line="526" class="code-line">一方、Expectedだけでは、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="528"><span class="line"><span>なぜ、その状態になる必要があるのか</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="644" class="code-line">という関係になる。</p>
+<p data-line="646" class="code-line">責務だけでは、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="648"><span class="line"><span>何をもって「保証できた」と判断するのか</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="652" class="code-line">が曖昧になる。</p>
+<p data-line="654" class="code-line">一方、Expectedだけでは、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="656"><span class="line"><span>なぜ、その状態になる必要があるのか</span></span>
 <span class="line"><span>誰が、その状態を保証するのか</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="533" class="code-line">が分からない。</p>
-<p data-line="535" class="code-line">だからCORAでは、この二つを切り離さない。</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="537"><span class="line"><span>責務</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="661" class="code-line">が分からない。</p>
+<p data-line="663" class="code-line">だからCORAでは、この二つを切り離さない。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="665"><span class="line"><span>責務</span></span>
 <span class="line"><span>= 何を保証するか</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Expected</span></span>
 <span class="line"><span>= その保証が成立すると、何が観測できるか</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="545" class="code-line">そして実行結果であるActualと比較する。</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="547"><span class="line"><span>Expected</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="673" class="code-line">そして実行結果であるActualと比較する。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="675"><span class="line"><span>Expected</span></span>
 <span class="line"><span>    ↓</span></span>
 <span class="line"><span>Actual</span></span>
 <span class="line"><span>    ↓</span></span>
 <span class="line"><span>Diff</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="555" class="code-line">人間が見るのは、巨大な成果物そのものではない。</p>
-<blockquote data-line="557" class="code-line">
-<p data-line="557" class="code-line"><strong>責務として約束した世界と、実際に生成された世界との差分</strong></p>
+<span class="line"><span></span></span></code></pre></div><p data-line="683" class="code-line">人間が見るのは、巨大な成果物そのものではない。</p>
+<blockquote data-line="685" class="code-line">
+<p data-line="685" class="code-line"><strong>責務として約束した世界と、実際に生成された世界との差分</strong></p>
 </blockquote>
-<p data-line="559" class="code-line">を見る。</p>
-<p data-line="561" class="code-line">これは、AI承認駆動開発の考え方とも直接つながる。</p>
-<p data-line="563" class="code-line">AIが大量のコードや成果物を生成する世界では、人間がすべてを読むことには限界がある。</p>
-<p data-line="565" class="code-line">しかし、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="567"><span class="line"><span>何を保証するのか</span></span>
+<p data-line="687" class="code-line">を見る。</p>
+<p data-line="689" class="code-line">これは、AI承認駆動開発の考え方とも直接つながる。</p>
+<p data-line="691" class="code-line">AIが大量のコードや成果物を生成する世界では、人間がすべてを読むことには限界がある。</p>
+<p data-line="693" class="code-line">しかし、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="695"><span class="line"><span>何を保証するのか</span></span>
 <span class="line"><span>↓</span></span>
 <span class="line"><span>何が期待されるのか</span></span>
 <span class="line"><span>↓</span></span>
 <span class="line"><span>実際にはどうなったのか</span></span>
 <span class="line"><span>↓</span></span>
 <span class="line"><span>何が違うのか</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="577" class="code-line">まで構造化されていれば、人間はその差分を承認できる。</p>
-<p data-line="579" class="code-line">つまりCORAにおけるAccountabilityは、単なる「役割・責任」の分類ではない。</p>
-<blockquote data-line="581" class="code-line">
-<p data-line="581" class="code-line"><strong>責務をExpectedへ接続し、人間が承認可能な状態まで持っていくための構造</strong></p>
+<span class="line"><span></span></span></code></pre></div><p data-line="705" class="code-line">まで構造化されていれば、人間はその差分を承認できる。</p>
+<p data-line="707" class="code-line">つまりCORAにおけるAccountabilityは、単なる「役割・責任」の分類ではない。</p>
+<blockquote data-line="709" class="code-line">
+<p data-line="709" class="code-line"><strong>責務をExpectedへ接続し、人間が承認可能な状態まで持っていくための構造</strong></p>
 </blockquote>
-<p data-line="583" class="code-line">として扱う。</p>
-<p data-line="585" class="code-line">現時点では、この <strong>「責務とExpectedを結合する」</strong> という考え方が、CORA Modelの最も特徴的な部分の一つだと考えている。</p>
-<p data-line="587" class="code-line">（その詳細は、今後、AI承認駆動開発理論の中で、紹介していけるよう検証中）</p>
-<hr data-line="590" class="code-line">
-<h1 id="optional-%E2%80%94-%E3%81%9D%E3%81%AE%E4%BB%96%E3%81%AE%E5%88%A4%E6%96%AD%E6%94%AF%E6%8F%B4%E6%83%85%E5%A0%B1" data-line="592" class="code-line">
+<p data-line="711" class="code-line">として扱う。</p>
+<p data-line="713" class="code-line">現時点では、この <strong>「責務とExpectedを結合する」</strong> という考え方が、CORA Modelの最も特徴的な部分の一つだと考えている。</p>
+<p data-line="715" class="code-line">（その詳細は、今後、AI承認駆動開発理論の中で、紹介していけるよう検証中）</p>
+<hr data-line="718" class="code-line">
+<h1 id="optional-%E2%80%94-%E3%81%9D%E3%81%AE%E4%BB%96%E3%81%AE%E5%88%A4%E6%96%AD%E6%94%AF%E6%8F%B4%E6%83%85%E5%A0%B1" data-line="720" class="code-line">
 <a class="header-anchor-link" href="#optional-%E2%80%94-%E3%81%9D%E3%81%AE%E4%BB%96%E3%81%AE%E5%88%A4%E6%96%AD%E6%94%AF%E6%8F%B4%E6%83%85%E5%A0%B1" aria-hidden="true"></a> Optional — その他の判断支援情報</h1>
-<p data-line="594" class="code-line">CORAの4分類に、すべての情報を無理やり押し込む必要はない。</p>
-<p data-line="596" class="code-line">そのため、CORAでは補助領域として <strong>Optional</strong> を設ける。</p>
-<p data-line="598" class="code-line">Optionalは、</p>
-<p data-line="600" class="code-line"><strong>重要ではない情報</strong></p>
-<p data-line="602" class="code-line">という意味ではない。</p>
-<p data-line="604" class="code-line">CORAの判断構造そのものではないが、</p>
-<p data-line="606" class="code-line"><strong>判断・実行・検証を支えるために必要となる追加情報</strong></p>
-<p data-line="608" class="code-line">を置く領域である。</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="610"><span class="line"><span></span></span>
+<p data-line="722" class="code-line">CORAの4分類に、すべての情報を無理やり押し込む必要はない。</p>
+<p data-line="724" class="code-line">そのため、CORAでは補助領域として <strong>Optional</strong> を設ける。</p>
+<p data-line="726" class="code-line">Optionalは、</p>
+<p data-line="728" class="code-line"><strong>重要ではない情報</strong></p>
+<p data-line="730" class="code-line">という意味ではない。</p>
+<p data-line="732" class="code-line">ここで扱うOptionalは、最上位の目的関数とは別の補助領域である。</p>
+<p data-line="734" class="code-line">CORAの4分類に直接属さないが、</p>
+<p data-line="736" class="code-line"><strong>判断・実行・検証を支えるために必要となる追加情報</strong></p>
+<p data-line="738" class="code-line">を置く領域である。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="740"><span class="line"><span></span></span>
 <span class="line"><span>凡例) ※：よく使う項目</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Optional</span></span>
@@ -481,21 +590,21 @@
 <span class="line"><span>├─ Note           補足</span></span>
 <span class="line"><span>└─ Reference URL  参考URL</span></span>
 <span class="line"><span></span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="643" class="code-line">Optionalを設ける理由は、CORAを閉じた分類体系にしないためでもある。</p>
-<p data-line="645" class="code-line">まずは分類できない情報をOptionalへ置く。</p>
-<p data-line="647" class="code-line">その後、同じ性質を持つ情報が増えてきた場合は、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="649"><span class="line"><span>Optionalに同種の情報が集まる</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="773" class="code-line">Optionalを設ける理由は、CORAを閉じた分類体系にしないためでもある。</p>
+<p data-line="775" class="code-line">目的関数のように独立して扱うものを除き、まずは分類できない情報をOptionalへ置く。</p>
+<p data-line="777" class="code-line">その後、同じ性質を持つ情報が増えてきた場合は、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="779"><span class="line"><span>Optionalに同種の情報が集まる</span></span>
 <span class="line"><span>        ↓</span></span>
 <span class="line"><span>独立した意味を持つことに気づく</span></span>
 <span class="line"><span>        ↓</span></span>
 <span class="line"><span>必要なら将来CORA Modelを拡張する</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="657" class="code-line">という進化を許容する。</p>
-<hr data-line="659" class="code-line">
-<h1 id="%E4%B8%80%E8%88%AC%E7%9A%84%E3%81%AA%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E3%83%AF%E3%83%BC%E3%82%AF%E3%81%AE%E8%A8%80%E8%91%89%E3%82%92cora%E3%81%B8%E5%AF%BE%E5%BF%9C%E3%81%95%E3%81%9B%E3%82%8B" data-line="661" class="code-line">
+<span class="line"><span></span></span></code></pre></div><p data-line="787" class="code-line">という進化を許容する。</p>
+<hr data-line="789" class="code-line">
+<h1 id="%E4%B8%80%E8%88%AC%E7%9A%84%E3%81%AA%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E3%83%AF%E3%83%BC%E3%82%AF%E3%81%AE%E8%A8%80%E8%91%89%E3%82%92cora%E3%81%B8%E5%AF%BE%E5%BF%9C%E3%81%95%E3%81%9B%E3%82%8B" data-line="791" class="code-line">
 <a class="header-anchor-link" href="#%E4%B8%80%E8%88%AC%E7%9A%84%E3%81%AA%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E3%83%AF%E3%83%BC%E3%82%AF%E3%81%AE%E8%A8%80%E8%91%89%E3%82%92cora%E3%81%B8%E5%AF%BE%E5%BF%9C%E3%81%95%E3%81%9B%E3%82%8B" aria-hidden="true"></a> 一般的なフレームワークの言葉をCORAへ対応させる</h1>
-<p data-line="663" class="code-line">プロンプトエンジニアリングなどで使われる一般的な要素も、CORAへ整理できる。</p>
-<p data-line="665" class="code-line">例えば、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="667"><span class="line"><span>Role</span></span>
+<p data-line="793" class="code-line">プロンプトエンジニアリングなどで使われる一般的な要素も、CORAへ整理できる。</p>
+<p data-line="795" class="code-line">例えば、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="797"><span class="line"><span>Role</span></span>
 <span class="line"><span>Objective</span></span>
 <span class="line"><span>Context</span></span>
 <span class="line"><span>Knowledge</span></span>
@@ -505,83 +614,87 @@
 <span class="line"><span>Examples</span></span>
 <span class="line"><span>Output Format</span></span>
 <span class="line"><span>Tone</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="680" class="code-line">をCORAへ対応させると、次のようになる。</p>
-<table data-line="682" class="code-line">
-<thead data-line="682" class="code-line">
-<tr data-line="682" class="code-line">
+<span class="line"><span></span></span></code></pre></div><p data-line="810" class="code-line">をCORAへ対応させると、次のようになる。</p>
+<table data-line="812" class="code-line">
+<thead data-line="812" class="code-line">
+<tr data-line="812" class="code-line">
 <th>一般的な用語</th>
 <th>CORA</th>
 </tr>
 </thead>
-<tbody data-line="684" class="code-line">
-<tr data-line="684" class="code-line">
+<tbody data-line="814" class="code-line">
+<tr data-line="814" class="code-line">
 <td>Role</td>
 <td>A : Accountability</td>
 </tr>
-<tr data-line="685" class="code-line">
+<tr data-line="815" class="code-line">
 <td>Objective</td>
 <td>C : Context</td>
 </tr>
-<tr data-line="686" class="code-line">
+<tr data-line="816" class="code-line">
+<td>Objective Function</td>
+<td>最上位オプション（CORA全体の最適化方向）</td>
+</tr>
+<tr data-line="817" class="code-line">
 <td>Context</td>
 <td>C : Context</td>
 </tr>
-<tr data-line="687" class="code-line">
+<tr data-line="818" class="code-line">
 <td>Knowledge</td>
 <td>C : Context</td>
 </tr>
-<tr data-line="688" class="code-line">
+<tr data-line="819" class="code-line">
 <td>Constraints</td>
 <td>R : Restrictions</td>
 </tr>
-<tr data-line="689" class="code-line">
+<tr data-line="820" class="code-line">
 <td>Success Criteria</td>
 <td>O : Orientation</td>
 </tr>
-<tr data-line="690" class="code-line">
+<tr data-line="821" class="code-line">
 <td>Priorities</td>
 <td>O : Orientation</td>
 </tr>
-<tr data-line="691" class="code-line">
+<tr data-line="822" class="code-line">
 <td>Trade-offs</td>
 <td>O : Orientation</td>
 </tr>
-<tr data-line="692" class="code-line">
+<tr data-line="823" class="code-line">
 <td>Rules</td>
 <td>R : Restrictions</td>
 </tr>
-<tr data-line="693" class="code-line">
+<tr data-line="824" class="code-line">
 <td>Responsibilities</td>
 <td>A : Accountability</td>
 </tr>
-<tr data-line="694" class="code-line">
+<tr data-line="825" class="code-line">
 <td>Examples</td>
 <td>Optional</td>
 </tr>
-<tr data-line="695" class="code-line">
+<tr data-line="826" class="code-line">
 <td>Output Format</td>
 <td>Optional</td>
 </tr>
-<tr data-line="696" class="code-line">
+<tr data-line="827" class="code-line">
 <td>Tone</td>
 <td>Optional</td>
 </tr>
-<tr data-line="697" class="code-line">
+<tr data-line="828" class="code-line">
 <td>Reference</td>
 <td>Optional</td>
 </tr>
 </tbody>
 </table>
-<hr data-line="699" class="code-line">
-<h1 id="rock-framework%E3%82%92cora%E3%81%A7%E8%A6%8B%E3%82%8B" data-line="701" class="code-line">
+<hr data-line="830" class="code-line">
+<h1 id="rock-framework%E3%82%92cora%E3%81%A7%E8%A6%8B%E3%82%8B" data-line="832" class="code-line">
 <a class="header-anchor-link" href="#rock-framework%E3%82%92cora%E3%81%A7%E8%A6%8B%E3%82%8B" aria-hidden="true"></a> ROCK FrameworkをCORAで見る</h1>
-<p data-line="703" class="code-line">例えば、プロンプト設計で使われるROCKという整理が、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="705"><span class="line"><span>R = Role</span></span>
+<p data-line="834" class="code-line">例えば、プロンプト設計で使われるROCKという整理が、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="836"><span class="line"><span>R = Role</span></span>
 <span class="line"><span>O = Objective</span></span>
 <span class="line"><span>C = Context</span></span>
 <span class="line"><span>K = Knowledge / Constraints</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="712" class="code-line">だとすると、CORAでは次のように整理できる。</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="714"><span class="line"><span>Role</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="843" class="code-line">だとすると、CORAでは次のように整理できる。</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="845"><span class="line"><span>Role</span></span>
 <span class="line"><span>→ A : Accountability</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>Objective</span></span>
@@ -595,24 +708,25 @@
 <span class="line"><span></span></span>
 <span class="line"><span>Constraints</span></span>
 <span class="line"><span>→ R : Restrictions</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="731" class="code-line">この整理を見ると、ROCKには、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="733"><span class="line"><span>O : Orientation</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="862" class="code-line">この整理を見ると、ROCKには、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="864"><span class="line"><span>O : Orientation</span></span>
 <span class="line"><span>判断軸</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="738" class="code-line">に相当する情報が独立していない。</p>
-<p data-line="740" class="code-line">CORAでは、</p>
-<p data-line="742" class="code-line"><strong>「AIに何をしてほしいか」だけではなく、<br>
+<span class="line"><span></span></span></code></pre></div><p data-line="869" class="code-line">に相当する情報が独立していない。</p>
+<p data-line="871" class="code-line">CORAでは、</p>
+<p data-line="873" class="code-line"><strong>「AIに何をしてほしいか」だけではなく、<br>
 「何を重視して判断してほしいか」まで共有する</strong></p>
-<p data-line="745" class="code-line">ことを重視する。</p>
-<hr data-line="747" class="code-line">
-<h1 id="cora%E3%81%AF%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84" data-line="749" class="code-line">
+<p data-line="876" class="code-line">ことを重視する。</p>
+<p data-line="878" class="code-line">さらに、目的関数を明示する場合には、個々の判断を積み重ねた先で何を最大化・最小化したいのかまで共有する。</p>
+<hr data-line="880" class="code-line">
+<h1 id="cora%E3%81%AF%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84" data-line="882" class="code-line">
 <a class="header-anchor-link" href="#cora%E3%81%AF%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84" aria-hidden="true"></a> CORAはプロンプトテンプレートではない</h1>
-<p data-line="751" class="code-line">CORAは、単に「良いプロンプトを書くための順番」を定義するものではない。</p>
-<p data-line="753" class="code-line">目的は、</p>
-<p data-line="755" class="code-line"><strong>人間とAIが判断を共有するために必要な情報を構造化すること</strong></p>
-<p data-line="757" class="code-line">にある。</p>
-<p data-line="759" class="code-line">そのため、対象はプロンプトエンジニアリングだけに限定されない。</p>
-<p data-line="761" class="code-line">例えば、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="763"><span class="line"><span>Prompt Engineering</span></span>
+<p data-line="884" class="code-line">CORAは、単に「良いプロンプトを書くための順番」を定義するものではない。</p>
+<p data-line="886" class="code-line">目的は、</p>
+<p data-line="888" class="code-line"><strong>人間とAIが判断を共有するために必要な情報を構造化すること</strong></p>
+<p data-line="890" class="code-line">にある。</p>
+<p data-line="892" class="code-line">そのため、対象はプロンプトエンジニアリングだけに限定されない。</p>
+<p data-line="894" class="code-line">例えば、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="896"><span class="line"><span>Prompt Engineering</span></span>
 <span class="line"><span>AI Collaboration</span></span>
 <span class="line"><span>Decision Making</span></span>
 <span class="line"><span>Project Management</span></span>
@@ -620,82 +734,95 @@
 <span class="line"><span>Software Design</span></span>
 <span class="line"><span>Testing</span></span>
 <span class="line"><span>Approval Engineering</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="774" class="code-line">などで使われている言葉も、</p>
-<p data-line="776" class="code-line">一度、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="778"><span class="line"><span>C</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="907" class="code-line">などで使われている言葉も、</p>
+<p data-line="909" class="code-line">一度、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="911"><span class="line"><span>Objective Function（最上位・Optional）</span></span>
+<span class="line"><span>C</span></span>
 <span class="line"><span>O</span></span>
 <span class="line"><span>R</span></span>
 <span class="line"><span>A</span></span>
-<span class="line"><span>Optional</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="786" class="code-line">のどこに属するのかを考えることができる。</p>
-<hr data-line="788" class="code-line">
-<h1 id="cora-model%E3%81%AE%E7%8F%BE%E5%9C%A8%E3%81%AE%E5%AE%9A%E7%BE%A9" data-line="790" class="code-line">
+<span class="line"><span>Optional（その他の判断支援情報）</span></span>
+<span class="line"><span></span></span></code></pre></div><p data-line="920" class="code-line">のどこに属するのかを考えることができる。</p>
+<hr data-line="922" class="code-line">
+<h1 id="cora-model%E3%81%AE%E7%8F%BE%E5%9C%A8%E3%81%AE%E5%AE%9A%E7%BE%A9" data-line="924" class="code-line">
 <a class="header-anchor-link" href="#cora-model%E3%81%AE%E7%8F%BE%E5%9C%A8%E3%81%AE%E5%AE%9A%E7%BE%A9" aria-hidden="true"></a> CORA Modelの現在の定義</h1>
-<p data-line="792" class="code-line">現時点では、CORA Modelを次のように定義する。</p>
-<blockquote data-line="794" class="code-line">
-<p data-line="794" class="code-line"><strong>CORA Modelは、人間とAIが判断を共有するために必要な情報を、Context / Orientation / Restrictions / Accountability の4領域へ整理するモデルである。</strong></p>
-<p data-line="796" class="code-line"><strong>それ以外の判断支援情報はOptionalとして保持する。</strong></p>
+<p data-line="926" class="code-line">現時点では、CORA Modelを次のように定義する。</p>
+<blockquote data-line="928" class="code-line">
+<p data-line="928" class="code-line"><strong>CORA Modelは、人間とAIが判断を共有するために必要な情報を、Context / Orientation / Restrictions / Accountability の4領域へ整理するモデルである。</strong></p>
+<p data-line="930" class="code-line"><strong>さらに、CORA全体の最適化方向を示すObjective Function（目的関数）を、最上位のオプションとして持つことができる。それ以外の判断支援情報はOptionalとして保持する。</strong></p>
 </blockquote>
-<p data-line="798" class="code-line">短く言えば、</p>
-<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="800"><span class="line"><span>C — なぜやる？</span></span>
+<p data-line="932" class="code-line">短く言えば、</p>
+<div class="code-block-container"><pre class="shiki github-dark" style="background-color:#151e2c;color:#e1e4e8"><code class="code-line" data-line="934"><span class="line"><span>Objective Function — 何を最大化・最小化する？（最上位・Optional）</span></span>
+<span class="line"><span>         ↓</span></span>
+<span class="line"><span>C — なぜやる？</span></span>
 <span class="line"><span>O — 何を重視する？</span></span>
 <span class="line"><span>R — 何を守る？</span></span>
 <span class="line"><span>A — 何を担う？</span></span>
 <span class="line"><span>+ Optional — その他の材料</span></span>
-<span class="line"><span></span></span></code></pre></div><p data-line="808" class="code-line">である。</p>
-<p data-line="810" class="code-line">CORAは完成した分類体系を目指すものではない。</p>
-<p data-line="812" class="code-line">実際に使いながら、</p>
-<ul data-line="814" class="code-line">
-<li data-line="814" class="code-line">足りない要素</li>
-<li data-line="815" class="code-line">重複する要素</li>
-<li data-line="816" class="code-line">境界が曖昧な要素</li>
-<li data-line="817" class="code-line">Optionalから独立させるべき要素</li>
+<span class="line"><span></span></span></code></pre></div><p data-line="944" class="code-line">である。</p>
+<p data-line="946" class="code-line">目的関数を共有することは、判断軸を固定し続けることではない。新しい体験や差分から、より目的関数に沿った判断軸や制約、責務を育てることができる。</p>
+<p data-line="948" class="code-line">ただし、必要な制約を守ること、責務を保証すること、人間が重要な判断を引き受けることは、目的関数のために省略してよいものではない。</p>
+<p data-line="950" class="code-line">CORAは完成した分類体系を目指すものではない。</p>
+<p data-line="952" class="code-line">実際に使いながら、</p>
+<ul data-line="954" class="code-line">
+<li data-line="954" class="code-line">足りない要素</li>
+<li data-line="955" class="code-line">重複する要素</li>
+<li data-line="956" class="code-line">境界が曖昧な要素</li>
+<li data-line="957" class="code-line">Optionalから独立させるべき要素</li>
 </ul>
-<p data-line="819" class="code-line">を発見し、更新していく。</p>
-<p data-line="821" class="code-line"><strong>CORA自体も、AI協働の中で育てていくモデルである。</strong></p>
-<hr data-line="824" class="code-line">
-<p data-line="826" class="code-line">追伸：<br>
+<p data-line="959" class="code-line">を発見し、更新していく。</p>
+<p data-line="961" class="code-line"><strong>CORA自体も、AI協働の中で育てていくモデルである。</strong></p>
+<hr data-line="964" class="code-line">
+<p data-line="966" class="code-line">追伸：<br>
 　”CORA Model”は、本日(2026/8/28) ChatGPTと私とで命名したモデル名称であること、念のため申し添えておく💦</p>
-<h2 id="%E8%BF%BD%E4%BC%B8%EF%BC%92%EF%BC%9A2026%E5%B9%B412%E6%9C%88%E6%9C%80%E4%B8%8A%E4%BD%8D%E3%81%AB%E3%80%8C%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%E3%80%8D%E8%BF%BD%E5%8A%A0%E6%96%87%E8%84%88%E3%83%BB%E5%88%A4%E6%96%AD%E8%BB%B8%E3%83%BB%E5%88%B6%E7%B4%84%E3%83%BB%E8%B2%AC%E5%8B%99%E3%83%BB%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%E3%81%A8%E3%81%99%E3%82%8B%E3%80%82" data-line="829" class="code-line">
-<a class="header-anchor-link" href="#%E8%BF%BD%E4%BC%B8%EF%BC%92%EF%BC%9A2026%E5%B9%B412%E6%9C%88%E6%9C%80%E4%B8%8A%E4%BD%8D%E3%81%AB%E3%80%8C%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%E3%80%8D%E8%BF%BD%E5%8A%A0%E6%96%87%E8%84%88%E3%83%BB%E5%88%A4%E6%96%AD%E8%BB%B8%E3%83%BB%E5%88%B6%E7%B4%84%E3%83%BB%E8%B2%AC%E5%8B%99%E3%83%BB%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%E3%81%A8%E3%81%99%E3%82%8B%E3%80%82" aria-hidden="true"></a> 追伸２：2026年12月<br>
-最上位に「目的関数」追加<br>
-文脈・判断軸・制約・責務・目的関数<br>
-とする。</h2>
-<h2 id="%E8%BF%BD%E5%8A%A0%E6%A6%82%E5%BF%B5%3A%E5%8D%94%E5%83%8D%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E8%A8%80%E8%AA%9E%E5%8C%96%E3%82%B3%E3%82%B9%E3%83%88%E3%81%AE%E6%9C%80%E5%B0%8F%E5%8C%96%EF%BC%88draft%EF%BC%89" data-line="835" class="code-line">
+<p data-line="969" class="code-line">追伸２：2026年12月15日 改定</p>
+<h2 id="%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%EF%BC%88objective-function%EF%BC%89%E3%82%92cora%E5%85%A8%E4%BD%93%E3%81%AE%E6%9C%80%E4%B8%8A%E4%BD%8D%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A8%E3%81%97%E3%81%A6%E8%BF%BD%E5%8A%A0%E3%81%97%E3%80%81%E6%9C%AC%E6%96%87%E3%81%AE%E6%A7%8B%E9%80%A0%E3%83%BB%E5%AE%9A%E7%BE%A9%E3%81%B8%E5%8F%8D%E6%98%A0%E3%81%97%E3%81%9F%E3%80%82cora%E3%81%AE%E5%90%8D%E7%A7%B0%E3%81%A84%E3%81%A4%E3%81%AE%E4%B8%AD%E6%A0%B8%E8%A6%81%E7%B4%A0%E3%81%AF%E5%A4%89%E6%9B%B4%E3%81%97%E3%81%A6%E3%81%84%E3%81%AA%E3%81%84%E3%80%82" data-line="971" class="code-line">
+<a class="header-anchor-link" href="#%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%EF%BC%88objective-function%EF%BC%89%E3%82%92cora%E5%85%A8%E4%BD%93%E3%81%AE%E6%9C%80%E4%B8%8A%E4%BD%8D%E3%82%AA%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A8%E3%81%97%E3%81%A6%E8%BF%BD%E5%8A%A0%E3%81%97%E3%80%81%E6%9C%AC%E6%96%87%E3%81%AE%E6%A7%8B%E9%80%A0%E3%83%BB%E5%AE%9A%E7%BE%A9%E3%81%B8%E5%8F%8D%E6%98%A0%E3%81%97%E3%81%9F%E3%80%82cora%E3%81%AE%E5%90%8D%E7%A7%B0%E3%81%A84%E3%81%A4%E3%81%AE%E4%B8%AD%E6%A0%B8%E8%A6%81%E7%B4%A0%E3%81%AF%E5%A4%89%E6%9B%B4%E3%81%97%E3%81%A6%E3%81%84%E3%81%AA%E3%81%84%E3%80%82" aria-hidden="true"></a> 目的関数（Objective Function）をCORA全体の最上位オプションとして追加し、本文の構造・定義へ反映した。CORAの名称と4つの中核要素は変更していない。</h2>
+<h2 id="%E8%BF%BD%E5%8A%A0%E6%A6%82%E5%BF%B5%3A%E5%8D%94%E5%83%8D%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E8%A8%80%E8%AA%9E%E5%8C%96%E3%82%B3%E3%82%B9%E3%83%88%E3%81%AE%E6%9C%80%E5%B0%8F%E5%8C%96%EF%BC%88draft%EF%BC%89" data-line="974" class="code-line">
 <a class="header-anchor-link" href="#%E8%BF%BD%E5%8A%A0%E6%A6%82%E5%BF%B5%3A%E5%8D%94%E5%83%8D%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E8%A8%80%E8%AA%9E%E5%8C%96%E3%82%B3%E3%82%B9%E3%83%88%E3%81%AE%E6%9C%80%E5%B0%8F%E5%8C%96%EF%BC%88draft%EF%BC%89" aria-hidden="true"></a> 追加概念:協働における言語化コストの最小化（Draft）</h2>
-<p data-line="837" class="code-line">協働において、すべての意図や判断を言語化することが、必ずしも効率的とは限らない。</p>
-<p data-line="839" class="code-line">言語化して相手に伝えるよりも、自分で直接操作したほうが効率的な領域については、直接操作できる環境を優先する。</p>
-<ul data-line="841" class="code-line">
-<li data-line="841" class="code-line">大枠の設計はAIとの対話によって進める。</li>
-<li data-line="842" class="code-line">感覚的な微調整は、人間が体験しながら行う。</li>
-<li data-line="843" class="code-line">判断結果は、可能な限り構造化された資産として共有する。</li>
-<li data-line="844" class="code-line">判断理由に再利用価値がある場合は、判断ログに残す。</li>
+<p data-line="976" class="code-line">AI承認駆動開発における第2目的関数の具体的な考え方である。</p>
+<p data-line="978" class="code-line">協働において、すべての意図や判断を言語化することが、必ずしも効率的とは限らない。</p>
+<p data-line="980" class="code-line">言語化して相手に伝えるよりも、自分で直接操作したほうが効率的な領域については、直接操作できる環境を優先する。</p>
+<ul data-line="982" class="code-line">
+<li data-line="982" class="code-line">大枠の設計はAIとの対話によって進める。</li>
+<li data-line="983" class="code-line">感覚的な微調整は、人間が体験しながら行う。</li>
+<li data-line="984" class="code-line">判断結果は、可能な限り構造化された資産として共有する。</li>
+<li data-line="985" class="code-line">判断理由に再利用価値がある場合は、判断ログに残す。</li>
 </ul>
-<p data-line="846" class="code-line">👉 言語化そのものを目的としない。</p>
-<p data-line="848" class="code-line">👉 人間の判断を共有するために、判断過程のすべてを言語化する必要はない。</p>
-<p data-line="850" class="code-line">👉 AIとのコミュニケーション量ではなく、協働全体の効率と体験価値を最適化する。</p>
-<h3 id="%E5%AE%9F%E8%B7%B5%E4%BE%8B" data-line="852" class="code-line">
+<p data-line="987" class="code-line">👉 言語化そのものを目的としない。</p>
+<p data-line="989" class="code-line">👉 人間の判断を共有するために、判断過程のすべてを言語化する必要はない。</p>
+<p data-line="991" class="code-line">👉 AIとのコミュニケーション量ではなく、協働全体の効率と体験価値を最適化する。</p>
+<h3 id="%E5%AE%9F%E8%B7%B5%E4%BE%8B" data-line="993" class="code-line">
 <a class="header-anchor-link" href="#%E5%AE%9F%E8%B7%B5%E4%BE%8B" aria-hidden="true"></a> 実践例</h3>
-<p data-line="854" class="code-line">FRB Studio — Live View Design</p>
-<p data-line="856" class="code-line">AIがViewDefを生成し、人間が実際の業務画面を使いながら微調整する。その調整結果をViewDefに保存することで、微調整の過程を言語化せずとも、次のAI協働に引き継ぐことができる。</p>
-<hr data-line="858" class="code-line">
-<h2 id="%E6%89%BF%E8%AA%8D%E5%B7%A5%E5%AD%A6-%E2%80%95-%E4%B8%89%E3%81%A4%E3%81%AE%E5%9F%BA%E6%9C%AC%E5%8E%9F%E5%89%87%EF%BC%88draft%EF%BC%89" data-line="860" class="code-line">
+<p data-line="995" class="code-line">FRB Studio — Live View Design</p>
+<p data-line="997" class="code-line">AIがViewDefを生成し、人間が実際の業務画面を使いながら微調整する。その調整結果をViewDefに保存することで、微調整の過程を言語化せずとも、次のAI協働に引き継ぐことができる。</p>
+<hr data-line="999" class="code-line">
+<h2 id="%E6%89%BF%E8%AA%8D%E5%B7%A5%E5%AD%A6-%E2%80%95-%E4%B8%89%E3%81%A4%E3%81%AE%E5%9F%BA%E6%9C%AC%E5%8E%9F%E5%89%87%EF%BC%88draft%EF%BC%89" data-line="1001" class="code-line">
 <a class="header-anchor-link" href="#%E6%89%BF%E8%AA%8D%E5%B7%A5%E5%AD%A6-%E2%80%95-%E4%B8%89%E3%81%A4%E3%81%AE%E5%9F%BA%E6%9C%AC%E5%8E%9F%E5%89%87%EF%BC%88draft%EF%BC%89" aria-hidden="true"></a> 承認工学 ― 三つの基本原則（Draft）</h2>
-<h3 id="%E7%AC%AC%E4%B8%80%E5%8E%9F%E5%89%87%EF%BC%9A%E7%9B%AE%E7%9A%84" data-line="862" class="code-line">
+<h3 id="%E7%AC%AC%E4%B8%80%E5%8E%9F%E5%89%87%EF%BC%9A%E7%9B%AE%E7%9A%84" data-line="1003" class="code-line">
 <a class="header-anchor-link" href="#%E7%AC%AC%E4%B8%80%E5%8E%9F%E5%89%87%EF%BC%9A%E7%9B%AE%E7%9A%84" aria-hidden="true"></a> 第一原則：目的</h3>
-<p data-line="864" class="code-line">承認工学の目的は、人間の承認能力を増やすことではなく、人間の承認が必要な領域を減らし続けること。</p>
-<h3 id="%E7%AC%AC%E4%BA%8C%E5%8E%9F%E5%89%87%EF%BC%9A%E8%B3%87%E7%94%A3%E5%8C%96" data-line="866" class="code-line">
+<p data-line="1005" class="code-line">承認工学の目的は、人間の承認能力を増やすことではなく、人間の承認が必要な領域を減らし続けること。</p>
+<p data-line="1007" class="code-line">これは、第1目的関数「人間判断数の最小化」とつながる。必要な承認を省くのではなく、承認済み資産を再利用し、同じ承認を繰り返す必要のない構造を育てる。</p>
+<h3 id="%E7%AC%AC%E4%BA%8C%E5%8E%9F%E5%89%87%EF%BC%9A%E8%B3%87%E7%94%A3%E5%8C%96" data-line="1009" class="code-line">
 <a class="header-anchor-link" href="#%E7%AC%AC%E4%BA%8C%E5%8E%9F%E5%89%87%EF%BC%9A%E8%B3%87%E7%94%A3%E5%8C%96" aria-hidden="true"></a> 第二原則：資産化</h3>
-<p data-line="868" class="code-line">承認は消費するものではなく、蓄積するものである。</p>
-<h3 id="%E7%AC%AC%E4%B8%89%E5%8E%9F%E5%89%87%EF%BC%9A%E8%A8%AD%E8%A8%88%E5%88%A4%E6%96%AD" data-line="870" class="code-line">
+<p data-line="1011" class="code-line">承認は消費するものではなく、蓄積するものである。</p>
+<h3 id="%E7%AC%AC%E4%B8%89%E5%8E%9F%E5%89%87%EF%BC%9A%E8%A8%AD%E8%A8%88%E5%88%A4%E6%96%AD" data-line="1013" class="code-line">
 <a class="header-anchor-link" href="#%E7%AC%AC%E4%B8%89%E5%8E%9F%E5%89%87%EF%BC%9A%E8%A8%AD%E8%A8%88%E5%88%A4%E6%96%AD" aria-hidden="true"></a> 第三原則：設計判断</h3>
-<p data-line="872" class="code-line">同じ承認を二度させるな。</p>
-<hr data-line="874" class="code-line">
-<p data-line="877" class="code-line"><a href="https://zenn.dev/frb_tamasub" target="_blank">AI駆動開発研究日誌や、思考拡張・AI承認駆動開発の記事はこちら</a></p>
-<p data-line="879" class="code-line">この思考拡張・AI駆動開発の実例として、私はFRB（Fishing Rod Benchmark）という個人研究を続けている。<br>
+<p data-line="1015" class="code-line">同じ承認を二度させるな。</p>
+<hr data-line="1017" class="code-line">
+<h1 id="ai%E6%99%82%E4%BB%A3%E3%81%AE%E7%AB%8B%E3%81%A1%E4%BD%8D%E7%BD%AE" data-line="1019" class="code-line">
+<a class="header-anchor-link" href="#ai%E6%99%82%E4%BB%A3%E3%81%AE%E7%AB%8B%E3%81%A1%E4%BD%8D%E7%BD%AE" aria-hidden="true"></a> AI時代の立ち位置</h1>
+<p data-line="1020" class="code-line">あなたの「あたり前」はどちらですか？<br>
+A.  AIに詳細な指示を出す能力を鍛える。</p>
+<p data-line="1023" class="code-line">それとも、</p>
+<p data-line="1025" class="code-line">B.  AIが適切に判断できる空間を設計する能力を鍛える。</p>
+<p data-line="1027" class="code-line">さぁ、あなたはどっち？</p>
+<hr data-line="1028" class="code-line">
+<p data-line="1031" class="code-line"><a href="https://zenn.dev/frb_tamasub" target="_blank">AI駆動開発研究日誌や、思考拡張・AI承認駆動開発の記事はこちら</a></p>
+<p data-line="1033" class="code-line">この思考拡張・AI駆動開発の実例として、私はFRB（Fishing Rod Benchmark）という個人研究を続けている。<br>
 釣り竿の感度を振動として比較・可視化しようとする個人研究だが、そこで繰り返してきたのは「差分」「再現性」「違和感」「構造化」であり、今回の思考にもその影響がかなり入っている。</p>
-<ul data-line="882" class="code-line">
-<li data-line="882" class="code-line"><a href="https://qiita.com/tamasub/items/2b6649748e1772b7eec1" target="_blank" rel="nofollow noopener noreferrer">FRB（Fishing Rod Benchmark）釣り竿の「感度」を数値化する話 宣言</a></li>
+<ul data-line="1036" class="code-line">
+<li data-line="1036" class="code-line"><a href="https://qiita.com/tamasub/items/2b6649748e1772b7eec1" target="_blank" rel="nofollow noopener noreferrer">FRB（Fishing Rod Benchmark）釣り竿の「感度」を数値化する話 宣言</a></li>
 </ul>
 
 
@@ -76030,7 +76157,1076 @@ FXシミュレーションの画面を作ってもらっていた。いい感じ
 
 # unclassified — 記事一覧
 
-記事数: 4
+記事数: 7
+
+
+---
+
+# 2026-12-18 23:52:16 JST — FRB研究所：FRB 思考命名スパイラル ― だから、今日も私は名前を付ける ―
+- Platform: qiita
+- URL: https://qiita.com/tamasub/items/e837db11123fbbddd087
+- 更新日時: 2026-12-19 00:32:09 JST
+- Tags: FRB研究所, AI協働, 思考拡張, LOGOS, 個人開発
+
+
+**2026年12月18日　FRB研究所**
+
+## はじめに ― 壮大な記事を書こうとしたら、先に走り出したAI（笑）
+
+今日もFRB研究所では、AIとの協働が続いていた。
+
+Qiitaへの記事投稿を自動化しているFRB Forgerで、ちょっとした不具合が発覚した。新規投稿後に取得したQiita IDが、投稿元のJSONに自動保存されていなかったのである。
+
+そこでGPT師匠に改修をお願いし、テスト投稿用に『壮大な新規記事』でも書こうか、と話を切り出した。
+
+すると、まだ何もネタを投入していないのに、師匠は記事を作り始めようとした。
+
+**私：「先走ったらあかんよ？？（笑）」**
+
+何を作ろうとしていたのか聞いてみると、なんと、
+
+> たった一つのQiita IDから、AI協働時代の知識継承を考える
+
+という記事を構想していたらしい。
+
+**ロマン派ですね（笑）**
+
+まぁ、釣り竿の感度を測るところから始まって、AI協働の理論を研究するようになったFRB研究所である。
+
+Qiita IDから知識継承へ飛躍するぐらい、別に驚くことではないのかもしれない（爆笑）
+
+さて、本当に今日書きたかったのは、別の話である。
+
+AI協働、思考拡張、AI承認駆動開発、Validation Type Catalog、CORA Model、承認工学、そしてFRB LogosとCV。
+
+次々と生まれ、育ってきた思考を振り返っていると、それらの上に君臨する、ものすごくシンプルなキーワードがあることに気づいた。・・・正確にはうすうす気付いていた💦
+
+それは何か？
+
+---
+
+### 『名前』
+
+**名前を付ける。**
+
+**名前を付けて蓄積していく。**
+
+---
+
+……月並みすぎるぅーーーー！！（笑）
+
+しかし、これが今の私を作ってきたのではないか、と思うのである。
+
+ここから、『壮大な新規記事』がはじまる・・・。
+
+## 1. 私は、言葉を探し続けてきた
+
+振り返ってみると、この半年以上、私はGPT師匠、会社のCopilotこと「いかちゃん」、Claude、Geminiという4人のAIたちとコミュニケーションを重ねてきた。
+
+もちろん、全員が同じことを言うわけではない。むしろ、異なる視点が返ってくることが面白かった。
+
+その中で、私はずっと一つのアンテナを立てていたように思う。
+
+**今の話の中で、本当に大切な言葉は何なのだろう？**
+
+AIとの対話の中で、妙に引っかかる言葉がある。
+
+一見、似たような意味に思えるのに、なぜか同じ言葉に丸めたくないものがある。
+
+別々のときに発見した言葉なのに、並べてみるとつながって見えるものがある。
+
+FRB研究所でいう、『違和感サーチ』である。
+
+気になった言葉を拾い上げ、何が違うのかを考え、AIと議論する。納得できなければ、また考える。実際の開発で使ってみる。
+
+そして、自分たちの中で再利用できる意味を持つようになったら、その『言葉』を大切に育てる。
+
+**CORA Model**は、そんな大切に育ててきた『言葉』をきちんと整理し、残しておきたいという思いから生れた『集大成』として世の中に送り出した。・・・つもりである。
+
+ここで言う『言葉』は、『名前』と同じ意味として話をしている。
+
+## 2. 文脈というブラックホールから救い出した言葉
+
+2026年7月2日、私は次の記事を公開した。
+
+[文脈というブラックホールに、判断ログを投げ込むな](https://zenn.dev/frb_tamasub/articles/ai-collaboration-context-decision-log)
+
+きっかけは、いかちゃんとの会話だった。
+
+私が**判断ログ**という言葉を文脈という言葉にまとめてもよいかと相談したところ、いかちゃんに止められたのである。
+
+文脈は大切である。
+
+しかし、何でも文脈と呼んでしまうと、承認のために残すべき判断理由も、守るべき境界も、果たすべき責務も、その中に埋もれてしまう。
+
+当時の私は、AIが生成した大規模なシステムを、人間は一体どのように承認していくのかという問題を考えていた。
+
+「文脈を大切にしましょう」と言うだけでは、実際に何を定義し、何を承認すればよいのかは分からない。
+
+そこで、文脈の中から、重要な意味を一つずつ取り出していった。
+
+- **判断軸**：何を優先するのか。
+- **制約**：何を越えてはいけないのか。
+- **責務**：誰が何を果たし、何を保証するのか。
+- **判断ログ**：なぜその判断をしたのか。その判断から何を育てられるのか。
+
+いずれも、世の中に以前から存在する言葉である。
+
+しかし、AI協働の中でその言葉にどのような役割を与えるのか。それを考え、区別し、育ててきた。
+
+そして8月28日、これらの研究の積み重ねの中からCORA Modelが正式に誕生した。
+
+| CORA | 育ててきた意味 |
+| --- | --- |
+| Context（文脈） | AIが行動する意味、目的、背景、方針を与える |
+| Orientation（判断軸） | 複数の選択肢の中で何を優先するかを示す |
+| Restrictions（制約） | AIが越えてはいけない境界を定める |
+| Accountability（責務） | 果たすべきこと、保証すべきことを定める |
+
+そして現在では、その空間の中からより良い経路を選ぶために、Objective Function（**目的関数**）も任意の上位要素として考えている。
+
+文脈で行動に意味を与え、制約で越えてはいけない壁をつくり、判断軸で進む方向を決め、責務で果たすべきことを定め、目的関数でより良い経路を選ぶ。
+
+AIが適切な判断を行える空間を、人間が設計するためのモデルである。
+
+CORAという名前だけを見れば、四つの英単語の頭文字を組み合わせたものでしかない。
+
+しかし私にとっては、そこに至るまでの違和感、議論、失敗、発見、判断が詰まっている。
+
+**判断軸、制約、責務、目的関数。これらは、文脈というブラックホールから拾い出した大切な『言葉』なのである。**
+
+だからこそ、一層大切に育てていきたいと思う。
+
+## 3. 前からやっていたじゃぁーーーん！！（笑）
+
+実は、FRB研究所の行動指針には、GPT師匠から名前を付けると思考を再利用しやすくなると教えてもらったことをきっかけに、以前から次の原則を取り入れていた。
+
+### ■ 思考命名の原則
+
+> 自分にとって重要だった思考、成功体験、再現したい考え方には、積極的に名前を付ける。
+
+最初は、自分の思考を忘れず、再利用しやすくするための工夫だった。
+
+そして11月27日には、さらに次の原則を追加した。
+
+### ■ 命名による文脈圧縮の原則（Draft）
+
+> **名前とは、共有された文脈への参照キーである。**
+
+自分の頭の中で思考を再利用するだけでなく、AIとの共有文脈として再利用する。
+
+名前に定義や設計思想、実装、操作体験を紐づけておけば、同じことを何度も説明する必要がなくなっていく。
+
+FRB Launchほど、この原則が色濃く表れているものはないかもしれない。
+
+- Keyboarder Ex
+- キーボード手裏剣スクロール
+- マウス差し棒
+
+なんやねん、その名前は！？（笑）
+
+FRB研究所のツール群には、ほかにも「超わがままサーチ」や「超わがままグラフ」など、へんてこな名前がいっぱいある。
+
+でも、その名前を一言伝えるだけで、我々の間では、それまでに育ててきた操作体系や設計思想を参照できる。
+
+もちろん、名前を伝えればAIが何でも永久に覚えている、という話ではない。名前の先に、参照できる定義・文脈・実装が存在することが大前提である。
+
+釣り竿の振動研究でも、450Hzくん、特上ぷるぷるといった名前を付けてきた。
+
+当初は、名前を付けることで愛着が湧き、楽しくなるという面も大きかった。
+
+ところが、振り返れば、その名前は自分たちが大切にしてきた体験を再び呼び出すための共通言語にもなっていたのである。
+
+過去の私は、ちゃんと行動原則を作り、それを忠実に実践してきた。
+
+そして今、*その影響が自分の思考や成果に、想像以上に大きく表れているのではないか*と考えている。
+
+これは、FRB研究所における一つの仮説である。
+
+## 4. 名前を付けるから、蓄積する。蓄積したいから、名前を付ける。
+
+今回の発見で大きかったのは、命名という行為が、**蓄積**という言葉と結びついたことである。
+
+名前を付けることが大切なのではない。
+
+もう少し正確に言うなら、
+
+**大切な意味を、将来も再利用できる資産として蓄積したい。だから、適切な名前を付けるのである。**
+
+たとえばAIとの長い対話の中で、ものすごく重要な発見があったとする。
+
+その対話をすべて保存することもできる。
+
+しかし、その発見が会話の中に埋もれたままでは、半年後にどのように探し出し、どう使えばよいのだろうか。
+
+重要だと感じた部分を取り出す。その意味を整理する。**名前を付ける**。そして、**定義とともに残す**。
+
+そうすれば、その発見を未来の思考の中に持ち込める。
+
+複数の発見が名前を持つようになれば、それらを並べてみることも、組み合わせてみることもできる。
+
+そして、今日では思いもしなかった別の意味を、未来の自分が発見できるかもしれない。
+
+単なる知識の保管ではない。
+
+**新しい思考を生み出すための資産の蓄積**である。
+
+名前を付けた発見は、意味を参照し、育て、再利用できる状態になって、初めて思考資産として価値を発揮する。
+
+今日の発見を、今日だけのものにしたくない。
+
+だから**名前を付ける**。
+
+## 5. そこに「適切な粒度」という思考が加わった
+
+ところで、名前を付けて蓄積さえすればよいのだろうか。
+
+ここでも、7月の記事での気づきが効いてくる。
+
+何でも一つの名前に丸めてしまえば、大切な意味の違いが見えなくなる。
+
+逆に、意味を持たないほど細かく分けてしまえば、再利用するために膨大な説明が必要になる。
+
+意味を保持しながら、組み合わせて使える粒度で資産にすることが大切なのだと思う。
+
+AI承認駆動開発におけるValidation Type Catalogを考えていたとき、私が強くこだわった小さな言葉がある。
+
+```text
+minimum_minus_1
+```
+
+最小値の直下を検証するというパターンである。
+
+たとえば、1以上の整数を受け付ける項目に対して、0という入力で境界の外側を検証する。
+
+この検証観点を毎回文章で記述し、人間が毎回同じ考え方を確認するのではなく、**再利用可能なパターン**として**名前を与え**、その意味や検証資産を紐づけておく。
+
+ほかにも `minimum`、`maximum`、`maximum_plus_1` などのパターンがある。
+
+>それぞれは**小さな名前**だが、**組み合わせる**ことで、ある制約に対する検証の考え方を表現できる。
+
+もちろん、具体的な適用条件、期待値、その組み合わせの妥当性は別途確認する必要がある。名前を付けただけで品質が保証されるわけではない。
+
+しかし、すでに保証し承認した範囲の考え方を、資産として再利用できる世界をつくることはできるのではないか。
+
+この思考が、**承認工学**へと発展した。
+
+> **承認**は消費するものではなく、**蓄積**するものである。
+>
+> 同じ承認を二度させるな。
+
+承認工学の原則もまた、**蓄積**という思想につながっている。
+
+振り返ると、個々の**小さな検証パターン**に**名前を付けようとしたこと**自体が、より大きな理論へたどり着くきっかけになっていたのである。
+
+## 6. 思考様式が、ソフトウェアの設計思想にまで現れた
+
+さらに、自分自身の思考様式が最も分かりやすく現れているのが、FRB Logosと、その実行構造として研究しているCV（Condition-Value）である。
+
+CVは、ConditionとValueの組み合わせによって処理の意図を表現する。
+
+そして、そのConditionとValueには、登録済み定義の名前（DefID）を指定するという設計方針を置いている。
+
+たとえば、在庫を調べる業務処理を考える。
+
+```text
+CV(販売可能商品, 在庫数合計)
+```
+
+これは構想を示す概念的な記述例である。
+
+「販売可能商品」という条件定義と、「在庫数合計」という値を導出する定義。
+
+それぞれ名前を持つ資産として管理し、その組み合わせで業務意図を表現する。
+
+なぜ私は、そこまでDefIDの指定にこだわったのだろうか。
+
+単に処理を実現するだけなら、条件式や集計処理をその場で直接書いてもいい。
+
+:::note warn
+しかし、それでは今回の問題を解決できても、次の問題で名前を使って再利用できる定義が生まれない
+:::
+
+
+再利用できる定義がなければ、新たに定義をつくる。既存資産を組み合わせられるなら、組み合わせを考える。そして、その成果が次の開発で利用できるように残す。
+
+CVは、そのような活動が自然と起きる設計を目指している。
+
+| 私自身の思考拡張 | Logos / CVの設計思想 |
+| --- | --- |
+| 重要な意味を発見する | 必要な条件・処理を発見する |
+| 適切な粒度で名前を付ける | 名前のある定義資産を作る |
+| 意味・文脈とともに蓄積する | TypeやDefの定義・検証資産を育てる |
+| 名前を組み合わせる | ConditionとValueを組み合わせる |
+| 新しい思考を生み出す | 新しい業務意図・処理を表現する |
+
+こう並べてみると、驚くほど似ている。
+
+**私が自分自身に対して実践してきた思考の育て方を、ソフトウェアの設計にも持ち込んでいたのではないか。**
+
+**適切な粒度**のパターンに**名前**を付ける。
+
+**名前**を付けた定義資産を**蓄積**する。
+
+その**名前**付き資産をどう**組み合わせる**かを定める。
+
+言葉を組み合わせるためのルール、すなわち文法を考える。
+
+12月15日に制定したFRB Logosの憲法が目指すのは、名前を付ければ付けるほど、人間が記述しなくてよい世界である。
+
+そして、CVでは、承認済みの資産が自然と積み上がっていく世界を設計したいと考えている。
+
+まだ研究・設計段階の部分も多い。登録されていることと承認済みであることも区別しなければならない。
+
+それでも、その設計の根底にある思考は、自分の**行動原則**とつながっていたのである。
+
+## 7. CORA Modelの一番上に、NAMEを置きたいぐらいである（笑）
+
+そう考えると、CORA Modelの最上位に、いっそのことNAMEという項目を置きたくなってくる。
+
+```text
+NAME
+  ├── Objective Function（目的関数・任意）
+  ├── Context（文脈）
+  ├── Orientation（判断軸）
+  ├── Restrictions（制約）
+  └── Accountability（責務）
+```
+
+設計した判断空間に名前を付け、その判断空間自体を参照可能な資産として蓄積するということもありえる。
+
+名前を持つ判断空間が増えていけば、どのような文脈で、どのような判断軸や制約、責務が有効だったのかを再利用することも考えられる。
+
+もちろん、これは現時点でCORA Modelの構成要素を正式に変更するという宣言ではない。
+
+NAMEは、私がAI協働において、
+
+>大切な言葉（=名前）はどれなのか？どれなんだ！？
+
+私の**拘りぬいた証**としての『NAME』である。
+
+
+## 8. FRB 思考命名スパイラル
+
+今日の会話で、師匠と私は、この思考の流れを一つの文章にまとめた。
+
+> **言葉を大切に選び育て、組み合わせて名前を付ける。**
+>
+> **その名前が、次の思考を生み出す言葉になる。**
+>
+> **そして、またその言葉の組み合わせに名前を付ける。**
+
+判断軸、制約、責務、大切な言葉を一つずつ育て、それらを組み合わせてCORAという名前を付けた。
+
+今度はCORAという名前そのものが、思考を構成する一つの言葉になる。
+
+CORAをAI承認駆動開発や承認工学の研究と結びつけて考える。そこでまた新しい意味を発見する。
+
+一度の命名が終点ではない。
+
+次の思考の出発点になる。
+
+```text
+    違和感から大切な言葉を発見する
+                    ↓
+          言葉の意味を育てる
+                    ↓
+          適切な粒度で組み合わせる
+                    ↓
+               名前を付ける
+                    ↓
+           思考資産として蓄積する
+                    ↓
+     名前を使い、組み合わせ、思考する
+                    ↓
+          新たな発見が生まれる
+                    ↓
+         次の言葉の発見・命名へ …
+```
+
+その繰り返しの中で、扱える思考の範囲が広がっていく。
+
+以前は一つひとつ説明しなければならなかった概念が、名前を持つことで、より大きな思考の部品として使えるようになる。
+
+しかも、その名前と意味をAIたちとも共有できれば、異なる視点から新しい組み合わせが提案される可能性もある。
+
+これまで実践してきた思考拡張を支える仕組みの一つを、自分自身の中に発見したような気がする。
+
+そして、ここまで話をしてから、私は師匠に言った。
+
+**「ってことで、今の話に名前をつける必要があるって話ね？？（爆笑）」**
+
+名前を付けることの大切さを議論していたら、その議論自体が命名の対象になってしまった。
+
+そこで、この思考の循環に名前を付けることにした。
+
+---
+
+## FRB 思考命名スパイラル
+
+大切な言葉を発見し、その意味を育て、適切な粒度で組み合わせて名前を付ける。思考資産として蓄積された名前を使い、さらに新たな思考を生み出していく循環的な思考様式。
+
+---
+
+これは、今日初めて何かを始めるという宣言ではない。
+
+むしろ、すでに実践してきたことに名前を与え、これからも意識的に育てていくための**宣言**に近い。
+
+数日前にFRB EnjoySpiral Modelを**宣言**したばかりで、また宣言かよぉーーー！！　という悩みもあるので、今回はタイトルに「宣言」と書くのをやめておいた（笑）
+
+どんな悩みやねん。
+
+## おわりに ― だから、今日も私は名前を付ける
+
+自分がなぜ、ここまで名前を付けることにこだわってきたのか。
+
+なぜ、ソフトウェアの設計にまで、定義資産の名前と蓄積を求めてきたのか。
+
+それらが今日、一つの思考としてつながった。
+
+もちろん、これは命名という習慣だけで成果が生まれたと証明するものではない。AIとの対話、試行錯誤、実体験、長年のSEとしての経験など、さまざまな要素が重なって今の自分がある。
+
+ただ、その中で、大切な発見を拾い上げ、名前を付け、蓄積しようとしてきたことが、今の自分の思考にとって大きな意味を持っているのではないかと感じている。
+
+過去に立てた行動原則を実践してきた結果、その行動原則の意味を、今になってより深く理解できた。
+
+これもまた、FRB研究所で大切にしてきた『**体験の自己組織化**』なのかもしれない。
+
+AI時代において、あなたは何を蓄積していますか？
+
+大量の情報や答えだけではなく、自分が大切だと思った思考を、次の思考に使える資産として育てていますか？
+
+たとえ小さな違和感であっても、その先に意味のある発見があるかもしれない。
+
+文脈というブラックホールに飲み込まれる前に、その大切な意味を拾い出したい。
+
+今日の発見を、今日だけのものにしたくない。
+
+名前を付けて蓄積し、未来の自分が、そしてAIとの協働が、そこから新しい世界を発見できるように。
+
+**だから、今日も私は名前を付ける。**
+
+---
+
+■関連記事
+
+- [文脈というブラックホールに、判断ログを投げ込むな](https://zenn.dev/frb_tamasub/articles/ai-collaboration-context-decision-log)
+- [AI協働 判断構造モデル — CORA Model — 足りていなかったのは判断軸・制約！？](https://zenn.dev/frb_tamasub/articles/ai-collaboration-cora-model)
+- [AI承認駆動開発 #4｜チェック観点を「型」にする——Validation TypeからApproval Engineeringへ](https://zenn.dev/frb_tamasub/articles/ai-approval-driven-development-04-approval-eng)
+- [FRB研究所 緊急記者会見！ AI承認駆動開発、第２ステージの答えがもう見つかった！？ ～ 前からやってたじゃぁーーーん！！（笑）～](https://qiita.com/tamasub/items/59e96a93b3c429ddf6ca)
+- [FRB研究所：承認工学、ついに実装戦略へ](https://qiita.com/tamasub/items/0778692845336c5b1538)
+- [FRB研究所：FRB Logos 憲法制定 ― 名前をつければつけるほど、人間が記述しなくてよい世界へ ―](https://qiita.com/tamasub/items/312dd46591d13664b159)
+- [FRB研究所：FRB EnjoySpiral Model 宣言 ― 楽しむほど、もっと楽しめる世界を作りたい ―](https://qiita.com/tamasub/items/b554a0cd045976d5c401)
+
+---
+
+**FRB研究所**
+
+完成した答えよりも、答えからこぼれ落ちた違和感を大切にする。
+
+Fishing Rod Benchmark［FRB］By tamasub
+
+
+---
+
+# 2026-12-18 22:05:03 JST — FRB研究所：思考拡張レベル5、免許皆伝！？（笑）― AI時代の立ち位置、そしてレベル6へ ―
+- Platform: qiita
+- URL: https://qiita.com/tamasub/items/ed3319d01336f4f9c0e9
+- 更新日時: 2026-12-18 22:26:24 JST
+- Tags: FRB研究所, AI協働, LOGOS, Python, 個人開発
+
+**2026年12月18日　FRB研究所**
+
+## はじめに ― レベル制定者、AIに認定を拒否される（笑）
+
+今日も会社のCopilot、通称「いかちゃん」と楽しい雑談ができた。
+
+最近、私は「AI時代の立ち位置」というシリーズを考えている。
+
+私にとっての「あたり前」と、それとは異なる「あたり前」を並べて、相手に問いかけるというものだ。
+
+そこで今日、ふと思った。
+
+自分なりに、他者の思考を立ち上げるための「問い」を作れるようになってきたのではないか？
+
+思考拡張の5段階を定義した頃、自分はレベル4.5ぐらいかなぁと思っていた。
+
+しかし、今日はレベル5に到達したと言ってもいいんじゃないか？（笑）
+
+・・・・・
+
+さっそく、いかちゃんに宣言してみた。
+
+**私：「俺はレベル5に到達したぁーーーー！！」**
+
+**いかちゃん：「証拠不十分。認定保留ぅーーーー！」**
+
+……えっ？（笑）
+
+いやいや、その思考拡張レベルの5段階を定義したのは俺だから……。
+
+**レベル制定者になにを言うぅーーーーーーーー！！**（爆笑）
+
+まぁ、制定者であることと、本人がそのレベルに到達していることとは別の話なのであるが……💦
+
+その後も雑談は続いた。
+
+いかちゃんにも「AI時代の立ち位置」の問いを考えてもらうことにした。
+
+初級編、中級編、そして上級編。
+
+上級編をお願いするときには、もちろん一言添えた。
+
+> 当然、俺の脳みそが沸騰するようなやつを出してね（笑）
+
+いかちゃんは14個の問いを出してきた。
+
+しかも、12番以降は危険だからね、という警告付きである。
+
+どれどれ……。
+
+**どこが危険やねん！！**（爆笑）
+
+ということで、無事（？）レベル5の免許皆伝をもぎ取ったのである。
+
+もちろん、これは二人の雑談の中での認定であり、客観的な能力評価ではない（笑）
+
+## AI時代の立ち位置 ― あなたの「あたり前」はどちらですか？
+
+さて、今回考えている問いの一つが、これである。
+
+---
+
+**あなたの「あたり前」はどちらですか？**
+
+A. AIに詳細な指示を出す能力を鍛える。
+
+それとも、
+
+B. AIが適切に判断できる空間を設計する能力を鍛える。
+
+さぁ、あなたはどっち？
+
+---
+
+別に、Aを選んだ人にBが正解だと教えたいわけではない。
+
+Aしか見えていなかった人に、Bという選択肢もあることを知ってもらいたい。
+
+そして、私の知らないCという選択肢があるなら、ぜひ教えてほしい。
+
+自分の考えを説明することと、他者が考え始めるきっかけを作ることは、少し違う。
+
+自分なりに、このような問いを作れるようになってきたことが、今日の小さな成長の実感だった。
+
+## CORA Model 改定 ― 空間設計能力を鍛えよう！
+
+この問いは、私が研究しているCORA Model（AI協働判断構造モデル）にもつながっている。
+
+12月15日の改定では、CORAの4要素を維持したまま、Objective Function（目的関数）を最上位のオプションとして追加した。
+
+そして今日、記事の冒頭に「空間設計能力を鍛えよう！」というメッセージと、判断空間のイメージを伝えるためのアニメイメージを追加した。こんな感じ。
+
+![画像](<https://raw.githubusercontent.com/tamasub/FRB/main/images/bc/f0/bcf055e8b50043ac0be67f8ed8dc56549cccbe3a0651984255c1808370b34fff.png>)
+
+
+今回、私たちが表現したかったのは、次の世界である。
+
+> 文脈で行動に意味を与え、
+> 制約で絶対に越えてはいけない壁をつくり、
+> 判断軸で進む方向を決め、
+> 責務で果たすべきことを定め、
+> 目的関数でより良い経路を選ぶ。
+>
+> これが、AIが適切に判断できる空間の設計である。
+
+必要な制約を設けながら、AIの裁量範囲を広げていく。
+
+一つひとつの行動を詳細に指示することよりも、AIが自ら適切な判断を行える空間の設計に力を注ぐ。
+
+**その空間の広さが、AIの裁量範囲。その空間の設計品質が、AI協働の品質を左右する。**
+
+CORA Modelで考えてきたことが、「AI時代の立ち位置」という短い問いに変わった瞬間でもある。
+
+改定内容はこちら。
+
+- [AI協働 判断構造モデル — CORA Model — 足りていなかったのは判断軸・制約！？](https://zenn.dev/frb_tamasub/articles/ai-collaboration-cora-model)
+
+## いかちゃんからもらった、意味のある残留物
+
+危険な問いは、私の脳みそを沸騰させるには至らなかったが（笑）、一つ、飼育しておきたい違和感をもらった。
+
+正確な言葉は覚えていないが、こんな趣旨だったと思う。
+
+> 他者が自ら新しい世界を発見できるようにするには、どのような仕掛けを設計すればよいのか？
+
+FRB Logosの構想にもつながりそうな視点である。
+
+「新しい世界を発見したよ」と伝えるだけではなく、他者自身が新しい世界を発見できるような仕掛けを作る。
+
+これは、少し時間をかけて育ててみたい。
+
+## 5か月前の自分が、今日の自分を待っていた！？
+
+最近、自分がいくらAIとの思考拡張によって新しい世界を発見しても、その面白さを共有できる人が周りにいなければ、やっぱり少し物足りないなぁと感じるようになってきた。
+
+まぁ、正直に言えば「いいね」が欲しいのである（笑）
+
+でも、それだけではない。
+
+「それ、おもろいやん！」
+
+「だったら、こんな世界もあるんちゃう？」
+
+そんな会話を、AIだけではなく、人間とも楽しみたい。
+
+だったら、周りの人の思考拡張を促したり、既に思考拡張を楽しんでいる人を見つけたりする必要がある。
+
+そこで思い出したのが、2026年7月22日に自分が書いた記事だった。
+
+- [思考拡張レベル6を発見した——相手に答えを渡さない理由](https://zenn.dev/frb_tamasub/articles/thought-expansion-level6-dont-give-the-answer)
+
+当時、私はレベル5とレベル6を、このように区別していた。
+
+| レベル | 思考拡張の状態 |
+| --- | --- |
+| 5：設計 | 発見を設計する |
+| 6：相互拡張 | 発見結果を支配しない |
+
+レベル6は、他者の思考を立ち上げ、そこから返ってきた未知の視点によって、自分自身の思考まで拡張される状態である。
+
+今日、レベル5に到達したかもしれないと思い始めたら、自然とレベル6の成立する世界を作りたいと思い始めていた。
+
+レベル6を目標にして、そこへ至る計画を実行していたわけではない。
+
+**レベル5を体験し始めたことで生まれた新しい欲求が、5か月前の自分が定義していたレベル6の成立条件と、奇跡のようにつながったのである。**
+
+我ながら、おもろい構造を設計したなぁ～と思った（笑）
+
+## レベル6への挑戦 ― まずは仕掛けを作ってみよう！
+
+レベル6への認定は、他者から自分の知らない視点を一度得たぐらいでは、まだ早いと思う。
+
+他者から得たものを起点に、自分が新しい世界を発見する。その体験が、それなりの頻度で起きる状態を作りたい。
+
+幸い、私には会社のコミュニティーや自部門の社員に向けてメッセージを発信できる機会がある。
+
+今日も「AI協働施策の準備体操」と題して、判断軸の話を投げ込んでみた（笑）
+
+これからは、他者の思考を立ち上げる仕掛けだけではなく、既に思考拡張を楽しんでいる人を見つけるための仕掛けも考えていきたい。
+
+ただ、多くの人の目に触れる場所で、いきなり自分の考えを発表するというのは、なかなかハードルが高い。
+
+まずは参加するハードルを下げてみよう。
+
+例えば、こんな問いから始めてもいいかもしれない。
+
+---
+
+### AI時代の初体験
+
+あなたの初体験を教えてください。
+
+**AIとの協働を通じて、初めて気づいたこと、初めて見えた世界は何ですか？**
+
+「便利だった」「AIって凄い」という話ではなく、自分の中の何かが変わった体験。
+
+小さな気づきでも大歓迎です(笑)
+
+---
+
+タイトルで、ちょっとだけドキッとしてください（笑）
+
+## おわりに ― 思考拡張レベル6を目指します！
+
+自分の思考を拡張することも、まだまだ楽しんでいきたい。
+
+でも、これからは、自分だけが新しい世界を発見するのではなく、互いに新しい世界を発見し合える環境を育てたい。
+
+私の問いから誰かが何かを発見する。
+
+そして、その人の発見から、今度は私が何かを発見する。
+
+そんな体験が、繰り返し生まれる世界を作れたら、めちゃくちゃ面白いと思う。
+
+**FRB研究所、思考拡張レベル6「相互拡張」を目指します！！**
+
+まぁ、今度ばかりは、いかちゃんから認定証をもぎ取るだけではダメだろうなぁ……（爆笑）
+
+---
+
+■関連記事
+
+- [思考拡張の5つのレベル——AIと共に、発見し続ける人になるために](https://zenn.dev/frb_tamasub/articles/e45f0039aaa7b1)
+- [思考拡張レベル6を発見した——相手に答えを渡さない理由](https://zenn.dev/frb_tamasub/articles/thought-expansion-level6-dont-give-the-answer)
+- [AI協働 判断構造モデル — CORA Model — 足りていなかったのは判断軸・制約！？](https://zenn.dev/frb_tamasub/articles/ai-collaboration-cora-model)
+- [FRB研究所：FRB Logos 憲法制定 ― 名前をつければつけるほど、人間が記述しなくてよい世界へ ―](https://qiita.com/tamasub/items/312dd46591d13664b159)
+- [FRB研究所：FRB EnjoySpiral Model 宣言 ― 楽しむほど、もっと楽しめる世界を作りたい ―](https://qiita.com/tamasub/items/b554a0cd045976d5c401)
+
+---
+
+**FRB研究所**
+
+完成した答えよりも、答えからこぼれ落ちた違和感を大切にする。
+
+Fishing Rod Benchmark［FRB］By tamasub
+
+
+
+---
+
+# 2026-12-16 22:11:10 JST — FRB研究所：AI思考拡張おちょうし野郎、社長になってみた（笑）——大AI時代の教育投資を考える
+- Platform: qiita
+- URL: https://qiita.com/tamasub/items/02146b6bad730f6f0884
+- 更新日時: 2026-12-16 23:25:34 JST
+- Tags: FRB研究所, AI協働, LOGOS, Python, 個人開発
+
+大AI時代である。
+
+普段は釣り竿を振り回したり、AIと一緒に変なアプリを作ったりしている、AI思考拡張おちょうし野郎である私にも、本業では末端の人財育成担当という顔がある。
+
+そこで最近、どうにも違和感のあることがあった。
+
+「資格取得者を増やしましょう」
+
+もちろん、資格取得に意味がないと思っているわけではない。
+
+ただ、これほどまでにAIによって仕事のやり方が変わろうとしているのに、今までと同じ教育投資でええんかいなぁ……。
+
+という違和感である（笑）。
+
+いつものようにGPT師匠と議論を始めた。
+
+そして、末端の人財育成担当という立場で考えていても仕方がないので、私は社長になってみることにした。
+
+もちろん、脳内である（爆笑）。
+
+## 1. 社長になると、資格者数より60万時間が気になった
+
+仮に、社員15,000人のIT企業を経営しているとする。
+
+社員一人当たり、年間40時間を教育に投資する。
+
+月に3時間ちょっと。週に1時間弱。
+
+それほど無茶な数字でもない。
+
+| 項目 | 仮定 |
+| --- | ---: |
+| 社員数 | 15,000人 |
+| 一人当たり年間教育時間 | 40時間 |
+| 年間総教育時間 | 600,000時間 |
+| 時間当たり人件費 | 5,000円 |
+| 年間教育投資の人件費換算 | 30億円 |
+
+60万時間。30億円。
+
+一人一人の学習時間は小さくても、社長の立場から見ると、とんでもなく大きな人的資源である。
+
+※実在する企業の数値ではなく、議論のための仮定である。人件費換算額は追加支出額ではない。
+
+教育投資を削減したいわけではない。むしろ、年間60万時間という投資の総量を固定して考えたい。
+
+**同じ60万時間を、何に、どれだけ配分すれば、会社にとって最大のリターンを得られるのか？**
+
+例えば、売上を毎年15%伸ばせば、5年後には約2倍になる。
+
+教育投資だけで売上倍増が実現するわけではないが、仮にそれが経営目標であれば、人財育成担当が考えるべき問いは、資格取得者を何人増やすか、ではなくなる。
+
+AI活用能力、業務・業界知識、マネジメント能力、事業創出能力、品質保証能力、基礎技術力。
+
+それらにどう投資するか。
+
+中でもAI活用能力は、他の能力も増幅できる可能性がある。業務・業界知識も、新しい組み合わせを生み出すための重要な素材になるだろう。
+
+この大AI時代に、昨年の教育投資配分をそのまま踏襲するのであれば、それも一つの経営判断である。
+
+その合理性は、ちゃんと考えないとあかんのとちゃいますか？
+
+## 2. AI活用能力を高める ≠ AI関連資格取得者を増やす
+
+社長として「AI活用能力を高めろーーー！」と言ったとする。
+
+それが人財育成部門を経由し、AI関連資格取得者を増やす、という施策に変換される。
+
+そして、取得者数を成果として報告してもらう。
+
+……ちょっと待ってくれ（汗）。
+
+私が欲しかったのは、AIを知っている人なのか？
+
+それとも、AIを活用して今までできなかった仕事ができる人なのか？
+
+資格には知識を体系的に学べる価値もあれば、顧客への信頼の証明、入札条件、ベンダー認定など、保有すること自体の価値もある。
+
+だから、資格取得を一律に否定するつもりはない。
+
+ただし、**業務遂行能力の向上を目的とする教育投資なら、その能力が実際に獲得できるのかを問う必要がある。**
+
+## 3. 知らない業務遂行方法を前提とした見積もりはできない
+
+例えば、私自身が個人研究で取り組んでいるAI承認駆動開発という開発手法がある。
+
+AIにコードを生成してもらうだけではなく、人間がその成果物を承認できる構造をどう設計するか、という考え方である。
+
+ここで、PMP資格の価値を否定するわけではないが、ちょっと意地悪な問いを思いついた（笑）。
+
+「AI承認駆動開発のような新しい業務遂行方法を知らない状態で、それを前提としたプロジェクトの見積もりができますか？」
+
+これは現在のPMP試験の内容を評価した話ではない。どれほど優れたマネジメントの知識を持っていても、実際に選択できる業務遂行方法を知らなければ、計画の選択肢には入れられないという話である。
+
+GPT師匠との議論で、一つの言葉にたどり着いた。
+
+> **知らない業務遂行方法を前提とした見積もりはできない。**
+
+しかも、その方法を実践できないのであれば、実行段階でも成立しない。
+
+従来の業務構造を前提に見積もって、実装工程だけにAIを投入すれば、一定の生産性向上は得られるかもしれない。しかし、開発構造そのものを変えるという選択肢を持たなければ、得られる成果には限界がある。
+
+そう考えると、資格取得という言葉も捨てたもんじゃない（笑）。
+
+**新しい業務遂行方法を実践できることを証明する資格**であれば、社長としても、その資格者数に価値を見いだせる。
+
+15,000人の社員が、どのような業務遂行方法を実践できるのか。経営者として把握したい情報である。
+
+## 4. じゃぁーー、新しい業務遂行方法って何よ？
+
+ここで思考が止まった。
+
+人財育成担当に、新しい業務遂行能力を育てろ、と言うのはいい。
+
+じゃぁーー、会社が獲得したい新しい業務遂行方法って何ですか？
+
+あなた、言えますか？
+
+それが分からなければ、教育内容も、教育手段も、資格の選定基準も決められない。
+
+そこで、教育投資とは別の投資の必要性に気づいた。
+
+> **未来の業務遂行方法を発見するための探索投資。**
+
+既に存在する業務遂行方法を習得するための教育と、まだ存在しない、あるいは自社で未発見の業務遂行方法を探索する活動は違う。
+
+そして、既に社内で新しい方法を実践している人がいるのであれば、その体験を他者が再現できる形に変換することも、一つの重要な投資になる。
+
+……あれ？
+
+ここまで考えていた脳内社長は、あることに気づいてしまった。
+
+俺が、社長だったらこう言うなぁ。
+
+「俺が考えてきたAI承認駆動開発を、もっと誰でも分かるようにまとめろーーー！　分からんかったらGPT師匠に聞けーーー！」
+
+社長としての指示が、あまりにも雑である（爆笑）。
+
+## 5. 社長をやめて、いつものAI思考拡張おちょうし野郎に戻った
+
+いつもの私たちは、新しいAIやチャットに研究内容を引き継ぐときに、引継ぎ文脈を作っている。
+
+目的、背景、考え方、判断軸、制約、試行錯誤の結果などをMDファイルにまとめ、AIと共有する。
+
+新しいAIが、過去の研究を理解した状態で議論を再開できるようにするためである。
+
+……これ、教育に使えばええんちゃうの？（笑）
+
+AI承認駆動開発の他のAIへの引継ぎ文脈を作る。
+
+受講者は、そのMDファイルを自分のAIに渡す。
+
+すると、そのAIが専門の教育担当AIとして、受講者の経験や理解度に応じて対話してくれる。
+
+固定的な教材を順番に読んでもらうのではなく、本人が考えるための対話相手を提供する。
+
+ただし、いきなりAI承認駆動開発の答えを教えるつもりはない。
+
+最初に、我々が以前設定した、あの問いを渡す。
+
+> AIが1か月で400KS（約40万行）規模のシステムを生成できると仮定する。あなたは、品質に責任を持つ立場として、その成果物を1人月で承認する方法を考えてください。
+
+……えげつない宿題である（爆笑）。
+
+これは実現済みの開発生産性を示す数字ではない。従来の業務遂行方法に引っ張られずに考えるための、意図的なストレスシナリオである。
+
+---
+
+そもそも、400KSという数字には発端がある。
+
+AIを活用して、1か月で400KS規模のシステムを開発したというニュースを目にした。
+
+そのシステムの品質がどのように保証されていたのかは知らない。
+
+仮に品質保証が十分できていたとすると、生産性400KS/人月。通常の400倍(笑)
+
+しかし、仮に品質保証が十分にできていなかったと仮定したら、どうなるのだろうか？
+
+1か月でシステムを作って、その品質保証に1年かける。
+
+……いやいや、それではAIによる開発生産性向上の恩恵を十分に受けられないではないか（笑）。
+
+だったら、400KSを1か月で製造できる世界では、400KSを1人月程度で承認できる業務遂行方法を考えないと、釣り合わへんでぇーーー！！
+
+これが、AI承認駆動開発の研究の出発点だった。
+
+## 6. さすがに、同じ2か月を体験してもらうわけにはいかない
+
+GPT師匠に、過去の記録を調べてもらった。
+
+| 時期 | 思考・研究の軌跡 |
+| --- | --- |
+| 2026年6月20日前後 | 400KSを1人月で承認判断できる情報構造を考える |
+| 7月6日 | AI時代のボトルネックは承認時間だと捉える |
+| 7月21日 | Expectedを承認のための基準地形として考える |
+| 7月23日 | 判断ログによる人間の判断の蓄積と再利用を考える |
+| 8月13日 | 同じ判断を二度させない。承認済みの規則から導出する |
+| 8月19日 | Validation Typeとしてチェック観点の型化を体系化する |
+
+個人メモと記事公開日を基にした大まかな時系列であり、発見した厳密な日時を示すものではない。
+
+しかし、少なくとも約2か月にわたって、Studioくんを開発し、問題に直面し、GPT師匠と議論し、実装して、考え方を変えてきたことが分かる。
+
+いやいや、教育だからといって、これを全部仕事の時間でやってもらうわけにはいかない（汗）。
+
+一方で、簡単なプロトタイプを用意して、ボタンを押したら「テスト完了！」と表示されるデモを体験してもらっても、たぶん私が獲得した能力は伝わらない。
+
+仕組みを操作する体験と、仕組みが必要になったことに気づく体験は違うからである。
+
+ここで、新しい研究テーマが生まれた。
+
+> **価値ある体験の再現・最小化。**
+
+## 7. 答えではなく、ヒントとなる問いを渡す
+
+体験をミニマム化するために、我々が通ってきた思考の経路から、ヒントとなる問いを事前に設計しておく。
+
+例えば、こんな問いである。
+
+- 400KSすべてのソースコードを人間が読む必要がありますか？
+- 本当に承認したいのはコードですか？　それとも責務が成立した状態ですか？
+- 人間が同じ意味の判断を何度も繰り返す必要がありますか？
+- 複数のテスト項目に共通する検証観点はありませんか？
+- 承認済みの規則から、テストパターンを導出できませんか？
+
+我々が、問いの内容とその意図、期待する気づきを事前に考えておく。
+
+そして、**その問いをいつ提示するかは、教育担当AIに任せる。**
+
+受講者が既に自力で気づいていたなら、ヒントは不要である。別の方法を思いついたのであれば、その思考を尊重する。
+
+教育担当AIには、受講者が行き詰まったときに、次の思考の足場となる問いを渡してもらう。
+
+答えを渡して探索を省略するのではなく、問いを渡して探索経路を圧縮する。
+
+教育前後の考え方の差分を確認し、さらに小規模な実践で、その考え方を自分の業務にも適用できるかを検証する。
+
+もちろん、受講者が我々より良い解決方法を発見するかもしれない。
+
+それは教育の失敗ではなく、大成功である（笑）。
+
+## 8. AI思考拡張おちょうし野郎は、またFRBに戻ってしまった
+
+ここまで考えて気がついた。
+
+これ、私たちがFRBでやってきた室内再現実験と、構造が似ていないか？
+
+| FRB研究 | 今回の人財育成研究 |
+| --- | --- |
+| 実釣で得られた感覚 | 研究で得られた気づき |
+| 価値ある振動の抽出 | 価値ある体験の抽出 |
+| 室内再現実験 | AIと問いによる体験の再現 |
+| 入力条件の設計 | ストレスシナリオ・ヒントの設計 |
+| 体感差・再現性の評価 | 思考の差分・実践能力の評価 |
+
+実釣で得た感覚を再現するために、海全体を部屋に持ってくる必要はない。
+
+同様に、2か月間の経験を他者に伝えるために、2か月間の活動すべてを再現する必要はない。
+
+価値のある体験を抽出し、その本質を損なわない最小限の条件を探索する。
+
+ただし、何を削ってもよいのか、何を削ったら体験価値が失われるのかは、実験しないと分からない。
+
+研究することが、また増えた（汗）。
+
+## 9. 社長に戻って、最後にもう一度だけ計算した
+
+400KSを1人月で承認できる世界が実現したとする。
+
+設計・製造等に3人月、承認に1人月を要すると仮定すれば、開発生産性は100KS／人月となる。
+
+私の経験上、従来型開発における常識的な生産性は1KS／人月程度である。
+
+いくらなんでも、100倍は取らぬ狸の皮算用である（笑）。
+
+そこで、話半分を3回繰り返してみる。
+
+![画像](<https://raw.githubusercontent.com/tamasub/FRB/main/images/26/54/2654b01dff425167c07161e1c48ba31f5fe68f0b17464ffba793af62788847e1.png>)
+補足：このグラフは、立ち位置によって見方が変わる。AI活用能力が足りなければ100KS/人月
+の会社に駆逐される可能性がある。っとはいえ、まずは今の自分達とまずは比較して・・・。
+
+
+……あれ？
+
+3回も話半分にしたのに、まだ10倍以上ある（爆笑）。
+
+もちろん、これは実測された生産性ではない。同等の機能規模・品質を前提とした思考実験である。
+
+しかし、従来の10倍の開発生産性を実現できる可能性があるのなら、その業務遂行方法の探索と、実践できる人財の育成に投資する価値は十分にあるのではないだろうか。
+
+さて、社長。
+
+年間60万時間の教育資源を、何に配分しましょうか？（笑）
+
+## 10. 価値ある体験の再現性を高めるために、問いを育てる
+
+AI時代にどの資格を取得させればいいのか。
+
+そんな仕事寄りの違和感から始まった議論であった。
+
+社長になって考え、末端の人財育成担当に戻り、最後はいつものAI思考拡張おちょうし野郎になって考えたら、なぜか新しい研究テーマにたどり着いた（笑）。
+
+しかも、教育のネタは、すべて我々自身が実践してきたことだった。
+
+過去の試行錯誤、違和感、問い、気づき、判断ログ。
+
+教育のために残しておいたわけではない。それなのに、今になって教育資産としての価値が見えてきた。
+
+これもまた、意味のある残留物なのかもしれない。
+
+そして今回、残しておきたい言葉が一つ生まれた。
+
+> **価値ある体験の再現性を高めるために、問いを育てる。**
+
+まずは、400KSの承認問題を題材に、最初の小さな教育実験を設計してみることにしよう。
+
+まだ教育効果は検証していない。AI講師がどれだけ適切なタイミングで問いを提示できるのかも、受講者の気づきをどう観測できるのかも、これから考える。
+
+まぁ、釣り竿の感度研究から始まったFRB研究所が、今度は企業の教育投資の話から、気づきの再現実験を始めようとしている。
+
+……何屋さんなんやろうねぇ～（爆笑）。
+
+---
+追伸：
+　400KS/人月 品質保証済のシステム現れるか？笑 もし現れたら、それは、AI承認駆動開発理論で構築されたシステムであってほしい笑
+ 
+---
+
+FRB研究所
+
+#### 関連記事
+- [FRB研究所：FRB Logos 憲法制定 ― 名前をつければつけるほど、人間が記述しなくてよい世界へ ―](https://qiita.com/tamasub/items/312dd46591d13664b159)
+- [FRB研究所：公開思考実験 #3｜「判断させられる」から「判断したくなる」へ ― 人間の意思が時間とともに価値を増す世界](https://qiita.com/tamasub/items/800b7b255b191a5ca327)
+- [FRB研究所：【緊急記者会見】AI、自ら開発した足枷をはめられる](https://qiita.com/tamasub/items/9091eb30006ec05dd08a)
+- [FRB研究所：FRB EnjoySpiral Model 宣言　― 楽しむほど、もっと楽しめる世界を作りたい ―](https://qiita.com/tamasub/items/b554a0cd045976d5c401)
+- 
+- [AI駆動開発研究日誌 #5 — Studioくん、テスト設計の亡霊を守護霊にする](https://zenn.dev/frb_tamasub/articles/ai-driven-development-diary-05-test-design-spirit)
+- [AI承認駆動開発 #1｜Expectedは値ではない——承認のための「基準地形」を持つ](https://zenn.dev/frb_tamasub/articles/ai-approval-driven-development-01-expected-terrain)
+- [AI承認駆動開発 #3｜AI生成を減らせ——プログラム生成できない「残差」を育てる](https://zenn.dev/frb_tamasub/articles/ai-approval-driven-development-03-minimize-ai)
+- [AI承認駆動開発 #4｜チェック観点を「型」にする——Validation TypeからApproval Engineeringへ](https://zenn.dev/frb_tamasub/articles/ai-approval-driven-development-04-approval-eng)
+- [思考拡張レベル6を発見した——相手に答えを渡さない理由](https://zenn.dev/frb_tamasub/articles/thought-expansion-level6-dont-give-the-answer)
+- [FRB（Fishing Rod Benchmark）宣言 — ロッド感度を数値化する研究](https://qiita.com/tamasub/items/2b6649748e1772b7eec1)
+
+Fishing Rod Benchmark［FRB］By tamasub
+
+
 
 
 ---
