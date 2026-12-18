@@ -20,8 +20,23 @@
               "icon": "lucide-file",
               "title": "ai-collaboration-education-investment-question-design"
             }
+          },
+          {
+            "id": "b6034ca744da9888",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "file:C:/Users/tsub-/Downloads/FRB%E7%A0%94%E7%A9%B6%E6%89%80_%E6%80%9D%E8%80%83%E6%8B%A1%E5%BC%B5%E3%83%AC%E3%83%99%E3%83%AB5%E5%85%8D%E8%A8%B1%E7%9A%86%E4%BC%9D_%E3%81%9D%E3%81%97%E3%81%A6%E3%83%AC%E3%83%99%E3%83%AB6%E3%81%B8.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "FRB%E7%A0%94%E7%A9%B6%E6%89%80_%E6%80%9D%E8%80%83%E6%8B%A1%E5%BC%B5%E3%83%AC%E3%83%99%E3%83%AB5%E5%85%8D%E8%A8%B1%E7%9A%86%E4%BC%9D_%E3%81%9D%E3%81%97%E3%81%A6%E3%83%AC%E3%83%99%E3%83%AB6%E3%81%B8"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -189,22 +204,24 @@
       "bases:新規ベースを作成": false
     }
   },
-  "active": "2f53818537e5f7b4",
+  "active": "b6034ca744da9888",
   "lastOpenFiles": [
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/AI思考拡張おちょうし野郎、社長になってみた.json.tmp-89ca2b58-f831-40d9-b962-d52fe2b7b595",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/AI思考拡張おちょうし野郎、社長になってみた.json.lock",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/AI思考拡張おちょうし野郎、社長になってみた.json",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/Qiita Article (2).json.tmp-d2529579-de21-4525-9ce8-ee7090f0d9b3",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/Qiita Article (2).json.lock",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261218_思考拡張レベル5、免許皆伝！？.json.lock",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261218_思考拡張レベル5、免許皆伝！？.json.tmp-7d5b5f99-3be6-4c33-8ee3-f81639a81574",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261218_思考拡張レベル5、免許皆伝！？.json.tmp-a94e365c-2c9d-4f27-81e7-e1f0f4e3e2b1",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261218_思考拡張レベル5、免許皆伝！？.json.tmp-5860ba1b-4c16-4f27-8fa0-c3dec8206b2a",
+    "images/bc/f0/bcf055e8b50043ac0be67f8ed8dc56549cccbe3a0651984255c1808370b34fff.png",
+    "images/bc/f0",
+    "images/bc",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261218_思考拡張レベル5、免許皆伝！？.json.tmp-1a697e95-487a-4958-a2c8-50b77feacf50",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261218_思考拡張レベル5、免許皆伝！？.json.tmp-e2bedc08-d059-4fa2-b641-9d2fb022bd0f",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261218_思考拡張レベル5、免許皆伝！？.json",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261218_.md",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261218_.md.tmp-e6bb7511-512f-4345-a7c1-00dbb073c1ac",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261218_.md.lock",
     "ChatGPT共有用文脈v1.2.md",
     "tools/FRBLogos_Lab/out/qiita/20261212_093002_206158/preview/trace.md",
-    "tools/FRBLogos_Lab/__pycache__/console_operations.cpython-314.pyc",
-    "tools/FRBLogos_Lab/run_console.py",
     "tools/FRBLogos_Lab/README_CONSOLE.md",
-    "tools/FRBLogos_Lab/console_operations.py",
-    "tools/FRBLogos_Lab/console_def.json",
-    "tools/FRBLogos_Lab/console_ui/console.css",
-    "tools/FRBLogos_Lab/console_ui/index.html",
     "tools/FRBLogos_Lab/out/qiita/20261212_093146_808923/apply/trace.md",
     "tools/FRBLogos_Lab/out/qiita/20261212_093146_808923/preview/trace.md",
     "tools/FRBLogos_Lab/README.md",
