@@ -76157,7 +76157,37 @@ FXシミュレーションの画面を作ってもらっていた。いい感じ
 
 # unclassified — 記事一覧
 
-記事数: 7
+記事数: 8
+
+
+---
+
+# 2026-12-19 00:56:30 JST — FRB研究所：Google検索『FRB研究所』独占状態？？－記念投稿－
+- Platform: qiita
+- URL: https://qiita.com/tamasub/items/1822d61b842dc57a140d
+- 更新日時: 2026-12-19 00:57:29 JST
+- Tags: FRB研究所, AI協働, LOGOS, Python, 個人開発
+
+先日の記事で、
+
+>GPT師匠は、米国FRBを我々のライバルに認定してしまった（笑）。
+
+って言っちゃたからでしょうか？？
+
+
+本日 2026/12/19 0:48、Googleで「FRB研究所」を検索したところ・・・。
+
+![画像](<https://raw.githubusercontent.com/tamasub/FRB/main/images/03/60/036087104c68720f948b56519f604004d4f7b69f4c918dc26c5882d11ca5b533.png>)
+
+逃げたなぁ？爆笑
+
+いつの間にか、独占状態に・・・・。
+
+Google 検索さん、いつもありがとう。感謝しているよっ！！💦
+
+----
+
+
 
 
 ---
