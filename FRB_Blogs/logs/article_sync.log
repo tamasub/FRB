@@ -344,3 +344,17 @@ urllib.error.HTTPError: HTTP Error 404: Not Found
 2026-12-21 21:51:43,705 INFO zenn DAILY: received=0 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 0, 'candidates': 0, 'restored': 0}
 2026-12-21 21:51:44,084 INFO Markdown: files=17 changed=0 output=F:\FRB\FRB_Blogs\export
 2026-12-21 21:51:44,088 INFO END exit=0
+2026-12-22 18:48:15,935 INFO START mode=daily
+2026-12-22 18:48:15,959 INFO qiita: START DAILY
+2026-12-22 18:48:16,674 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 1, 'updated': 0, 'unchanged': 49, 'candidates': 0, 'restored': 0}
+2026-12-22 18:48:16,696 INFO hatena: START DAILY
+2026-12-22 18:48:17,545 INFO hatena DAILY: received=33 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 33, 'candidates': 0, 'restored': 0}
+2026-12-22 18:48:17,545 INFO note: START DAILY
+2026-12-22 18:48:25,571 INFO note DAILY: received=6 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 6, 'candidates': 0, 'restored': 0}
+2026-12-22 18:48:25,572 INFO zenn: START DAILY
+2026-12-22 18:48:25,931 INFO zenn: listing page=1 entries=48
+2026-12-22 18:48:27,097 INFO zenn: listing page=2 entries=18
+2026-12-22 18:48:27,098 INFO zenn: listing_pages=2 detail_requests=0 reused=50 collected=0
+2026-12-22 18:48:27,098 INFO zenn DAILY: received=0 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 0, 'candidates': 0, 'restored': 0}
+2026-12-22 18:48:27,252 INFO Markdown: files=17 changed=1 output=F:\FRB\FRB_Blogs\export
+2026-12-22 18:48:27,254 INFO END exit=0

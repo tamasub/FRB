@@ -11,10 +11,14 @@
             "id": "83b3ce205037f09f",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "file:C:/Users/tsub-/Downloads/frb-exploration-seed-01-approval-minimization.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新規タブ"
+              "title": "frb-exploration-seed-01-approval-minimization"
             }
           }
         ]
@@ -187,18 +191,18 @@
   },
   "active": "83b3ce205037f09f",
   "lastOpenFiles": [
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261221_思考拡張レベル7を定義してみた.json.lock",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261221_思考拡張レベル7を定義してみた.json",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261221_思考拡張レベル７.json.lock",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261221_思考拡張レベル７.json.tmp-f6ee675c-00a5-49ce-8f34-e8eccf406649",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261221_思考拡張レベル７.json.tmp-1af95053-8655-4d3d-a3f0-723d46805245",
-    "file:C:/Users/tsub-/Downloads/FRB-Qiita-操作可能な文書基盤-20261220.md",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261221_思考拡張レベル７.json.tmp-41bbb839-3db4-4808-b31c-4e9e8557240b",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261221_思考拡張レベル７.json",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261221_思考拡張レベル７a.json",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/探索起点の播種 #1 ―「承認回数を最小化したい」とAIに伝えた夜 ―.json.lock",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/探索起点の播種 #1 ―「承認回数を最小化したい」とAIに伝えた夜 ―.json.tmp-2272ea62-0d86-45a1-8af1-460b9132ceb7",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/探索起点の播種 #1 ―「承認回数を最小化したい」とAIに伝えた夜 ―.json.tmp-51f92b24-f00b-4222-90bf-0c7f84f51fa8",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/探索起点の播種 #1 ―「承認回数を最小化したい」とAIに伝えた夜 ―.json.tmp-9923804f-dade-4a97-aa8d-54d769823321",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261222_KPI信者撲滅運動.json.tmp-96560838-31ca-4e37-b9bc-0113892bf5e6",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261222_KPI信者撲滅運動.json.lock",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/探索起点の播種 #1 ―「承認回数を最小化したい」とAIに伝えた夜 ―.json.tmp-c89f5686-f4b0-48c4-adab-36ba304a9ab4",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/探索起点の播種 #1 ―「承認回数を最小化したい」とAIに伝えた夜 ―.json.tmp-252c5816-7fd3-4062-8193-d8b77ce3e410",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/探索起点の播種 #1 ―「承認回数を最小化したい」とAIに伝えた夜 ―.json",
     "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/Qiita Article.json",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261221_思考拡張レベル７.json.tmp-07c200de-115f-4dc6-ba1d-2ea2f73ef20f",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261221_思考拡張レベル７.json.tmp-2bcfc1b4-01e4-483a-8cb4-f4282f1c1009",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261221_思考拡張レベル7を定義してみた.json.lock",
+    "file:C:/Users/tsub-/Downloads/FRB-Qiita-操作可能な文書基盤-20261220.md",
     "file:C:/Users/tsub-/Downloads/thought-expansion-level7.md",
     "images/42/f2/42f2e20ed9beef3a0b9e58a7a56c39437e8002d1d3046755e5e63f8527949cd3.png",
     "images/96/fc/96fc2b09fb245cfdbf9702a9d8f1f0ba0e36a0180772a857d98816fa46f5792f.png",
