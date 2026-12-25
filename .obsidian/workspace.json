@@ -4,39 +4,27 @@
     "type": "split",
     "children": [
       {
-        "id": "e80751e2e9b726ab",
+        "id": "28bd19c968426bb9",
         "type": "tabs",
         "children": [
           {
-            "id": "83b3ce205037f09f",
+            "id": "c586acd5ea5c9c04",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "file:C:/Users/tsub-/Downloads/frb-exploration-seed-01-approval-minimization.md",
+                "file": "file:C:/Users/tsub-/Downloads/frb-logos-cv-01.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "frb-exploration-seed-01-approval-minimization"
-            }
-          },
-          {
-            "id": "0dc79194a10abe81",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "file:C:/Users/tsub-/Downloads/frb-exploration-seeding-02 (1).md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "frb-exploration-seeding-02 (1)"
+              "title": "frb-logos-cv-01"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -204,19 +192,21 @@
       "bases:新規ベースを作成": false
     }
   },
-  "active": "0dc79194a10abe81",
+  "active": "c586acd5ea5c9c04",
   "lastOpenFiles": [
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261223_探索起点の播種 2_AIとの対話で大気圏を突破した日.json.tmp-9ac9a380-5ec3-46b8-9d9a-5fd6df6b2fec",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261225_FRB Logos  CV #1.json.tmp-3c65c790-e01a-4986-8bda-697390e81d35",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261225_FRB Logos  CV #1.json.lock",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261225_FRB Logos  CV #1.json.tmp-eae63f54-fcdf-4290-a493-05d3cc5498c4",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261225_FRB Logos  CV #1.json",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261225_.json",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/Qiita Article.json",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/新しいフォルダー",
+    "file:C:/Users/tsub-/Downloads/frb-exploration-seed-01-approval-minimization.md",
+    "file:C:/Users/tsub-/Downloads/frb-exploration-seeding-02 (1).md",
     "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261223_探索起点の播種 2_AIとの対話で大気圏を突破した日.json.lock",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261223_探索起点の播種 2_AIとの対話で大気圏を突破した日.json.tmp-9ac9a380-5ec3-46b8-9d9a-5fd6df6b2fec",
     "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261223_探索起点の播種 2_AIとの対話で大気圏を突破した日.json.tmp-ba5c37b1-c38b-4687-bedb-f679446f14b2",
     "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261223_探索起点の播種 2_AIとの対話で大気圏を突破した日.json.tmp-ac40dd18-4d95-446e-ade5-adf94e33cfb4",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261223_探索起点の播種 2_AIとの対話で大気圏を突破した日.json.tmp-3476225b-fbf2-4b56-b88f-d631f0628d28",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261223_探索起点の播種 2_AIとの対話で大気圏を突破した日.json.tmp-13faa1aa-cebf-47fa-b361-c10f14be3fed",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261223_探索起点の播種 2_AIとの対話で大気圏を突破した日.json.tmp-d0a0f8f0-acba-4af2-acbc-0cb00ab5e398",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261223_探索起点の播種 2_AIとの対話で大気圏を突破した日.json.tmp-53364f75-02ac-4322-be6c-848fdcc3991f",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261223_探索起点の播種 2_AIとの対話で大気圏を突破した日.json.tmp-0ac75db2-512b-4b25-87b9-3c050d5b3050",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261223_探索起点の播種 2_AIとの対話で大気圏を突破した日.json.tmp-5dd4b9dc-8605-496c-afb1-72d16614b3d8",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261223_探索起点の播種 2_AIとの対話で大気圏を突破した日.json.tmp-94016fbf-3264-42ff-acca-1c6163b836a5",
     "file:C:/Users/tsub-/Downloads/FRB-Qiita-操作可能な文書基盤-20261220.md",
     "file:C:/Users/tsub-/Downloads/thought-expansion-level7.md",
     "images/42/f2/42f2e20ed9beef3a0b9e58a7a56c39437e8002d1d3046755e5e63f8527949cd3.png",
@@ -242,7 +232,6 @@
     "file:C:/Users/tsub-/Downloads/ChatGPT%E5%85%B1%E6%9C%89%E7%94%A8%E6%96%87%E8%84%88_20261127.md",
     "articles/my-ai-driven-development-08-thinking-as-class.md",
     "ChatGPT共有用文脈.md",
-    "mymemo.md",
-    "file:C:/Users/tsub-/Downloads/FRB研究所：FRB Launch －小指くんZeroの逆襲！！謹慎処分回避！！そして検索結果を覗き見するの巻（笑）.md"
+    "mymemo.md"
   ]
 }
