@@ -23,8 +23,26 @@
               "icon": "lucide-file",
               "title": "frb-logos-cv-01"
             }
+          },
+          {
+            "id": "198d20fa595b5b3b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "file:C:/Users/tsub-/Downloads/frb-public-thought-experiment-03.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "frb-public-thought-experiment-03"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -192,8 +210,12 @@
       "bases:新規ベースを作成": false
     }
   },
-  "active": "c586acd5ea5c9c04",
+  "active": "198d20fa595b5b3b",
   "lastOpenFiles": [
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261227_公開思考実験 #3｜「同じようなことを何度もやりたくない」という思考は、どこまで発展するのか？.json.lock",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261227_公開思考実験 #3｜「同じようなことを何度もやりたくない」という思考は、どこまで発展するのか？.json.tmp-f3ec9bd9-3881-4076-9c80-256799993ab0",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261227_公開思考実験 #3｜「同じようなことを何度もやりたくない」という思考は、どこまで発展するのか？.json.tmp-025e6f44-ee6f-43a6-8767-191186f3d2a8",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261227_公開思考実験 #3｜「同じようなことを何度もやりたくない」という思考は、どこまで発展するのか？.json",
     "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261225_FRB Logos  CV #1.json.tmp-3c65c790-e01a-4986-8bda-697390e81d35",
     "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261225_FRB Logos  CV #1.json.lock",
     "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261225_FRB Logos  CV #1.json.tmp-eae63f54-fcdf-4290-a493-05d3cc5498c4",
@@ -203,10 +225,6 @@
     "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/新しいフォルダー",
     "file:C:/Users/tsub-/Downloads/frb-exploration-seed-01-approval-minimization.md",
     "file:C:/Users/tsub-/Downloads/frb-exploration-seeding-02 (1).md",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261223_探索起点の播種 2_AIとの対話で大気圏を突破した日.json.lock",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261223_探索起点の播種 2_AIとの対話で大気圏を突破した日.json.tmp-9ac9a380-5ec3-46b8-9d9a-5fd6df6b2fec",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261223_探索起点の播種 2_AIとの対話で大気圏を突破した日.json.tmp-ba5c37b1-c38b-4687-bedb-f679446f14b2",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261223_探索起点の播種 2_AIとの対話で大気圏を突破した日.json.tmp-ac40dd18-4d95-446e-ade5-adf94e33cfb4",
     "file:C:/Users/tsub-/Downloads/FRB-Qiita-操作可能な文書基盤-20261220.md",
     "file:C:/Users/tsub-/Downloads/thought-expansion-level7.md",
     "images/42/f2/42f2e20ed9beef3a0b9e58a7a56c39437e8002d1d3046755e5e63f8527949cd3.png",
