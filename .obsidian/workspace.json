@@ -4,45 +4,20 @@
     "type": "split",
     "children": [
       {
-        "id": "28bd19c968426bb9",
+        "id": "04206c6a1345a4d1",
         "type": "tabs",
         "children": [
           {
-            "id": "c586acd5ea5c9c04",
+            "id": "04a3732e58bd427d",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "file:C:/Users/tsub-/Downloads/frb-logos-cv-01.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "frb-logos-cv-01"
-            }
-          },
-          {
-            "id": "198d20fa595b5b3b",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "file:C:/Users/tsub-/Downloads/frb-public-thought-experiment-03.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "frb-public-thought-experiment-03"
+              "title": "新規タブ"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -210,8 +185,10 @@
       "bases:新規ベースを作成": false
     }
   },
-  "active": "198d20fa595b5b3b",
+  "active": "04a3732e58bd427d",
   "lastOpenFiles": [
+    "file:C:/Users/tsub-/Downloads/frb-logos-cv-01.md",
+    "file:C:/Users/tsub-/Downloads/frb-public-thought-experiment-03.md",
     "file:C:/Users/tsub-/Downloads/frb-public-thought-experiment-05.md",
     "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261228_公開思考実験 #5｜制約を置くと、思考が立ち上がる.json.lock",
     "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261228_公開思考実験 #5｜制約を置くと、思考が立ち上がる.json.tmp-6b7d035c-8891-4185-99c7-2efbd83105b1",
@@ -248,8 +225,6 @@
     "FRB_Blog/AI協働044_generic_editor_体験の自己組織化.md",
     "ChatGPT共有用文脈v0.md",
     "file:C:/Users/tsub-/Downloads/ChatGPT%E5%85%B1%E6%9C%89%E7%94%A8%E6%96%87%E8%84%88_20261127.md",
-    "articles/my-ai-driven-development-08-thinking-as-class.md",
-    "ChatGPT共有用文脈.md",
-    "mymemo.md"
+    "articles/my-ai-driven-development-08-thinking-as-class.md"
   ]
 }
