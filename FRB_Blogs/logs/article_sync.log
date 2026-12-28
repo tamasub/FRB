@@ -386,3 +386,31 @@ urllib.error.HTTPError: HTTP Error 404: Not Found
 2026-12-25 18:36:54,659 INFO zenn DAILY: received=0 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 0, 'candidates': 0, 'restored': 0}
 2026-12-25 18:36:55,411 INFO Markdown: files=17 changed=0 output=F:\FRB\FRB_Blogs\export
 2026-12-25 18:36:55,414 INFO END exit=0
+2026-12-28 15:20:14,488 INFO START mode=daily
+2026-12-28 15:20:14,507 INFO qiita: START DAILY
+2026-12-28 15:20:15,883 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 3, 'updated': 0, 'unchanged': 47, 'candidates': 0, 'restored': 0}
+2026-12-28 15:20:15,904 INFO hatena: START DAILY
+2026-12-28 15:20:16,987 INFO hatena DAILY: received=33 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 33, 'candidates': 0, 'restored': 0}
+2026-12-28 15:20:16,988 INFO note: START DAILY
+2026-12-28 15:20:28,264 INFO note DAILY: received=6 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 6, 'candidates': 0, 'restored': 0}
+2026-12-28 15:20:28,265 INFO zenn: START DAILY
+2026-12-28 15:20:28,617 INFO zenn: listing page=1 entries=48
+2026-12-28 15:20:31,182 INFO zenn: listing page=2 entries=18
+2026-12-28 15:20:31,184 INFO zenn: listing_pages=2 detail_requests=0 reused=50 collected=0
+2026-12-28 15:20:31,185 INFO zenn DAILY: received=0 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 0, 'candidates': 0, 'restored': 0}
+2026-12-28 15:20:31,660 INFO Markdown: files=17 changed=1 output=F:\FRB\FRB_Blogs\export
+2026-12-28 15:20:31,663 INFO END exit=0
+2026-12-28 20:55:19,196 INFO START mode=daily
+2026-12-28 20:55:19,245 INFO qiita: START DAILY
+2026-12-28 20:55:20,681 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 50, 'candidates': 0, 'restored': 0}
+2026-12-28 20:55:20,709 INFO hatena: START DAILY
+2026-12-28 20:55:21,722 INFO hatena DAILY: received=33 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 33, 'candidates': 0, 'restored': 0}
+2026-12-28 20:55:21,724 INFO note: START DAILY
+2026-12-28 20:55:30,047 INFO note DAILY: received=6 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 6, 'candidates': 0, 'restored': 0}
+2026-12-28 20:55:30,047 INFO zenn: START DAILY
+2026-12-28 20:55:30,382 INFO zenn: listing page=1 entries=48
+2026-12-28 20:55:31,546 INFO zenn: listing page=2 entries=18
+2026-12-28 20:55:31,547 INFO zenn: listing_pages=2 detail_requests=0 reused=50 collected=0
+2026-12-28 20:55:31,547 INFO zenn DAILY: received=0 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 0, 'candidates': 0, 'restored': 0}
+2026-12-28 20:55:31,985 INFO Markdown: files=17 changed=0 output=F:\FRB\FRB_Blogs\export
+2026-12-28 20:55:31,989 INFO END exit=0
