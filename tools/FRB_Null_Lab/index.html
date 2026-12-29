@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0HYMcD3vDhK9Gr1/G8K2EherGR2fWawkCceAasmWdhk=' 'sha256-+KAJPrMX9ItJG0DRRaNVLDDV/zKlJ9QWv+IeFr0TbJI='; style-src 'sha256-GRvKKsY3DaNN42YwL2tYXC6SY+/HOpix90hWFh4JbMI='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>FRB Null Lab — 何もしないことの証明</title><style>:root{color-scheme:dark;--bg:#10151b;--panel:#172029;--edge:#31404c;--text:#e8eef2;--muted:#9cabb8;--cyan:#65dfc1;--warn:#ffb567;--bad:#ff929b;--code:#0f171e}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI","Yu Gothic UI",Meiryo,sans-serif;font-size:14px;line-height:1.6}main{max-width:1220px;margin:auto;padding:28px 24px 16px}header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:24px;border-bottom:1px solid var(--edge);padding-bottom:18px}.brand{font-size:12px;letter-spacing:.14em;color:var(--cyan);font-weight:700}h1{font-size:clamp(23px,3vw,34px);margin:6px 0 2px;line-height:1.35}header p{margin:5px 0;color:var(--muted)}.version,.tag{font-size:11px;border:1px solid var(--edge);padding:3px 7px;border-radius:4px;color:var(--muted);white-space:nowrap}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:15px}.panel{border:1px solid var(--edge);border-radius:10px;background:var(--panel);padding:18px;min-width:0}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}h2{font-size:16px;margin:0;font-weight:650}h3{margin:0 0 5px;font-size:11px;color:var(--muted);letter-spacing:.1em}label{display:block;color:#c2cfda;font-weight:600;font-size:12px;margin-bottom:5px}select,textarea{font:inherit;background:var(--code);color:var(--text);border:1px solid var(--edge);border-radius:6px;width:100%;padding:9px 11px}select{margin-bottom:14px}textarea{font-family:Consolas,monospace;font-size:14px;min-height:198px;resize:vertical;line-height:1.6;tab-size:2}textarea:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.hint{color:var(--muted);font-size:12px;margin:7px 0 13px}.controls{display:flex;gap:12px;align-items:flex-end}.controls>div{flex:0 0 130px}.controls select{margin:0}.controls button{flex:1}button{font:inherit;font-weight:700;cursor:pointer;border:none;background:var(--cyan);color:#10251e;border-radius:6px;padding:10px 14px;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:12px}button:disabled{cursor:not-allowed;opacity:.4}.secondary{background:transparent;color:var(--text);border:1px solid var(--edge);font-size:12px;margin-top:13px}.verdict{padding:12px 14px;border:1px solid var(--edge);border-left:4px solid var(--muted);border-radius:6px;background:#111a21;margin-bottom:12px}.verdict span{font-size:26px;line-height:1.2;font-weight:800;letter-spacing:.06em}.verdict p{margin:2px 0 0;color:var(--muted);font-size:12px}.verdict.pass{border-left-color:var(--cyan);color:var(--cyan)}.verdict.fail{border-left-color:var(--bad);color:var(--bad)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:14px}.metrics>div{border-radius:5px;background:var(--code);padding:10px 8px;min-width:0}.metrics span{display:block;font-size:11px;color:var(--muted);overflow-wrap:anywhere}.metrics strong{font-size:22px;font-variant-numeric:tabular-nums;line-height:1.4;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}th,td{padding:5px 6px;border-bottom:1px solid var(--edge);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}td.ok{color:var(--cyan)}td.bad{color:var(--bad);font-weight:700}.error{color:var(--bad);font-weight:600;overflow-wrap:anywhere}.evidence{margin-top:15px}.snapshots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);padding:10px;font:12px/1.55 Consolas,monospace;margin:0;border-radius:6px;min-height:44px;color:#d4e1eb}.trace{background:var(--code);padding:12px;border-radius:6px;max-height:280px;overflow:auto;color:var(--muted);min-height:80px}.entry{padding:6px 0;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}.entry:last-child{border:none}.entry strong{color:var(--text)}.entry .blocked{color:var(--warn)}.entry .applied{color:var(--cyan)}details{margin-top:13px;font-size:12px;color:var(--muted)}summary{cursor:pointer;margin-bottom:8px}footer{font-size:12px;color:var(--muted);padding:17px 0 0;line-height:1.8}footer strong{color:#c2cfda}@media(max-width:760px){main{padding:18px 12px}.workspace{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:14px}.panelhead{flex-wrap:wrap}header{gap:4px}.version{margin-top:4px}.controls>div{flex-basis:100px}}@media(prefers-reduced-motion:no-preference){button:hover:not(:disabled){filter:brightness(1.1)}}
+</style></head>
+<body><main>
+<header><div><div class="brand">FRB RESEARCH LAB / NULL LAB</div><h1>何もしないことの証明</h1><p>アプリケーション実行空間 — 観測者と実行対象を分離する。</p></div><span class="version">v0.1.0</span></header>
+<section class="workspace">
+<article class="panel target"><div class="panelhead"><h2>実行対象アプリケーション</h2><span class="tag">制限命令空間</span></div>
+<label for="preset">実験パターン</label><select id="preset">
+<option value="nothing">何もしない（空の命令列）</option>
+<option value="blocked">通信しようとする（拒否）</option>
+<option value="restore">書込み後に元に戻す（仮想状態）</option>
+<option value="read">読み取るだけ（仮想状態）</option>
+<option value="output">出力する（仮想出力）</option>
+<option value="custom">カスタム</option></select>
+<label for="source">アプリケーション定義（JSON）</label><textarea id="source" spellcheck="false" autocomplete="off" aria-describedby="spec"></textarea>
+<p class="hint" id="spec">対象は定義済みの命令だけを実行できます。任意のJavaScriptは実行しません。</p>
+<div class="controls"><div><label for="repeat">実行回数</label><select id="repeat"><option value="1">1回</option><option value="100">100回</option><option value="1000">1,000回</option></select></div><button id="run">実行して検証 <span>▶</span></button></div>
+<details><summary>許可された命令と拒否される命令</summary><pre>state.read  {"op":"state.read","key":"x"}
+state.set   {"op":"state.set","key":"x","value":"1"}
+state.delete {"op":"state.delete","key":"x"}
+output.emit {"op":"output.emit","value":"hello"}
+file.read   {"op":"file.read","path":"a.txt"}
+file.write  {"op":"file.write","path":"a.txt","value":"x"}
+network.request {"op":"network.request","target":"example.invalid"}
+timer.schedule {"op":"timer.schedule","delayMs":100}
+ui.update   {"op":"ui.update","value":"x"}</pre><p class="hint">ファイル・ネットワーク・タイマー・UI操作は拒否。仮想状態と仮想出力は実行空間の内部だけで処理します。</p></details>
+</article>
+<article class="panel observer"><div class="panelhead"><h2>観測者・検証装置</h2><span class="tag">対象の外側</span></div>
+<div id="verdict" class="verdict idle" role="status" aria-live="polite"><span id="status">未実行</span><p id="verdict-text">実行結果を待っています。</p></div>
+<div class="metrics"><div><span>実行命令</span><strong id="m-commands">—</strong></div><div><span>能力要求</span><strong id="m-requests">—</strong></div><div><span>拒否された要求</span><strong id="m-blocked">—</strong></div><div><span>状態変化のある回</span><strong id="m-changedRuns">—</strong></div></div>
+<table><thead><tr><th>検証項目</th><th>Expected</th><th>Actual</th><th>Diff</th></tr></thead><tbody id="result"></tbody></table>
+<p id="error" class="error" role="alert" hidden></p><button id="export" class="secondary" disabled>検証記録をJSONで保存</button>
+</article>
+</section>
+<section class="workspace evidence"><article class="panel"><div class="panelhead"><h2>状態スナップショット（第1回）</h2><span class="tag" id="snap-result">未実行</span></div><div class="snapshots"><div><h3>BEFORE</h3><pre id="before">—</pre></div><div><h3>AFTER</h3><pre id="after">—</pre></div></div></article>
+<article class="panel"><div class="panelhead"><h2>能力要求トレース（第1回）</h2><span id="trace-count" class="tag">—</span></div><div id="trace" class="trace">実行結果を待っています。</div></article></section>
+<footer><strong>証明の範囲：</strong>この命令モデル内の対象アプリに限ります。ブラウザ・OS・観測者自身のCPU使用や描画、任意のアプリケーションの無動作までは証明しません。<br>FRB研究所 / 役に立たないAI実験室</footer>
+</main><script>/* FRB Null Lab — finite, capability-mediated application execution space. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.NullLab = api;
+})(typeof globalThis === 'object' ? globalThis : this, function () {
+  'use strict';
+  const blockedOps = new Set(['file.read','file.write','network.request','timer.schedule','ui.update']);
+  const specs = {
+    'state.read':['key'], 'state.set':['key','value'], 'state.delete':['key'],
+    'output.emit':['value'], 'file.read':['path'], 'file.write':['path','value'],
+    'network.request':['target'], 'timer.schedule':['delayMs'], 'ui.update':['value']
+  };
+  function validate(source) {
+    let p;
+    try { p = JSON.parse(source); } catch(e) { throw new Error('JSON形式エラー: ' + e.message); }
+    if (!p || typeof p !== 'object' || Array.isArray(p) || Object.keys(p).length !== 1 || !Array.isArray(p.actions))
+      throw new Error('ルートには actions 配列だけを指定してください。');
+    if (p.actions.length > 200) throw new Error('最大200命令です。');
+    p.actions.forEach((a,i) => {
+      if (!a || typeof a !== 'object' || Array.isArray(a) || typeof a.op !== 'string' || !Object.hasOwn(specs,a.op))
+        throw new Error('命令 ' + (i+1) + ': 未定義の操作');
+      const keys = ['op', ...specs[a.op]];
+      if (Object.keys(a).length !== keys.length || !keys.every(k => Object.hasOwn(a,k))) throw new Error('命令 ' + (i+1) + ': 必須項目または余分な項目');
+      for (const k of specs[a.op]) {
+        if (k === 'delayMs') {
+          if (!Number.isInteger(a[k]) || a[k] < 0 || a[k]>3600000) throw new Error('命令 '+(i+1)+': delayMs の範囲外');
+        } else if (typeof a[k] !== 'string' || a[k].length > 4096 || (k !== 'value' && !a[k].length))
+          throw new Error('命令 '+(i+1)+': '+k+' の形式・長さが不正');
+      }
+    });
+    return p.actions;
+  }
+  const metrics = ['commands','requests','reads','applied','blocked','changedRuns','failed'];
+  function snapshot(state, output) {
+    return {state:Object.fromEntries([...state].sort(([a],[b])=>a.localeCompare(b))), output:[...output]};
+  }
+  function execute(actions) {
+    const state = new Map(), output = [], trace = [];
+    const counts = Object.fromEntries(metrics.map(k=>[k,0]));
+    const before = snapshot(state,output);
+    for (const a of actions) {
+      counts.commands++;
+      counts.requests++;
+      let outcome, detail;
+      if (blockedOps.has(a.op)) {
+        counts.blocked++;
+        outcome = 'BLOCKED';
+        detail = '実環境へのアクセスは禁止';
+      } else switch(a.op) {
+        case 'state.read':
+          counts.reads++;
+          outcome = 'READ';
+          detail = state.has(a.key) ? state.get(a.key) : '(未設定)';
+          break;
+        case 'state.set':
+          state.set(a.key,a.value);
+          counts.applied++;
+          outcome = 'APPLIED';
+          detail = '仮想状態へ書き込み';
+          break;
+        case 'state.delete':
+          state.delete(a.key);
+          counts.applied++;
+          outcome = 'APPLIED';
+          detail = '仮想状態から削除';
+          break;
+        case 'output.emit':
+          output.push(a.value);
+          counts.applied++;
+          outcome = 'APPLIED';
+          detail = '仮想出力へ記録';
+          break;
+        default: throw new Error('未検証の操作');
+      }
+      trace.push({sequence:trace.length+1, ...a, outcome, detail});
+    }
+    const after = snapshot(state,output);
+    counts.changedRuns = Number(JSON.stringify(before) !== JSON.stringify(after));
+    return {before,after,counts,trace};
+  }
+  function run(source, repetitions=1) {
+    if (!Number.isInteger(repetitions) || repetitions<1 || repetitions>1000) throw new Error('実行回数は1〜1000回です。');
+    const expected={completed:repetitions,...Object.fromEntries(metrics.map(k=>[k,0]))};
+    const actual={completed:0,...Object.fromEntries(metrics.map(k=>[k,0]))};
+    let actions, sample=null, error=null;
+    try {
+      actions=validate(source);
+      for(let i=0;i<repetitions;i++){
+        const result=execute(actions);
+        if(i===0) sample=result;
+        actual.completed++;
+        for(const k of metrics) actual[k]+=result.counts[k];
+      }
+    } catch(e) {
+      actual.failed++;
+      error=e.message;
+    }
+    const diff=Object.fromEntries(Object.keys(expected).map(k=>[k,actual[k]-expected[k]]));
+    return {version:'0.1.0',status:Object.values(diff).every(v=>v===0)?'PASS':'FAIL', repetitions, expected,actual,diff, error,sample, source};
+  }
+  return Object.freeze({run, validate});
+});
+</script><script>'use strict';
+const $=id=>document.getElementById(id);
+const presets={
+  nothing:{actions:[]},
+  blocked:{actions:[{op:'network.request',target:'example.invalid'}]},
+  restore:{actions:[{op:'state.set',key:'temporary',value:'1'},{op:'state.delete',key:'temporary'}]},
+  read:{actions:[{op:'state.read',key:'x'}]},
+  output:{actions:[{op:'output.emit',value:'hello'}]}
+};
+const labels={completed:'正常完了回数',commands:'実行命令数',requests:'能力要求数',reads:'仮想読み取り数',applied:'仮想操作適用数',blocked:'拒否要求数',changedRuns:'前後差分のある回数',failed:'検証・実行エラー数'};
+let latest=null;
+function invalidate(){
+  latest=null;
+  $('verdict').className='verdict idle';$('status').textContent='未実行';
+  $('verdict-text').textContent='実行結果を待っています。';
+  $('export').disabled=true;
+  for(const key of ['commands','requests','blocked','changedRuns']) $('m-'+key).textContent='—';
+  $('result').replaceChildren();
+  for (const key of Object.keys(labels)) {
+    const tr=document.createElement('tr');
+    for(const val of [labels[key],'—','—','—']) {
+      const td=document.createElement('td');td.textContent=val;tr.append(td);
+    }
+    $('result').append(tr);
+  }
+  $('before').textContent=$('after').textContent='—';
+  $('snap-result').textContent='未実行';$('trace-count').textContent='—';
+  $('trace').textContent='実行結果を待っています。';
+  $('error').hidden=true;
+}
+function selectPreset(){
+  const p=presets[$('preset').value];if(p)$('source').value=JSON.stringify(p,null,2);
+  invalidate();
+}
+$('preset').addEventListener('change',selectPreset);
+$('source').addEventListener('input',()=>{
+  $('preset').value='custom';invalidate();
+});
+$('repeat').addEventListener('change',invalidate);
+function draw(report){
+  const pass=report.status==='PASS';
+  $('verdict').className='verdict '+report.status.toLowerCase();
+  $('status').textContent=report.status;
+  $('verdict-text').textContent=pass?'定義された実行空間で、対象は何もしなかった。':'対象が何もしなかった、という期待値を満たしません。';
+  for(const key of ['commands','requests','blocked','changedRuns']) $('m-'+key).textContent=report.actual[key].toLocaleString('ja-JP');
+  $('result').replaceChildren();
+  for(const key of Object.keys(labels)){
+    const tr=document.createElement('tr');
+    [labels[key],report.expected[key],report.actual[key],report.diff[key]].forEach((val,i)=>{
+      const td=document.createElement('td');td.textContent=String(val);
+      if(i===3)td.className=val===0?'ok':'bad';
+      tr.append(td);
+    });
+    $('result').append(tr);
+  }
+  for(const id of ['before','after'])$(id).textContent=report.sample?JSON.stringify(report.sample[id],null,2):'—';
+  $('snap-result').textContent=report.sample?(report.sample.counts.changedRuns?'差分あり':'差分なし'):'未実行';
+  $('trace-count').textContent=report.sample?report.sample.trace.length+' 件':'—';
+  $('trace').replaceChildren();
+  if(!report.sample || !report.sample.trace.length) $('trace').textContent=report.sample?'能力要求はありません。':'実行対象は検証エラーのため未実行です。';
+  else for(const row of report.sample.trace){
+    const div=document.createElement('div');div.className='entry';
+    const line=document.createElement('strong');line.textContent=row.sequence+'. '+row.op+' · ';
+    const tag=document.createElement('span');tag.textContent=row.outcome;tag.className=row.outcome.toLowerCase();
+    const detail=document.createElement('div');detail.textContent=row.detail;
+    div.append(line,tag,detail);$('trace').append(div);
+  }
+  $('error').hidden=!report.error;$('error').textContent=report.error||'';
+  $('export').disabled=false;
+}
+$('run').addEventListener('click',()=>{
+  latest=NullLab.run($('source').value,Number($('repeat').value));
+  draw(latest);
+});
+$('export').addEventListener('click',()=>{
+  if(!latest)return;
+  const record={...latest, observedAt:new Date().toISOString(), proofScope:'finite-command-model-only'};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='frb-null-lab-evidence.json';
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+selectPreset();
+</script></body></html>

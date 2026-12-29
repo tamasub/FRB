@@ -11,10 +11,17 @@
             "id": "04a3732e58bd427d",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "file:C:/Users/tsub-/Downloads/frb-sandbox-press-conference.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
               "icon": "lucide-file",
-              "title": "新規タブ"
+              "title": "frb-sandbox-press-conference"
             }
           }
         ]
@@ -187,6 +194,9 @@
   },
   "active": "04a3732e58bd427d",
   "lastOpenFiles": [
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261229_FRB_sandbox.json.tmp-0c4f6db3-76a2-4eed-8fd8-534ea9fe2070",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261229_FRB_sandbox.json.lock",
+    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261229_FRB_sandbox.json.tmp-a10b5816-6569-4c0c-b714-831c57b6ed54",
     "file:C:/Users/tsub-/Downloads/frb-logos-cv-01.md",
     "file:C:/Users/tsub-/Downloads/frb-public-thought-experiment-03.md",
     "file:C:/Users/tsub-/Downloads/frb-public-thought-experiment-05.md",
@@ -198,8 +208,6 @@
     "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261227_公開思考実験 #3｜「同じようなことを何度もやりたくない」という思考は、どこまで発展するのか？.json.tmp-025e6f44-ee6f-43a6-8767-191186f3d2a8",
     "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261227_公開思考実験 #3｜「同じようなことを何度もやりたくない」という思考は、どこまで発展するのか？.json",
     "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261225_FRB Logos  CV #1.json.tmp-3c65c790-e01a-4986-8bda-697390e81d35",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261225_FRB Logos  CV #1.json.lock",
-    "FRB_Blog/FRB_Logos_CV_EnjoySpiral Model 宣言/20261225_FRB Logos  CV #1.json.tmp-eae63f54-fcdf-4290-a493-05d3cc5498c4",
     "file:C:/Users/tsub-/Downloads/frb-exploration-seed-01-approval-minimization.md",
     "file:C:/Users/tsub-/Downloads/frb-exploration-seeding-02 (1).md",
     "file:C:/Users/tsub-/Downloads/FRB-Qiita-操作可能な文書基盤-20261220.md",
@@ -224,7 +232,6 @@
     "Qiita_CLI/public/bbbb.md",
     "FRB_Blog/AI協働044_generic_editor_体験の自己組織化.md",
     "ChatGPT共有用文脈v0.md",
-    "file:C:/Users/tsub-/Downloads/ChatGPT%E5%85%B1%E6%9C%89%E7%94%A8%E6%96%87%E8%84%88_20261127.md",
-    "articles/my-ai-driven-development-08-thinking-as-class.md"
+    "file:C:/Users/tsub-/Downloads/ChatGPT%E5%85%B1%E6%9C%89%E7%94%A8%E6%96%87%E8%84%88_20261127.md"
   ]
 }

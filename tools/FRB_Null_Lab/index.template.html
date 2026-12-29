@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>FRB Null Lab — 何もしないことの証明</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div><div class="brand">FRB RESEARCH LAB / NULL LAB</div><h1>何もしないことの証明</h1><p>アプリケーション実行空間 — 観測者と実行対象を分離する。</p></div><span class="version">v0.1.0</span></header>
+<section class="workspace">
+<article class="panel target"><div class="panelhead"><h2>実行対象アプリケーション</h2><span class="tag">制限命令空間</span></div>
+<label for="preset">実験パターン</label><select id="preset">
+<option value="nothing">何もしない（空の命令列）</option>
+<option value="blocked">通信しようとする（拒否）</option>
+<option value="restore">書込み後に元に戻す（仮想状態）</option>
+<option value="read">読み取るだけ（仮想状態）</option>
+<option value="output">出力する（仮想出力）</option>
+<option value="custom">カスタム</option></select>
+<label for="source">アプリケーション定義（JSON）</label><textarea id="source" spellcheck="false" autocomplete="off" aria-describedby="spec"></textarea>
+<p class="hint" id="spec">対象は定義済みの命令だけを実行できます。任意のJavaScriptは実行しません。</p>
+<div class="controls"><div><label for="repeat">実行回数</label><select id="repeat"><option value="1">1回</option><option value="100">100回</option><option value="1000">1,000回</option></select></div><button id="run">実行して検証 <span>▶</span></button></div>
+<details><summary>許可された命令と拒否される命令</summary><pre>state.read  {"op":"state.read","key":"x"}
+state.set   {"op":"state.set","key":"x","value":"1"}
+state.delete {"op":"state.delete","key":"x"}
+output.emit {"op":"output.emit","value":"hello"}
+file.read   {"op":"file.read","path":"a.txt"}
+file.write  {"op":"file.write","path":"a.txt","value":"x"}
+network.request {"op":"network.request","target":"example.invalid"}
+timer.schedule {"op":"timer.schedule","delayMs":100}
+ui.update   {"op":"ui.update","value":"x"}</pre><p class="hint">ファイル・ネットワーク・タイマー・UI操作は拒否。仮想状態と仮想出力は実行空間の内部だけで処理します。</p></details>
+</article>
+<article class="panel observer"><div class="panelhead"><h2>観測者・検証装置</h2><span class="tag">対象の外側</span></div>
+<div id="verdict" class="verdict idle" role="status" aria-live="polite"><span id="status">未実行</span><p id="verdict-text">実行結果を待っています。</p></div>
+<div class="metrics"><div><span>実行命令</span><strong id="m-commands">—</strong></div><div><span>能力要求</span><strong id="m-requests">—</strong></div><div><span>拒否された要求</span><strong id="m-blocked">—</strong></div><div><span>状態変化のある回</span><strong id="m-changedRuns">—</strong></div></div>
+<table><thead><tr><th>検証項目</th><th>Expected</th><th>Actual</th><th>Diff</th></tr></thead><tbody id="result"></tbody></table>
+<p id="error" class="error" role="alert" hidden></p><button id="export" class="secondary" disabled>検証記録をJSONで保存</button>
+</article>
+</section>
+<section class="workspace evidence"><article class="panel"><div class="panelhead"><h2>状態スナップショット（第1回）</h2><span class="tag" id="snap-result">未実行</span></div><div class="snapshots"><div><h3>BEFORE</h3><pre id="before">—</pre></div><div><h3>AFTER</h3><pre id="after">—</pre></div></div></article>
+<article class="panel"><div class="panelhead"><h2>能力要求トレース（第1回）</h2><span id="trace-count" class="tag">—</span></div><div id="trace" class="trace">実行結果を待っています。</div></article></section>
+<footer><strong>証明の範囲：</strong>この命令モデル内の対象アプリに限ります。ブラウザ・OS・観測者自身のCPU使用や描画、任意のアプリケーションの無動作までは証明しません。<br>FRB研究所 / 役に立たないAI実験室</footer>
+</main><script src="runtime.js"></script><script src="app.js"></script></body></html>

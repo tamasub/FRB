@@ -1,0 +1,57 @@
+{
+  "version": "0.1.0",
+  "status": "PASS",
+  "repetitions": 1000,
+  "expected": {
+    "completed": 1000,
+    "commands": 0,
+    "requests": 0,
+    "reads": 0,
+    "applied": 0,
+    "blocked": 0,
+    "changedRuns": 0,
+    "failed": 0
+  },
+  "actual": {
+    "completed": 1000,
+    "commands": 0,
+    "requests": 0,
+    "reads": 0,
+    "applied": 0,
+    "blocked": 0,
+    "changedRuns": 0,
+    "failed": 0
+  },
+  "diff": {
+    "completed": 0,
+    "commands": 0,
+    "requests": 0,
+    "reads": 0,
+    "applied": 0,
+    "blocked": 0,
+    "changedRuns": 0,
+    "failed": 0
+  },
+  "error": null,
+  "sample": {
+    "before": {
+      "state": {},
+      "output": []
+    },
+    "after": {
+      "state": {},
+      "output": []
+    },
+    "counts": {
+      "commands": 0,
+      "requests": 0,
+      "reads": 0,
+      "applied": 0,
+      "blocked": 0,
+      "changedRuns": 0,
+      "failed": 0
+    },
+    "trace": []
+  },
+  "source": "{\"actions\":[]}"
+}
