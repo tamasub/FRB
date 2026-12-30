@@ -10,7 +10,7 @@
 # 2026-08-28 19:07:24 JST — AI協働 判断構造モデル — CORA Model — 足りていなかったのは判断軸・制約！？
 - Platform: zenn
 - URL: https://zenn.dev/frb_tamasub/articles/ai-collaboration-cora-model
-- 更新日時: 2026-12-18 20:33:51 JST
+- 更新日時: 2026-12-30 12:45:55 JST
 - Tags: promptengineering, decisionmaking, aicollaboration, cora, FRB研究所
 
 <h1 id="cora-model(%E3%82%B3%E3%83%BC%E3%83%A9%E3%83%BB%E3%83%A2%E3%83%87%E3%83%AB)" data-line="0" class="code-line">
@@ -35,7 +35,8 @@ AIが適切に判断できる空間を設計する能力へシフトしよう！
 目的関数でより良い経路を選ぶ。</p>
 <p data-line="27" class="code-line">これが、AIが適切に判断できる空間の設計である。</p>
 </blockquote>
-<p data-line="29" class="code-line"><img src="https://static.zenn.studio/user-upload/deployed-images/da12c26bf3ed678e6c2e0023.png?sha=9e205cab8ea4360dc692f230423166729da5c829" alt="画像" class="md-img" loading="lazy"></p>
+<p data-line="29" class="code-line">![画像]<br>
+<img src="https://static.zenn.studio/user-upload/233c6cb5577e-20261230.png" alt="" class="md-img" loading="lazy"></p>
 <p data-line="32" class="code-line">必要な制約を設けながら、AIの裁量範囲を最大化する。<br>
 人間が細かく指示する能力から、AIが適切に<strong>判断できる空間を設計する能力</strong>へ。</p>
 <hr data-line="35" class="code-line">
@@ -144,7 +145,7 @@ AIが適切に判断できる空間を設計する能力へシフトしよう！
 </tbody>
 </table>
 <p data-line="161" class="code-line">この3つは独立しているが、循環する。</p>
-<span class="embed-block zenn-embedded zenn-embedded-mermaid"><iframe id="zenn-embedded__40d98e692224e" src="https://embed.zenn.studio/mermaid#zenn-embedded__40d98e692224e" data-content="flowchart%20TB%0A%0A%20%20%20%20F%5B%22Objective%20Function%3Cbr%2F%3E%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%EF%BC%88%E6%9C%80%E4%B8%8A%E4%BD%8D%E3%83%BBOptional%EF%BC%89%22%5D%0A%20%20%20%20T%5B%E6%80%9D%E8%80%83%E3%83%AD%E3%82%B0%3Cbr%2F%3E%E9%81%95%E5%92%8C%E6%84%9F%E3%83%BB%E4%BB%AE%E8%AA%AC%E3%83%BB%E8%A9%A6%E8%A1%8C%E9%8C%AF%E8%AA%A4%5D%0A%20%20%20%20D%5B%E5%88%A4%E6%96%AD%E3%83%AD%E3%82%B0%3Cbr%2F%3E%E5%88%A4%E6%96%AD%E3%83%BB%E5%88%A4%E6%96%AD%E7%90%86%E7%94%B1%5D%0A%20%20%20%20C%5B%22CORA%20Model%3Cbr%2F%3E%E6%96%87%E8%84%88%20%2F%20%E5%88%A4%E6%96%AD%E8%BB%B8%20%2F%20%E5%88%B6%E7%B4%84%20%2F%20%E8%B2%AC%E5%8B%99%22%5D%0A%20%20%20%20E%5B%E5%AE%9F%E8%A1%8C%E3%83%BB%E6%AF%94%E8%BC%83%E3%83%BB%E5%B7%AE%E5%88%86%5D%0A%20%20%20%20A%7B%E4%BA%BA%E9%96%93%E6%89%BF%E8%AA%8D%7D%0A%0A%20%20%20%20F%20-.-%3E%7C%E5%AE%9A%E7%BE%A9%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B%E5%A0%B4%E5%90%88%E3%80%81%E5%85%A8%E4%BD%93%E3%82%92%E6%96%B9%E5%90%91%E3%81%A5%E3%81%91%E3%82%8B%7C%20C%0A%20%20%20%20T%20--%3E%7C%E6%84%8F%E6%80%9D%E6%B1%BA%E5%AE%9A%E3%81%8C%E5%BF%85%E8%A6%81%E3%81%AB%E3%81%AA%E3%82%8B%7C%20D%0A%20%20%20%20C%20--%3E%7C%E5%88%A4%E6%96%AD%E6%9D%90%E6%96%99%E3%81%A8%E3%81%97%E3%81%A6%E9%81%A9%E7%94%A8%7C%20D%0A%20%20%20%20D%20--%3E%20E%0A%20%20%20%20E%20--%3E%20A%0A%0A%20%20%20%20A%20--%3E%7C%E6%89%BF%E8%AA%8D%E3%83%BB%E9%81%95%E5%92%8C%E6%84%9F%E3%83%BB%E4%BF%9D%E7%95%99%7C%20D%0A%20%20%20%20D%20--%3E%7C%E5%86%8D%E5%88%A9%E7%94%A8%E5%8F%AF%E8%83%BD%E3%81%AA%E6%83%85%E5%A0%B1%E3%82%92%E8%92%B8%E7%95%99%7C%20C%0A%20%20%20%20A%20--%3E%7C%E6%96%B0%E3%81%97%E3%81%84%E9%81%95%E5%92%8C%E6%84%9F%7C%20T" frameborder="0" scrolling="no" loading="lazy"></iframe></span><p data-line="184" class="code-line">ここで重要なのは、</p>
+<span class="embed-block zenn-embedded zenn-embedded-mermaid"><iframe id="zenn-embedded__b8195d37d0dab" src="https://embed.zenn.studio/mermaid#zenn-embedded__b8195d37d0dab" data-content="flowchart%20TB%0A%0A%20%20%20%20F%5B%22Objective%20Function%3Cbr%2F%3E%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%EF%BC%88%E6%9C%80%E4%B8%8A%E4%BD%8D%E3%83%BBOptional%EF%BC%89%22%5D%0A%20%20%20%20T%5B%E6%80%9D%E8%80%83%E3%83%AD%E3%82%B0%3Cbr%2F%3E%E9%81%95%E5%92%8C%E6%84%9F%E3%83%BB%E4%BB%AE%E8%AA%AC%E3%83%BB%E8%A9%A6%E8%A1%8C%E9%8C%AF%E8%AA%A4%5D%0A%20%20%20%20D%5B%E5%88%A4%E6%96%AD%E3%83%AD%E3%82%B0%3Cbr%2F%3E%E5%88%A4%E6%96%AD%E3%83%BB%E5%88%A4%E6%96%AD%E7%90%86%E7%94%B1%5D%0A%20%20%20%20C%5B%22CORA%20Model%3Cbr%2F%3E%E6%96%87%E8%84%88%20%2F%20%E5%88%A4%E6%96%AD%E8%BB%B8%20%2F%20%E5%88%B6%E7%B4%84%20%2F%20%E8%B2%AC%E5%8B%99%22%5D%0A%20%20%20%20E%5B%E5%AE%9F%E8%A1%8C%E3%83%BB%E6%AF%94%E8%BC%83%E3%83%BB%E5%B7%AE%E5%88%86%5D%0A%20%20%20%20A%7B%E4%BA%BA%E9%96%93%E6%89%BF%E8%AA%8D%7D%0A%0A%20%20%20%20F%20-.-%3E%7C%E5%AE%9A%E7%BE%A9%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B%E5%A0%B4%E5%90%88%E3%80%81%E5%85%A8%E4%BD%93%E3%82%92%E6%96%B9%E5%90%91%E3%81%A5%E3%81%91%E3%82%8B%7C%20C%0A%20%20%20%20T%20--%3E%7C%E6%84%8F%E6%80%9D%E6%B1%BA%E5%AE%9A%E3%81%8C%E5%BF%85%E8%A6%81%E3%81%AB%E3%81%AA%E3%82%8B%7C%20D%0A%20%20%20%20C%20--%3E%7C%E5%88%A4%E6%96%AD%E6%9D%90%E6%96%99%E3%81%A8%E3%81%97%E3%81%A6%E9%81%A9%E7%94%A8%7C%20D%0A%20%20%20%20D%20--%3E%20E%0A%20%20%20%20E%20--%3E%20A%0A%0A%20%20%20%20A%20--%3E%7C%E6%89%BF%E8%AA%8D%E3%83%BB%E9%81%95%E5%92%8C%E6%84%9F%E3%83%BB%E4%BF%9D%E7%95%99%7C%20D%0A%20%20%20%20D%20--%3E%7C%E5%86%8D%E5%88%A9%E7%94%A8%E5%8F%AF%E8%83%BD%E3%81%AA%E6%83%85%E5%A0%B1%E3%82%92%E8%92%B8%E7%95%99%7C%20C%0A%20%20%20%20A%20--%3E%7C%E6%96%B0%E3%81%97%E3%81%84%E9%81%95%E5%92%8C%E6%84%9F%7C%20T" frameborder="0" scrolling="no" loading="lazy"></iframe></span><p data-line="184" class="code-line">ここで重要なのは、</p>
 <blockquote data-line="186" class="code-line">
 <p data-line="186" class="code-line"><strong>判断ログを保存すること自体が目的ではない</strong></p>
 </blockquote>
