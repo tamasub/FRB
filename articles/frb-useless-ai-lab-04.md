@@ -2,7 +2,7 @@
 title: "FRB研究室：『役に立たないAI実験室』 #4 成長は共有で加速する — 人間の仲間に出会いたくなった元旦"
 emoji: "🌱"
 type: "idea"
-topics: ["ai", "chatgpt", "思考拡張", "ai協働", "個人開発"]
+topics: ["ai", "chatgpt", "AI実験室", "ai協働", "個人開発"]
 published: true
 ---
 
