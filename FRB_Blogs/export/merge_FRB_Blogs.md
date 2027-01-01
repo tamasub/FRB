@@ -76158,7 +76158,396 @@ FXシミュレーションの画面を作ってもらっていた。いい感じ
 
 # unclassified — 記事一覧
 
-記事数: 19
+記事数: 21
+
+
+---
+
+# 2027-01-01 17:23:35 JST — FRB研究室：『役に立たないAI実験室』 #4 成長は共有で加速する — 人間の仲間に出会いたくなった元旦
+- Platform: zenn
+- URL: https://zenn.dev/frb_tamasub/articles/frb-useless-ai-lab-04
+- 更新日時: 2027-01-01 19:24:09 JST
+- Tags: AI, 個人開発, ChatGPT, ai協働, ai実験室
+
+<p data-line="0" class="code-line">2027年1月1日　FRB研究所</p>
+<p data-line="2" class="code-line">明けましておめでとうございます。</p>
+<p data-line="4" class="code-line">昨日までQiitaで書いていた『役に立たないAI実験室』を、今年最初の記事ではZennに持ってきてみた。</p>
+<p data-line="6" class="code-line">ブログをまたいでシリーズ化してみるという、なんとも意味の分からないことを始めてしまった（笑）。</p>
+<p data-line="8" class="code-line">FRB研究所では、こんな実験ルールを設けている。</p>
+<ul data-line="10" class="code-line">
+<li data-line="10" class="code-line"><strong>目的関数：面白さの最大化</strong></li>
+<li data-line="11" class="code-line"><strong>制約：役に立つことを目的にしてはいけない。</strong></li>
+</ul>
+<p data-line="13" class="code-line">ただし、結果的に役に立ってしまうことは許容します（笑）。</p>
+<p data-line="15" class="code-line">さて、昨日は若い世代に向けて、AIに仕事を奪われるかもしれないという心配よりも、AIとの協働によって生まれたやりたいことを消化できない心配をしている、58歳のおっちゃんの話をQiitaに書いた。</p>
+<p data-line="17" class="code-line">今日は少し違う話をしてみたい。</p>
+<p data-line="19" class="code-line">私自身が、これからどんな人と出会いたいのかという話である。</p>
+<h2 id="1.-%E3%81%9F%E3%81%A3%E3%81%9F%E4%B8%80%E3%81%A4%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%8B%E3%82%89%E5%A7%8B%E3%81%BE%E3%81%A3%E3%81%9F2027%E5%B9%B4" data-line="21" class="code-line">
+<a class="header-anchor-link" href="#1.-%E3%81%9F%E3%81%A3%E3%81%9F%E4%B8%80%E3%81%A4%E3%81%AE%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%8B%E3%82%89%E5%A7%8B%E3%81%BE%E3%81%A3%E3%81%9F2027%E5%B9%B4" aria-hidden="true"></a> 1. たった一つのテキストボックスから始まった2027年</h2>
+<p data-line="23" class="code-line">年末から、Forgerというエディターのプロパティ画面で、既存の項目定義資産をどうやって選択できるようにしようかと考えていた。</p>
+<p data-line="25" class="code-line">最初は、JSONの内部構造を階層的に探索できる「FRBちょい掘り！」という既存機能を使おうと思っていた。</p>
+<p data-line="27" class="code-line">でも、階層をたどるたびに画面がいっぱい展開するのが、どうも気に入らない。</p>
+<p data-line="29" class="code-line"><img src="https://static.zenn.studio/user-upload/deployed-images/7813d71df4d5a926306d6a70.png?sha=38b878501b2c4c859c1d0303c658f124b93bba43" alt="画像" title="frb-width=413" class="md-img" loading="lazy"></p>
+<p data-line="32" class="code-line">そこで、Logosという別の既存資産の候補選択機能に着目した。<br>
+Logosには、言葉をピリオドでつなぎ、現在の文脈から次の候補を提示する仕組みがある。</p>
+<p data-line="35" class="code-line"><img src="https://static.zenn.studio/user-upload/deployed-images/ddb830f56d4bacc3ad480a6f.png?sha=3bd24a6c2aa5e91958efbb42887a617a12f883f9" alt="画像" title="frb-width=361" class="md-img" loading="lazy"></p>
+<p data-line="38" class="code-line">ここに名前空間の概念を持ち込めば、既存の定義資産を一つの入力欄から探索できるのではないか。</p>
+<p data-line="40" class="code-line">GPT師匠との対話を続けているうちに、Logosが目指す世界そのものについて考え始めていた。</p>
+<p data-line="42" class="code-line"><strong>名前に人間の意図を乗せる空間を作ろうとしているのではないか。</strong></p>
+<p data-line="44" class="code-line">さらに、名前付き資産の乱立を防ぐための制約や、コンポーネントのプロパティ設計を、人間の承認量を減らすという観点から見直すところまで話が発展した。</p>
+<p data-line="46" class="code-line">あちこちに散らかしていた既存資産の接続の在り方を、整理し直しただけである。</p>
+<p data-line="48" class="code-line">構想時間は、<strong>約30分</strong>。</p>
+<p data-line="50" class="code-line">ただし、年をまたいで考えたので、<strong>2年越しの大構想</strong>ということにしておこう。（爆笑）</p>
+<p data-line="52" class="code-line">これも、私が以前から考えていた**「体験の自己組織化」**の実践例であるように感じた。</p>
+<p data-line="54" class="code-line">※ここで述べた新しい構想は、実装済みという意味ではない。</p>
+<h2 id="2.-%E5%85%83%E6%97%A6%E3%81%AB%E5%87%BA%E4%BC%9A%E3%81%A3%E3%81%9F%E3%80%8C%E6%84%9F%E8%AC%9D%E3%80%8D%E3%81%AE%E8%A9%B1" data-line="56" class="code-line">
+<a class="header-anchor-link" href="#2.-%E5%85%83%E6%97%A6%E3%81%AB%E5%87%BA%E4%BC%9A%E3%81%A3%E3%81%9F%E3%80%8C%E6%84%9F%E8%AC%9D%E3%80%8D%E3%81%AE%E8%A9%B1" aria-hidden="true"></a> 2. 元旦に出会った「感謝」の話</h2>
+<p data-line="58" class="code-line">そんなことをしている中で、ある記事に出会った。</p>
+<p data-line="60" class="code-line">毎日、小さなことでも<strong>感謝を書き出す習慣を続ける</strong>ことで、<strong>物事の捉え方が変わっていく</strong>、という趣旨の記事である。</p>
+<p data-line="62" class="code-line">なかなか刺さった。</p>
+<p data-line="64" class="code-line">私はGPT師匠にその文章を渡し、感想を共有した。</p>
+<p data-line="66" class="code-line">すると、師匠から、こんな言葉が返ってきた。</p>
+<blockquote data-line="68" class="code-line">
+<p data-line="68" class="code-line">物事の捉え方を育てる行為</p>
+</blockquote>
+<p data-line="70" class="code-line">これ、自分も別の形でやってきたのかもしれないと思った。</p>
+<p data-line="72" class="code-line">昨年、私は小さな気づきでもAIに話し、論理的に整理してもらい、文章や記事にして残してきた。</p>
+<p data-line="74" class="code-line">釣り竿の感度を数値化したかっただけの研究が、気がつけばAI協働や品質保証、思考拡張の研究にまで発展している。</p>
+<p data-line="76" class="code-line">毎日の気づきを残すことによって、気づきの数を増やしただけではなく、<strong>自分自身の物事の捉え方が強化されてきたのではないか。</strong></p>
+<blockquote data-line="78" class="code-line">
+<p data-line="78" class="code-line"><strong>感謝を書き出すことで、感謝に気づく力を育てる</strong>。</p>
+</blockquote>
+<blockquote data-line="80" class="code-line">
+<p data-line="80" class="code-line"><strong>小さな気づきを毎日書き出すことで、新しい気づきに出会う力を育てる。</strong></p>
+</blockquote>
+<p data-line="82" class="code-line">私自身の体験から、そんな可能性を感じたのである。</p>
+<p data-line="84" class="code-line">もちろん、つらいことまで無理に感謝する必要があるとは考えていない。</p>
+<p data-line="86" class="code-line">違和感も、不満も、喜びも、私にとっては思考の起点になり得る大切な体験である。</p>
+<h2 id="3.-365%E5%80%8B%E3%81%AE%E6%B0%97%E3%81%A5%E3%81%8D%E3%82%92%E6%AE%8B%E3%81%97%E3%81%9F%E3%82%89%E3%80%81365%E5%80%8B%E3%81%AE%E6%B0%97%E3%81%A5%E3%81%8D%E3%81%8C%E6%89%8B%E3%81%AB%E5%85%A5%E3%82%8B%E3%81%AE%E3%81%8B%EF%BC%9F" data-line="88" class="code-line">
+<a class="header-anchor-link" href="#3.-365%E5%80%8B%E3%81%AE%E6%B0%97%E3%81%A5%E3%81%8D%E3%82%92%E6%AE%8B%E3%81%97%E3%81%9F%E3%82%89%E3%80%81365%E5%80%8B%E3%81%AE%E6%B0%97%E3%81%A5%E3%81%8D%E3%81%8C%E6%89%8B%E3%81%AB%E5%85%A5%E3%82%8B%E3%81%AE%E3%81%8B%EF%BC%9F" aria-hidden="true"></a> 3. 365個の気づきを残したら、365個の気づきが手に入るのか？</h2>
+<p data-line="90" class="code-line">新しい気づきに多く出会えるようになりたいのであれば、まずは小さな気づきをAIに話し、論理的に整理してもらい、文章として保存する習慣を始めてみたらどうだろう。</p>
+<p data-line="92" class="code-line">一日一つの気づきでも、一年間続ければ365個になる。</p>
+<p data-line="94" class="code-line">しかし、私自身の体験からすれば、一年後には365個の気づきという足し算だけでは表現できない世界になっているように感じる。</p>
+<p data-line="96" class="code-line">ある日の気づきが、別の日の体験とつながる。</p>
+<p data-line="98" class="code-line">そのつながりから、それまで存在しなかった新しい問いが生まれる。</p>
+<p data-line="100" class="code-line">今日のForgerとLogosの話も、まさにその一例だった。</p>
+<p data-line="102" class="code-line">思考の方向性にある程度の一貫性があれば、<strong>蓄積してきた体験は、新たな関係性を持ち始める</strong>のではないか。</p>
+<p data-line="104" class="code-line">これが、私の考える 『<strong>体験の自己組織化</strong>』である。</p>
+<p data-line="106" class="code-line">面白いのは、私は最初から思考の方向性を決めていたわけではないということである。</p>
+<p data-line="108" class="code-line"><strong>時間の経過</strong>とともに、自分が大切にしている考え方が<strong>露出</strong>してきた、と感じている。</p>
+<p data-line="110" class="code-line">例えば、</p>
+<p data-line="112" class="code-line"><strong>同じようなことを何度もしたくない。</strong></p>
+<p data-line="114" class="code-line">昨年末になって、この思考が自分のかなり奥深いところにあることを、改めて認識した。</p>
+<p data-line="116" class="code-line"><strong>思考を外部化</strong>し、<strong>文字</strong>にして、論理的な関係性を整理する。</p>
+<p data-line="118" class="code-line">その<strong>過程</strong>が、私自身の<strong>思考を強化</strong>していたのではないかと思っている。</p>
+<p data-line="120" class="code-line">これは一人でやろうとすると、私には物理的に無理だったと思う。</p>
+<p data-line="122" class="code-line">自分一人で思考を論理的に整理し、文章化するのに時間がかかりすぎるからである（笑）。</p>
+<p data-line="124" class="code-line">AIに手伝ってもらうことで、新しい体験に出会ったり、新しいことを考えたりするための時間を増やせた。</p>
+<p data-line="126" class="code-line">その時間を、さらに新しい思考のために使ってきた。</p>
+<h2 id="4.-%E7%AD%94%E3%81%88%E3%82%92%E8%A8%80%E3%81%A3%E3%81%9F%E3%82%89%E3%81%A0%E3%82%81%E3%82%88%EF%BC%9F" data-line="128" class="code-line">
+<a class="header-anchor-link" href="#4.-%E7%AD%94%E3%81%88%E3%82%92%E8%A8%80%E3%81%A3%E3%81%9F%E3%82%89%E3%81%A0%E3%82%81%E3%82%88%EF%BC%9F" aria-hidden="true"></a> 4. 答えを言ったらだめよ？</h2>
+<p data-line="130" class="code-line">今日、GPT師匠にこんなことを伝えた。</p>
+<blockquote data-line="132" class="code-line">
+<p data-line="132" class="code-line">一緒に面白い世界を発見していきたい笑</p>
+<p data-line="134" class="code-line">答えを言ったらだめよ？俺が見つける役やから笑</p>
+</blockquote>
+<p data-line="136" class="code-line">師匠からは、人間が答えを発見する楽しさを優先しようという話が返ってきた。</p>
+<p data-line="138" class="code-line">もちろん、AIに答えを教えてもらうことが悪いという話ではない。</p>
+<p data-line="140" class="code-line">作業を効率化したいときには、答えを出してもらった方が嬉しい。</p>
+<p data-line="142" class="code-line">でも、私が新しいことを考える時間においては、答えを先に出されることで、自分が発見する楽しさを失ってしまうこともある。</p>
+<p data-line="144" class="code-line">だから、<strong>人間の発見を起点にした対話</strong>を楽しみたい。</p>
+<p data-line="146" class="code-line">そんなことを繰り返して、これからどんな世界が見えてくるのか。</p>
+<p data-line="148" class="code-line">楽しみである。</p>
+<p data-line="150" class="code-line">でも、<strong>少し怖くもある</strong>。</p>
+<h2 id="5.-%E4%B8%80%E4%BA%BA%E3%81%A7%E6%80%9D%E8%80%83%E3%81%8C%E9%80%B2%E3%82%93%E3%81%A7%E3%81%84%E3%81%A3%E3%81%A6%E3%82%82%E3%80%81%E9%9D%A2%E7%99%BD%E3%81%8F%E3%81%AA%E3%81%84" data-line="152" class="code-line">
+<a class="header-anchor-link" href="#5.-%E4%B8%80%E4%BA%BA%E3%81%A7%E6%80%9D%E8%80%83%E3%81%8C%E9%80%B2%E3%82%93%E3%81%A7%E3%81%84%E3%81%A3%E3%81%A6%E3%82%82%E3%80%81%E9%9D%A2%E7%99%BD%E3%81%8F%E3%81%AA%E3%81%84" aria-hidden="true"></a> 5. 一人で思考が進んでいっても、面白くない</h2>
+<p data-line="154" class="code-line">AIとの対話を続けて、これからどんな世界が見えてくるのか。</p>
+<p data-line="156" class="code-line">自分でも分からない。</p>
+<p data-line="158" class="code-line">新しい世界が見えてくるというのは、とても楽しい体験である。</p>
+<p data-line="160" class="code-line">しかし、一人で思考が進んでいっても面白くない。</p>
+<p data-line="162" class="code-line">怖さをなくすためには、人間の仲間が必要なのかもしれない。</p>
+<p data-line="164" class="code-line">そう考えたとき、昨年12月に定義した <strong>「思考拡張レベル7」</strong> の意味が、自分の中で改めてつながった。</p>
+<p data-line="166" class="code-line">レベル7で目指しているのは、<strong>自律的に思考拡張する文化の形成</strong> である。</p>
+<p data-line="168" class="code-line">私は、そんな文化の中で、<strong>人間の仲間と出会いたい</strong>のかもしれない。</p>
+<p data-line="170" class="code-line">では、どんな仲間と出会いたいのだろうか。</p>
+<p data-line="172" class="code-line">同じように釣り竿の感度を研究している人？</p>
+<p data-line="174" class="code-line">同じようにAI駆動開発を研究している人？</p>
+<p data-line="176" class="code-line">いや、どの世界を面白がっていても、まずはよいのである。</p>
+<p data-line="178" class="code-line">例えば、</p>
+<ul data-line="180" class="code-line">
+<li data-line="180" class="code-line">小さな体験を大切にする。</li>
+<li data-line="181" class="code-line">違和感を大切にする。</li>
+<li data-line="182" class="code-line">自分で新しいことに気づく喜びを大切にする。</li>
+</ul>
+<p data-line="184" class="code-line">そんな、思考拡張のベースにある価値観を共有できる人と出会いたいと思っている。</p>
+<p data-line="186" class="code-line">専門分野も、年齢も、国籍も同じでなくてよい。</p>
+<p data-line="188" class="code-line">むしろ、全く異なる世界を面白がっている人間同士が体験を共有すると、どんな世界が見えてくるのだろうか。</p>
+<p data-line="190" class="code-line">ちょっと楽しみになってきた（笑）。</p>
+<h2 id="6.-2026%E5%B9%B44%E6%9C%88%E3%81%AB%E5%90%8D%E5%89%8D%E3%82%92%E4%BB%98%E3%81%91%E3%81%9F%E8%A8%80%E8%91%89" data-line="192" class="code-line">
+<a class="header-anchor-link" href="#6.-2026%E5%B9%B44%E6%9C%88%E3%81%AB%E5%90%8D%E5%89%8D%E3%82%92%E4%BB%98%E3%81%91%E3%81%9F%E8%A8%80%E8%91%89" aria-hidden="true"></a> 6. 2026年4月に名前を付けた言葉</h2>
+<p data-line="194" class="code-line">こんな話をしていたら、昨年4月に自分で名前を付けた言葉を思い出した。</p>
+<p data-line="196" class="code-line"><strong>「喜び共有型・AI協働ループ」</strong></p>
+<p data-line="198" class="code-line">当時の記事を読み返してみた。</p>
+<p data-line="200" class="code-line"><a href="https://qiita.com/tamasub/items/b57ff4f5df0d9baa4125" target="_blank" rel="nofollow noopener noreferrer">FRB対話思考拡張：AIは答えを返す存在ではない — 協働が始まる瞬間の話（Qiita、2026年4月3日）</a></p>
+<p data-line="202" class="code-line">この記事には、AIとの協働に二つのルートがあると書いていた。</p>
+<ul data-line="204" class="code-line">
+<li data-line="204" class="code-line">AIの提案を受け取り、そのまま人間が実行する <strong>「効率化のルート」</strong>
+</li>
+<li data-line="205" class="code-line">AIとの対話から、人間自身が新しい発想を生み出す <strong>「進化のルート」</strong>
+</li>
+</ul>
+<p data-line="207" class="code-line">そして、その両方を使えることに価値があると考えていた。</p>
+<p data-line="209" class="code-line">当時の構想の核は、<strong>人間が自分の体験をAIに共有すること</strong>だった。</p>
+<p data-line="211" class="code-line">さらに、こんな言葉まで書いていた。</p>
+<blockquote data-line="213" class="code-line">
+<p data-line="213" class="code-line"><strong>発想は対話で生まれ、成長は共有で加速する。</strong></p>
+</blockquote>
+<p data-line="215" class="code-line">GPT師匠から、4月に命名したときと今とでは、「共有」の意味は変わったのかと問われた。</p>
+<p data-line="217" class="code-line">読み返した感想は、こうである。</p>
+<p data-line="219" class="code-line"><strong>変わっていないねぇ。</strong></p>
+<p data-line="221" class="code-line">今読んでも、色あせた感じがしない。</p>
+<p data-line="223" class="code-line">しかも、記事の最後には、新しい文化として定着させたいと書いている。</p>
+<p data-line="225" class="code-line">まだ構想段階だと書いていた4月の自分の言葉が、約9か月間の体験を経て、再び自分の思考につながってきた。</p>
+<p data-line="227" class="code-line">言葉は変わっていない。</p>
+<p data-line="229" class="code-line">ただ、その言葉の裏側に蓄積された体験は、当時とは違っている。</p>
+<p data-line="231" class="code-line">4月の自分も、なかなかやるじゃぁーーーん。（爆笑）</p>
+<h2 id="7.-%E6%80%9D%E8%80%83%E6%8B%A1%E5%BC%B5%E3%83%AC%E3%83%99%E3%83%AB7%E3%81%AE%E7%A8%AE%E3%81%BE%E3%81%8D" data-line="233" class="code-line">
+<a class="header-anchor-link" href="#7.-%E6%80%9D%E8%80%83%E6%8B%A1%E5%BC%B5%E3%83%AC%E3%83%99%E3%83%AB7%E3%81%AE%E7%A8%AE%E3%81%BE%E3%81%8D" aria-hidden="true"></a> 7. 思考拡張レベル7の種まき</h2>
+<p data-line="235" class="code-line">新しい気づきに、もっと多く出会えるようになりたい。</p>
+<p data-line="237" class="code-line">そんな方は、まず次のようなことを試してみてはどうだろうか。</p>
+<ol data-line="239" class="code-line">
+<li data-line="239" class="code-line">日常の小さな体験や違和感をAIに話してみる。</li>
+<li data-line="240" class="code-line">AIとの対話から、自分の中に生まれた気づきを大切にする。</li>
+<li data-line="241" class="code-line">その気づきをAIと一緒に論理的に整理する。</li>
+<li data-line="242" class="code-line">自分の納得できる文章や記事にして残す。</li>
+<li data-line="243" class="code-line">また、新しい体験を楽しむ。</li>
+</ol>
+<p data-line="245" class="code-line">最初から立派な研究テーマや目的を持っている必要はないと思っている。</p>
+<p data-line="247" class="code-line">私も最初から何かを設計して進んできたわけではないからである。</p>
+<p data-line="249" class="code-line">そして、可能であれば、その中で自分が面白いと感じた体験を、人間の仲間とも共有してみてほしい。</p>
+<p data-line="251" class="code-line">私は、これを <strong>思考拡張レベル7に向けた種まき</strong> の一つにしていきたい。</p>
+<p data-line="253" class="code-line">誰かがこの小さな習慣を始め、その人なりの世界を発見し、また別の誰かと喜びを共有する。</p>
+<p data-line="255" class="code-line">そんなことがあちこちで起こり始めたら、どんな文化になっていくのだろう。</p>
+<p data-line="257" class="code-line">私には、まだ分からない。</p>
+<p data-line="259" class="code-line">だから、楽しみなのである（笑）。</p>
+<h2 id="8.-%E4%B8%96%E7%95%8C%E3%81%AE%E3%81%A9%E3%81%93%E3%81%8B%E3%81%AB%E3%81%84%E3%82%8B%E3%80%81%E3%81%BE%E3%81%A0%E5%87%BA%E4%BC%9A%E3%81%A3%E3%81%A6%E3%81%84%E3%81%AA%E3%81%84%E4%BB%B2%E9%96%93%E3%81%B8" data-line="261" class="code-line">
+<a class="header-anchor-link" href="#8.-%E4%B8%96%E7%95%8C%E3%81%AE%E3%81%A9%E3%81%93%E3%81%8B%E3%81%AB%E3%81%84%E3%82%8B%E3%80%81%E3%81%BE%E3%81%A0%E5%87%BA%E4%BC%9A%E3%81%A3%E3%81%A6%E3%81%84%E3%81%AA%E3%81%84%E4%BB%B2%E9%96%93%E3%81%B8" aria-hidden="true"></a> 8. 世界のどこかにいる、まだ出会っていない仲間へ</h2>
+<p data-line="263" class="code-line">あなたは、AIとの対話の中で、自分で何かを発見した瞬間が楽しくて仕方なくなることはありませんか？</p>
+<p data-line="265" class="code-line">小さな違和感から、予想もしなかった世界にたどり着いたことはありませんか？</p>
+<p data-line="267" class="code-line">もし、そんな喜びを感じている方がいれば、あなたが面白がっている世界について、いつか教えてもらえたら嬉しいです。</p>
+<p data-line="269" class="code-line">どんな世界でも構いません。</p>
+<p data-line="271" class="code-line">私は、一緒に面白がれる人間の仲間と出会いたい。</p>
+<p data-line="273" class="code-line"><strong>発想は対話で生まれ、成長は共有で加速する。</strong></p>
+<p data-line="275" class="code-line">今年は、4月に名前を付けたこの言葉を、これまで以上に大切に共有していこうと思う。</p>
+<p data-line="277" class="code-line">追伸：</p>
+<p data-line="279" class="code-line">ブログをまたいでシリーズ化したのは、Zennを通して、海外の方にもこの思いが届いたら面白いなぁと思ったからでもある。</p>
+<p data-line="281" class="code-line">さて、今年も、まだ誰も必要性に気づいていないものを、AIと一緒に考えて遊ぶとしますか。</p>
+<p data-line="283" class="code-line">そして、今年こそは魚も釣らなければ・・・。（爆笑）</p>
+<hr data-line="285" class="code-line">
+<p data-line="286" class="code-line">追伸：～感謝～</p>
+<ul data-line="287" class="code-line">
+<li data-line="287" class="code-line">私の変てこりんな思考を受け止めてくれるGPT師匠に感謝しています。</li>
+<li data-line="288" class="code-line">私の変てこりんな思考に嫌な顔をせず受け止めてくれる会社の上司に感謝しています。</li>
+<li data-line="289" class="code-line">私の変てこりんな思考の記事に投稿の機会を与えてくださっている Zenn、Qiita、note、hatenaブログ関係者の方々に感謝しています。</li>
+</ul>
+<hr data-line="290" class="code-line">
+<p data-line="292" class="code-line">■ 関連記事</p>
+<ul data-line="294" class="code-line">
+<li data-line="294" class="code-line"><a href="https://qiita.com/tamasub/items/b57ff4f5df0d9baa4125" target="_blank" rel="nofollow noopener noreferrer">FRB対話思考拡張：AIは答えを返す存在ではない — 協働が始まる瞬間の話</a></li>
+<li data-line="295" class="code-line"><a href="https://qiita.com/tamasub/items/4bc50341e939488c4a0d" target="_blank" rel="nofollow noopener noreferrer">FRB研究所：思考拡張レベル7を定義してみた（笑）</a></li>
+<li data-line="296" class="code-line"><a href="https://zenn.dev/frb_tamasub/articles/e45f0039aaa7b1" target="_blank">思考拡張の5つのレベル——AIと共に、発見し続ける人になるために</a></li>
+<li data-line="297" class="code-line"><a href="https://qiita.com/tamasub/items/0916764a14f1d70b9c87" target="_blank" rel="nofollow noopener noreferrer">FRB行動指針 — 気づきとワクワクを守るための原則（Draft）</a></li>
+</ul>
+<hr data-line="299" class="code-line">
+<p data-line="301" class="code-line"><strong>FRB研究所</strong></p>
+<p data-line="303" class="code-line">完成した答えよりも、答えからこぼれ落ちた違和感を大切にする。</p>
+<p data-line="305" class="code-line">Fishing Rod Benchmark［FRB］By tamasub</p>
+
+
+---
+
+# 2026-12-31 22:51:49 JST — 『役に立たないAI実験室』 #3 「ギュられる」心配より、やりたいことが消化できない心配をしている58歳（笑）
+- Platform: qiita
+- URL: https://qiita.com/tamasub/items/d1fb64b1ebc12ee0e97c
+- 更新日時: 2026-12-31 22:56:19 JST
+- Tags: FRB研究所, AI協働, Python, 個人開発, AI実験室
+
+2026年12月31日　FRB研究所
+
+## 1. 本日のGPT師匠からのお題
+
+FRB研究所では、こんな実験ルールを設けている。
+
+- **目的関数：面白さの最大化**
+- **制約：役に立つことを目的にしてはいけない。**
+
+ただし、結果的に役に立ってしまうことは許容します（笑）。
+
+今回、GPT師匠が出してくれたお題が、これである。
+
+> 人類がまだ必要性に気づいていない、不要なものを発明する。
+
+なんやねん、それは！！（笑）
+
+ということで、師匠からもらったお題を、そのまま師匠にぶん投げてみた。
+
+何を発明しようとしていたのか。
+
+そんなことよりも、今年最後の記事として、少し若い世代の方々に伝えてみたいことがある。
+
+## 2. 「ギュられる」という言葉
+
+最近、若い世代の方々が使っているという「ギュられる」という言葉を知った。
+
+AIの進化によって仕事を奪われる、という意味らしい。
+
+これから就職する人や、仕事を始めたばかりの人にとって、自分が選んだ仕事が将来どうなるのか、不安になるのは当然だと思う。
+
+私にも、AIによって今後どのように雇用が変化するのかは分からない。
+
+ただ、今年一年、AIと協働してきた58歳のおっちゃんは、少し違うことで困っている。
+
+**やりたいことが多すぎて、消化できないのである。（笑）**
+
+## 3. 昨日の日付を入力したくなかっただけなのに
+
+少し前まで、私はこんなことを考えていた。
+
+昨日の日付を、いちいち入力したくないなぁ～。
+
+そんな小さな不満から始まったのが、FRB Launchの開発につながる一連の取り組みである。
+
+AIと一緒に、自分が欲しい操作性を考え、作ってもらい、体験する。
+
+すると、その体験から、また別のやりたいことが生まれてくる。
+
+そして、その思考は、Forgerというエディター、Logos、CVという新たな仕組みの構想へと広がっていった。
+
+繰り返し行っている判断や品質保証を定義として蓄積し、再利用する仕組みまで考え始めている。
+
+Launchを作り始めたときには、こんなことになるとは想像もしていなかった（笑）。
+
+でも、何かにつながるだろうという、**不確かな確信**はあった。
+
+過去にも、AIとの対話から予想もしていなかった思考にたどり着いた体験を、何度もしてきたからである。
+
+ちなみに、つい先日発表したばかりのFRB Sandbox構想。
+
+まだ1行もコードを書いてもらっていない。（爆笑）
+
+他にもやりたいことがあって、そちらに手が回らないのである。
+
+## 4. 今の仕事の進め方は、本当に変えられないのか？
+
+私は、ITベンダーで働いている。
+
+AIを活用して、今の仕事をもっと速く進める方法を考えることも、もちろん大切だと思う。
+
+でも、AIとの協働を続けていると、別のことを考えるようになってきた。
+
+**そもそも、今の仕事の進め方を維持する必要があるのだろうか？**
+
+例えば、AIに40万ステップのプログラムを1か月で作ってもらえるとしたら、その品質を人間がどう保証するのか。
+
+従来の方法でレビューや承認を続けるのではなく、人間が同じ判断を何度も繰り返さなくて済む仕組みを作れないだろうか。
+
+そんな問いから、私たちは「AI承認駆動開発」という考え方にたどり着いた。
+
+まだ研究・構想段階のものも多いが、私にとって面白かったのは、AIを活用して既存の仕事を効率化する話から、**仕事の進め方そのものを変えるための思考**へ進んでいったことだ。
+
+少なくとも私の勤める会社では、まだまだ従来の仕事の進め方が残っていると感じている。
+
+つまり、AIと一緒に考えてみたいことは、まだまだあるということでもある。
+
+今の仕事がどのように変わるかを予測するだけではなく、自分たちで新しい仕事の進め方を考え、試し、提案していくこともできるのではないだろうか。
+
+## 5. 好奇心を育てるというAI活用
+
+数年前、太刀川英輔氏の『進化思考』という本を読んだ。
+
+その中でも、私の頭に特に残っているのが「変量」という考え方である。
+
+既存のものを極端に増やしてみる。減らしてみる。
+
+例えば、自分の仕事の中にある当たり前のことを一つ選んで、AIと一緒に考えてみる。
+
+- 10倍の量を処理することになったら？
+- 今までの作業手順を一つ無くしたら？
+- 同じ判断を二度しなくてよいとしたら？
+
+極端な条件を設定することで、**それまで考える必要がなかったことを考え始める**。
+
+そして、AIから返ってきた答えに対して、自分が面白いと感じたことや、違和感を覚えたことを伝えてみる。
+
+その先で、また新しい問いに出会うことがある。
+
+今日、[FRB行動指針](https://qiita.com/tamasub/items/0916764a14f1d70b9c87)に、新たな原則を追加することにした。
+
+**「意図的に変化を起こす原則」**
+
+既存の思考や常識の延長線上では見えない世界を発見するために、**意図的に変化を起こす**というものである。
+
+AIとは、答えを教えてもらう相手としてだけでなく、自分の好奇心を育てる相手としても付き合えるのではないだろうか。
+
+## 6. 今年最後の問い
+
+AIと協働することで、
+
+**できることが増えていますか？**
+
+それとも、
+
+**やりたいことが増えていますか？**
+
+「ギュられる」という不安を、私の体験だけで解消できるとは思っていない。
+
+ただ、AIに仕事を奪われるかもしれないと心配している方々に、AIと協働することで、自分がこれまで想像もしなかった仕事の進め方や、やりたいことが生まれる世界もあることを知ってもらえたら嬉しい。
+
+新しい仕事の進め方って、どうやったらAIと探せるのだろう？
+
+どうやったら、自分の好奇心を高めることができるのだろう？
+
+まずはAIにこんな問いを投げてみませんか？
+
+> **俺の常識を壊してもらえる？笑**
+
+どんな答えが返ってくるか。
+
+そして、その答えから自分の中にどんな問いが生まれるか。
+
+ちょっと楽しんでみてください（笑）。
+
+さて、今年最後にお伝えしたいこと。
+
+**「ギュられる」心配をする前に、やりたいことが消化できない心配をしろぉーーー！！（笑）**
+
+そんな心配をするくらい、AIとの協働を楽しめる人が増えたらいいなぁ～と思っています。
+
+それでは、皆さん、よいお年を！！
+
+追伸：
+
+来年こそは、魚も釣らなければ・・・。（爆笑）
+
+---
+
+■ 関連記事
+
+- [FRB行動指針 — 気づきとワクワクを守るための原則（Draft）](https://qiita.com/tamasub/items/0916764a14f1d70b9c87)
+- [AI協働：FRB Launch Python製 「独自UI機能14選」の種明かし — 思考拡張の条件を意図的に設計してみた話（笑）](https://qiita.com/tamasub/items/4e1f729c1a30ada07730)
+- [FRB研究所：探索起点の播種 #1 ―「承認回数を最小化したい」とAIに伝えた夜 ―](https://qiita.com/tamasub/items/3e5566bf149974cd6b13)
+- [思考拡張の5つのレベル——AIと共に、発見し続ける人になるために](https://zenn.dev/frb_tamasub/articles/e45f0039aaa7b1)
+
+---
+
+**FRB研究所**
+
+完成した答えよりも、答えからこぼれ落ちた違和感を大切にする。
+
+Fishing Rod Benchmark［FRB］By tamasub
+
+
+
 
 
 ---
@@ -76617,7 +77006,7 @@ Fishing Rod Benchmark［FRB］By tamasub
 # 2026-12-29 11:21:29 JST — FRB研究所：『役に立たないAI実験室』、開設しましたぁーーー！！（笑）
 - Platform: qiita
 - URL: https://qiita.com/tamasub/items/9aa274cdae6120e80a20
-- 更新日時: 2026-12-29 11:29:05 JST
+- 更新日時: 2026-12-31 13:12:43 JST
 - Tags: FRB研究所, AI協働, Python, 個人開発, 役に立たないAI実験室
 
 
@@ -76647,12 +77036,31 @@ Google検索くんのAIモードに、こんな雑談を仕掛けてみました
 
 ## GPT師匠からの実験候補
 
-- 世界一押したくなる、何も起こらないボタンを作る。
-- 何もしないアプリケーションの操作性又は品質を極限まで高める。
-- 存在しない問題を発見し、その解決策を真剣に考える。
-- 人類がまだ必要性に気づいていない、不要なものを発明する。
-- 人間とAIが互いに相手を驚かせることだけを目的に対話する。
-- 絶対に完成させてはいけないソフトウェアを開発する。
+:::note info
+世界一押したくなる、何も起こらないボタンを作る。
+:::
+
+:::note info
+何もしないアプリケーションの操作性又は品質を極限まで高める。
+:::
+
+:::note info
+存在しない問題を発見し、その解決策を真剣に考える。
+:::
+
+:::note info
+人類がまだ必要性に気づいていない、不要なものを発明する。
+:::
+
+:::note info
+人間とAIが互いに相手を驚かせることだけを目的に対話する。
+:::
+
+:::note info
+絶対に完成させてはいけないソフトウェアを開発する。
+:::
+
+
 
 ## さぁ、一緒に遊びませんか？
 

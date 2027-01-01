@@ -443,3 +443,18 @@ urllib.error.HTTPError: HTTP Error 404: Not Found
 2026-12-30 20:01:32,136 INFO zenn DAILY: received=1 verified_complete=False {'inserted': 0, 'updated': 1, 'unchanged': 0, 'candidates': 0, 'restored': 0}
 2026-12-30 20:01:32,617 INFO Markdown: files=17 changed=2 output=F:\FRB\FRB_Blogs\export
 2026-12-30 20:01:32,620 INFO END exit=0
+2027-01-01 20:37:58,903 INFO START mode=daily
+2027-01-01 20:37:58,925 INFO qiita: START DAILY
+2027-01-01 20:38:00,299 INFO qiita DAILY: received=50 verified_complete=False {'inserted': 1, 'updated': 1, 'unchanged': 48, 'candidates': 0, 'restored': 0}
+2027-01-01 20:38:00,321 INFO hatena: START DAILY
+2027-01-01 20:38:01,364 INFO hatena DAILY: received=33 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 33, 'candidates': 0, 'restored': 0}
+2027-01-01 20:38:01,365 INFO note: START DAILY
+2027-01-01 20:38:10,838 INFO note DAILY: received=6 verified_complete=False {'inserted': 0, 'updated': 0, 'unchanged': 6, 'candidates': 0, 'restored': 0}
+2027-01-01 20:38:10,839 INFO zenn: START DAILY
+2027-01-01 20:38:11,170 INFO zenn: listing page=1 entries=48
+2027-01-01 20:38:11,170 INFO zenn: detail 1 slug=frb-useless-ai-lab-04
+2027-01-01 20:38:13,655 INFO zenn: listing page=2 entries=19
+2027-01-01 20:38:13,656 INFO zenn: listing_pages=2 detail_requests=1 reused=49 collected=1
+2027-01-01 20:38:13,666 INFO zenn DAILY: received=1 verified_complete=False {'inserted': 1, 'updated': 0, 'unchanged': 0, 'candidates': 0, 'restored': 0}
+2027-01-01 20:38:14,143 INFO Markdown: files=17 changed=1 output=F:\FRB\FRB_Blogs\export
+2027-01-01 20:38:14,146 INFO END exit=0
